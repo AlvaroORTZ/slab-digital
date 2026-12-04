@@ -5,6 +5,8 @@ Web de newo2 (nombre provisional), agencia digital. Proyecto independiente: **no
 ## Publicar
 
 - Cada push a `main` ejecuta `.github/workflows/deploy-ftp.yml`: compila con Astro y sube `dist/` por FTP (`scripts/deploy-ftp.py`, subida incremental). Mientras no existan los secretos `FTP_HOST`, `FTP_USER` y `FTP_PASSWORD` en GitHub, solo compila.
+- Cada push a `main` también publica en GitHub Pages (`.github/workflows/pages.yml`): https://alvaroortz.github.io/new-o2/ (requiere Settings → Pages → Source: GitHub Actions).
+- Rutas internas siempre con `ruta()` de `src/datos.ts` (nunca `/algo/` a pelo): en Pages la raíz es `/new-o2/` y en el hosting propio `/` (variable BASE_PATH al compilar).
 - Al terminar cada cambio pedido: commit en `main` con mensaje claro en español y push.
 - Nunca subir `.env` ni contraseñas (van en GitHub Secrets).
 
@@ -23,8 +25,9 @@ src/components/Cabecera.astro     Barra superior (texto que rueda al pasar el ra
 src/components/PaginaCabecera.astro  Titular gigante de las páginas interiores
 src/components/secciones/*.astro  Secciones de la home, reutilizadas en las demás páginas
 src/pages/                        Inicio, nosotros, proyectos, servicios y contacto
+src/assets/                       Texturas SVG (las procesa Astro para que valgan con cualquier raíz)
 src/styles/global.css / inicio.css  Estilos
-public/img/                       Texturas SVG y fotos de proyectos (public/img/proyectos/)
+public/img/proyectos/             Fotos de proyectos
 ```
 
 ## Reglas

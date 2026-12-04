@@ -42,7 +42,7 @@ p { margin: 0; }
 
 /* Imagen de ejemplo (hasta tener fotos reales) */
 .foto { position: relative; overflow: hidden; border-radius: var(--radio); background: #1a1a1a; }
-.foto::after { content: ''; position: absolute; inset: 0; background: url('/img/textura-lineas.svg') center/cover; opacity: .8; }
+.foto::after { content: ''; position: absolute; inset: 0; background: url('../assets/textura-lineas.svg') center/cover; opacity: .8; }
 .foto .marca-foto { position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; color: #fff; font-family: var(--titular); font-size: clamp(28px, 3.6vw, 56px); letter-spacing: .02em; }
 .tono-a { background: linear-gradient(160deg, #6f8f8a, #1d3b3a 60%, #0d1a19); }
 .tono-b { background: linear-gradient(200deg, #6b4c37, #2b1d14 60%, #110b07); }
@@ -53,7 +53,7 @@ p { margin: 0; }
 .tono-negro { background: radial-gradient(ellipse at 50% 30%, #3a3a3a, #0b0b0b 70%); }
 
 /* Bloques oscuros con textura */
-.oscuro { background: var(--negro) url('/img/textura-lineas.svg') center/cover; color: #fff; border-radius: 20px; margin-inline: 4px; }
+.oscuro { background: var(--negro) url('../assets/textura-lineas.svg') center/cover; color: #fff; border-radius: 20px; margin-inline: 4px; }
 
 /* Aparición al hacer scroll */
 .aparece { opacity: 0; transform: translateY(36px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }

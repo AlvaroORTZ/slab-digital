@@ -1,5 +1,5 @@
 ---
-import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo } from '../../datos';
+import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo, ruta } from '../../datos';
 const anio = new Date().getFullYear();
 const barras = [38, 44, 52, 61, 74, 100];
 const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
@@ -9,7 +9,7 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
         <div class="equipo-izq">
           <h2 class="titular aparece">Conoce al <span class="gris">equipo fundador</span></h2>
           <div class="equipo-pie">
-            <div><strong>Únete al equipo</strong><p class="gris">Si te gusta crear y colaborar, queremos conocerte.</p><a href="/contacto/" class="boton">Hablemos</a></div>
+            <div><strong>Únete al equipo</strong><p class="gris">Si te gusta crear y colaborar, queremos conocerte.</p><a href={ruta('contacto/')} class="boton">Hablemos</a></div>
             <p class="gris equipo-frase">Creemos que el buen trabajo nace de la <strong>colaboración</strong>. Por eso trabajamos codo con codo contigo para que cada proyecto cumpla tus objetivos y supere lo que esperas.</p>
           </div>
         </div>

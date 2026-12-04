@@ -1,5 +1,5 @@
 ---
-import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo } from '../../datos';
+import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo, ruta } from '../../datos';
 const anio = new Date().getFullYear();
 const barras = [38, 44, 52, 61, 74, 100];
 const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
@@ -22,7 +22,7 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
     </div>
     <div class="pie-logo"><span class="titular">{marca.nombre}<i></i></span><p>Agencia digital</p></div>
   </footer>
-  <div class="pie-legal"><span>© {anio} {marca.nombre}. Todos los derechos reservados.</span><a href="/contacto/">Política de privacidad</a><span>Web en construcción</span></div>
+  <div class="pie-legal"><span>© {anio} {marca.nombre}. Todos los derechos reservados.</span><a href={ruta('contacto/')}>Política de privacidad</a><span>Web en construcción</span></div>
 
 <script is:inline define:vars={{ email: marca.email }}>
   const boletin = document.getElementById('boletin');

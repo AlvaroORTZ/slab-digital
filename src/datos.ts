@@ -1,3 +1,8 @@
+// Raíz de la web: «/» en el hosting propio y «/new-o2/» en GitHub Pages (BASE_PATH al compilar).
+export const B = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+/** Ruta interna con la raíz delante: ruta('contacto/') → /new-o2/contacto/ */
+export const ruta = (p = '') => `${B}${p.replace(/^\//, '')}`;
+
 // Datos de la marca. Todo lo que pone «(provisional)» se cambia aquí.
 export const marca = {
   nombre: 'newo2',
@@ -7,21 +12,21 @@ export const marca = {
 };
 
 export const enlaces = [
-  { texto: 'Inicio', url: '/' },
-  { texto: 'Nosotros', url: '/nosotros/' },
-  { texto: 'Proyectos', url: '/proyectos/' },
-  { texto: 'Servicios', url: '/servicios/' },
-  { texto: 'Contacto', url: '/contacto/' },
+  { texto: 'Inicio', url: ruta('') },
+  { texto: 'Nosotros', url: ruta('nosotros/') },
+  { texto: 'Proyectos', url: ruta('proyectos/') },
+  { texto: 'Servicios', url: ruta('servicios/') },
+  { texto: 'Contacto', url: ruta('contacto/') },
 ];
 
 // Proyectos de ejemplo: cambiar por los reales (nombre, año, servicios, foto en /public/img/proyectos/ y texto alternativo).
 export const proyectos = [
-  { nombre: 'Proyecto Laguna', foto: '/img/proyectos/proyecto-laguna.webp', alt: 'App móvil de Proyecto Laguna en un iPhone sobre una superficie gris texturizada', anio: 2025, tono: 'a', etiquetas: ['Marketing de resultados', 'Diseño web', 'Desarrollo', 'Notoriedad de marca'] },
-  { nombre: 'Obrador Dulce', foto: '/img/proyectos/obrador-dulce.webp', alt: 'Pantalla de Obrador Dulce en un reloj inteligente con correa verde', anio: 2025, tono: 'b', etiquetas: ['Branding'] },
-  { nombre: 'Bosque Estudio', foto: '/img/proyectos/bosque-estudio.webp', alt: 'Tarjetas de visita amarillas de Bosque Estudio en las manos', anio: 2024, tono: 'c', etiquetas: ['Diseño web', 'Marketing de resultados', 'SEO'] },
-  { nombre: 'Fachadas Norte', foto: '/img/proyectos/fachadas-norte.webp', alt: 'Web móvil de Fachadas Norte en un iPhone sobre fondo naranja', anio: 2024, tono: 'd', etiquetas: ['Branding', 'Diseño web', 'Desarrollo'] },
-  { nombre: 'Taller Martín', foto: '/img/proyectos/taller-martin.webp', alt: 'Cartel publicitario digital de Taller Martín en una estación', anio: 2024, tono: 'e', etiquetas: ['Diseño web', 'Branding'] },
-  { nombre: 'Grupo Horizonte', foto: '/img/proyectos/grupo-horizonte.webp', alt: 'Web de Grupo Horizonte en un portátil sobre una silla transparente', anio: 2023, tono: 'f', etiquetas: ['Diseño web', 'Desarrollo', 'Branding', 'SEO'] },
+  { nombre: 'Proyecto Laguna', foto: ruta('img/proyectos/proyecto-laguna.webp'), alt: 'App móvil de Proyecto Laguna en un iPhone sobre una superficie gris texturizada', anio: 2025, tono: 'a', etiquetas: ['Marketing de resultados', 'Diseño web', 'Desarrollo', 'Notoriedad de marca'] },
+  { nombre: 'Obrador Dulce', foto: ruta('img/proyectos/obrador-dulce.webp'), alt: 'Pantalla de Obrador Dulce en un reloj inteligente con correa verde', anio: 2025, tono: 'b', etiquetas: ['Branding'] },
+  { nombre: 'Bosque Estudio', foto: ruta('img/proyectos/bosque-estudio.webp'), alt: 'Tarjetas de visita amarillas de Bosque Estudio en las manos', anio: 2024, tono: 'c', etiquetas: ['Diseño web', 'Marketing de resultados', 'SEO'] },
+  { nombre: 'Fachadas Norte', foto: ruta('img/proyectos/fachadas-norte.webp'), alt: 'Web móvil de Fachadas Norte en un iPhone sobre fondo naranja', anio: 2024, tono: 'd', etiquetas: ['Branding', 'Diseño web', 'Desarrollo'] },
+  { nombre: 'Taller Martín', foto: ruta('img/proyectos/taller-martin.webp'), alt: 'Cartel publicitario digital de Taller Martín en una estación', anio: 2024, tono: 'e', etiquetas: ['Diseño web', 'Branding'] },
+  { nombre: 'Grupo Horizonte', foto: ruta('img/proyectos/grupo-horizonte.webp'), alt: 'Web de Grupo Horizonte en un portátil sobre una silla transparente', anio: 2023, tono: 'f', etiquetas: ['Diseño web', 'Desarrollo', 'Branding', 'SEO'] },
 ];
 
 export const servicios = [

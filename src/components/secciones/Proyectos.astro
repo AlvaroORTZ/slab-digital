@@ -1,5 +1,5 @@
 ---
-import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo } from '../../datos';
+import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo, ruta } from '../../datos';
 const { conCabecera = true } = Astro.props;
 const anio = new Date().getFullYear();
 const barras = [38, 44, 52, 61, 74, 100];
@@ -17,7 +17,7 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
       )}
       <div class="proyectos">
         {proyectos.map((p) => (
-          <a href="/contacto/" class="proyecto aparece">
+          <a href={ruta('contacto/')} class="proyecto aparece">
             <div class="proyecto-cab">
               <strong>{p.nombre}</strong><span class="gris">/{p.anio}</span>
               <span class="puntos" aria-hidden="true">•••</span>

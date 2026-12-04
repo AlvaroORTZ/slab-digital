@@ -1,5 +1,5 @@
 ---
-import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo } from '../../datos';
+import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo, ruta } from '../../datos';
 const anio = new Date().getFullYear();
 const barras = [38, 44, 52, 61, 74, 100];
 const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
@@ -8,7 +8,7 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
       <div class="foto tono-a caso-foto aparece">
         <div class="caso-sup"><strong>Caso de estudio · Cliente 01</strong><small>Desarrollo web<br />Marketing de resultados</small></div>
         <p class="caso-frase">De la notoriedad a contactos de calidad, y una marca que destaca en su sector.</p>
-        <a href="/contacto/" class="caso-enlace">Caso de estudio ↗</a>
+        <a href={ruta('contacto/')} class="caso-enlace">Caso de estudio ↗</a>
       </div>
       <div class="caso-tarjeta caso-metricas aparece">
         <small class="gris">Más rendimiento</small>
