@@ -16,7 +16,7 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
       </form>
     </div>
     <div class="pie-cols">
-      <div><strong>Contacto</strong><p>{marca.telefono}</p><a class="pie-email" href={`mailto:${marca.email}`}>{marca.email}</a></div>
+      <div><strong>Contacto</strong><p>{marca.telefono}</p><a class="pie-email" href={`mailto:${email}`}>{marca.email}</a></div>
       <div><strong class="titular logo-peq">{marca.nombre}.</strong><small class="gris">Navegación</small><ul>{enlaces.map((e) => <li><a href={e.url}>{e.texto}</a></li>)}</ul></div>
       <div><strong>Proyectos <sup>0{proyectos.length}</sup></strong><small class="gris">Redes</small><ul><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li></ul></div>
     </div>
@@ -24,12 +24,11 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
   </footer>
   <div class="pie-legal"><span>© {anio} {marca.nombre}. Todos los derechos reservados.</span><a href="/contacto/">Política de privacidad</a><span>Web en construcción</span></div>
 
-<script>
-  import { marca } from '../../datos';
-  const boletin = document.getElementById('boletin') as HTMLFormElement;
+<script is:inline define:vars={{ email: marca.email }}>
+  const boletin = document.getElementById('boletin');
   boletin.addEventListener('submit', (e) => {
     e.preventDefault();
     const d = new FormData(boletin);
-    location.href = `mailto:${marca.email}?subject=${encodeURIComponent('Alta en el boletín')}&body=${encodeURIComponent(`${d.get('nombre')} <${d.get('email')}>`)}`;
+    location.href = `mailto:${email}?subject=${encodeURIComponent('Alta en el boletín')}&body=${encodeURIComponent(`${d.get('nombre')} <${d.get('email')}>`)}`;
   });
 </script>

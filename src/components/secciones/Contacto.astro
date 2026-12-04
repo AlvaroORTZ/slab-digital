@@ -23,21 +23,20 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
           </div>
           <div class="fundador aparece">
             <div class="foto tono-e fundador-foto"></div>
-            <div class="fundador-datos"><small>Fundador</small><strong>Nombre Apellido</strong><a class="boton claro" href={`mailto:${marca.email}`}>Escríbele</a></div>
+            <div class="fundador-datos"><small>Fundador</small><strong>Nombre Apellido</strong><a class="boton claro" href={`mailto:${email}`}>Escríbele</a></div>
           </div>
         </div>
         <small class="contacto-copy gris">© {anio} {marca.nombre}. Agencia digital</small>
       </div>
     </section>
 
-<script>
-  import { marca } from '../../datos';
+<script is:inline define:vars={{ email: marca.email }}>
   // Sin servidor: el formulario abre el correo con el mensaje ya escrito.
-  const contacto = document.getElementById('formulario') as HTMLFormElement;
+  const contacto = document.getElementById('formulario');
   contacto.addEventListener('submit', (e) => {
     e.preventDefault();
     const d = new FormData(contacto);
     const cuerpo = `Nombre: ${d.get('nombre')}\nEmail: ${d.get('email')}\n\n${d.get('mensaje') ?? ''}`;
-    location.href = `mailto:${marca.email}?subject=${encodeURIComponent('Nuevo proyecto')}&body=${encodeURIComponent(cuerpo)}`;
+    location.href = `mailto:${email}?subject=${encodeURIComponent('Nuevo proyecto')}&body=${encodeURIComponent(cuerpo)}`;
   });
 </script>
