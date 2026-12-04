@@ -22,8 +22,8 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
               <strong>{p.nombre}</strong><span class="gris">/{p.anio}</span>
               <span class="puntos" aria-hidden="true">•••</span>
             </div>
-            <div class={`foto proyecto-foto tono-${p.tono}`}>
-              <span class="marca-foto">{p.nombre}</span>
+            <div class={`foto proyecto-foto tono-${p.tono} ${p.foto ? 'con-foto' : ''}`}>
+              {p.foto ? <img src={p.foto} alt={p.alt} loading="lazy" decoding="async" width="840" height="580" /> : <span class="marca-foto">{p.nombre}</span>}
               <ul class="proyecto-etiquetas">{p.etiquetas.map((t) => <li>{t}</li>)}</ul>
             </div>
           </a>

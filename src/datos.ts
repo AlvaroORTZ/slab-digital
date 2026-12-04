@@ -14,14 +14,14 @@ export const enlaces = [
   { texto: 'Contacto', url: '/contacto/' },
 ];
 
-// Proyectos de ejemplo: cambiar por los reales (nombre, año, servicios y foto en /public/img/proyectos/).
+// Proyectos de ejemplo: cambiar por los reales (nombre, año, servicios, foto en /public/img/proyectos/ y texto alternativo).
 export const proyectos = [
-  { nombre: 'Proyecto Laguna', anio: 2025, tono: 'a', etiquetas: ['Marketing de resultados', 'Diseño web', 'Desarrollo', 'Notoriedad de marca'] },
-  { nombre: 'Obrador Dulce', anio: 2025, tono: 'b', etiquetas: ['Branding'] },
-  { nombre: 'Bosque Estudio', anio: 2024, tono: 'c', etiquetas: ['Diseño web', 'Marketing de resultados', 'SEO'] },
-  { nombre: 'Fachadas Norte', anio: 2024, tono: 'd', etiquetas: ['Branding', 'Diseño web', 'Desarrollo'] },
-  { nombre: 'Taller Martín', anio: 2024, tono: 'e', etiquetas: ['Diseño web', 'Branding'] },
-  { nombre: 'Grupo Horizonte', anio: 2023, tono: 'f', etiquetas: ['Diseño web', 'Desarrollo', 'Branding', 'SEO'] },
+  { nombre: 'Proyecto Laguna', foto: '/img/proyectos/proyecto-laguna.webp', alt: 'App móvil de Proyecto Laguna en un iPhone sobre una superficie gris texturizada', anio: 2025, tono: 'a', etiquetas: ['Marketing de resultados', 'Diseño web', 'Desarrollo', 'Notoriedad de marca'] },
+  { nombre: 'Obrador Dulce', foto: '/img/proyectos/obrador-dulce.webp', alt: 'Pantalla de Obrador Dulce en un reloj inteligente con correa verde', anio: 2025, tono: 'b', etiquetas: ['Branding'] },
+  { nombre: 'Bosque Estudio', foto: '/img/proyectos/bosque-estudio.webp', alt: 'Tarjetas de visita amarillas de Bosque Estudio en las manos', anio: 2024, tono: 'c', etiquetas: ['Diseño web', 'Marketing de resultados', 'SEO'] },
+  { nombre: 'Fachadas Norte', foto: '/img/proyectos/fachadas-norte.webp', alt: 'Web móvil de Fachadas Norte en un iPhone sobre fondo naranja', anio: 2024, tono: 'd', etiquetas: ['Branding', 'Diseño web', 'Desarrollo'] },
+  { nombre: 'Taller Martín', foto: '/img/proyectos/taller-martin.webp', alt: 'Cartel publicitario digital de Taller Martín en una estación', anio: 2024, tono: 'e', etiquetas: ['Diseño web', 'Branding'] },
+  { nombre: 'Grupo Horizonte', foto: '/img/proyectos/grupo-horizonte.webp', alt: 'Web de Grupo Horizonte en un portátil sobre una silla transparente', anio: 2023, tono: 'f', etiquetas: ['Diseño web', 'Desarrollo', 'Branding', 'SEO'] },
 ];
 
 export const servicios = [
