@@ -1,0 +1,40 @@
+---
+import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo } from '../../datos';
+const anio = new Date().getFullYear();
+const barras = [38, 44, 52, 61, 74, 100];
+const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
+---
+<section class="seccion contenedor">
+      <div class="cabecera">
+        <span class="etiqueta">Testimonios</span>
+        <div>
+          <h2 class="titular gigante aparece">Experiencias.</h2>
+          <p class="anio">©{anio}</p>
+        </div>
+      </div>
+      <div class="testimonios">
+        <div class="testimonio resumen aparece">
+          <p>Llevamos <strong>más de 10 clientes</strong> y les damos resultados reales y medibles, mes tras mes.</p>
+          <div>
+            <strong class="titular logo-peq">{marca.nombre}.</strong>
+            <div class="estrellas" aria-label="5 de 5">★★★★★</div>
+            <small class="gris"><strong>Con la confianza</strong> de clientes de varios países</small>
+          </div>
+        </div>
+        {testimonios.map((t, i) => (
+          <div class={`testimonio aparece ${i % 2 ? 'invertido' : ''}`}>
+            <div class="testimonio-quien"><span class="avatar" aria-hidden="true">{t.empresa.slice(-2)}</span><span><strong>{t.empresa}</strong><br /><small class="gris">{t.sector}</small></span></div>
+            <div class="testimonio-texto"><div class="estrellas" aria-label="5 de 5">★★★★★</div><p>{t.texto}</p></div>
+          </div>
+        ))}
+      </div>
+
+      <ul class="cifras">
+        {cifras.map((c) => <li class="aparece"><strong>{c.valor}</strong><span class="gris">{c.texto}</span></li>)}
+      </ul>
+
+      <div class="declaracion aparece">
+        <p class="declaracion-grande"><strong>Nuestro trabajo está hecho para ser distinto:</strong> <span class="gris">ágil, rápido y con estrategia, pensado para que actúes, no para que admires. No diseñamos para llamar la atención. Diseñamos para conseguir resultados.</span></p>
+        <p>Combinamos claridad, velocidad y conversión: cada proyecto sirve a un objetivo de negocio, no a un capricho visual. No vendemos humo. Solo buen diseño, estrategia clara y herramientas que mueven las cifras.</p>
+      </div>
+    </section>

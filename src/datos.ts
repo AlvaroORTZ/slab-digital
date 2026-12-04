@@ -7,11 +7,11 @@ export const marca = {
 };
 
 export const enlaces = [
-  { texto: 'Inicio', url: '#inicio' },
-  { texto: 'Nosotros', url: '#nosotros' },
-  { texto: 'Proyectos', url: '#proyectos' },
-  { texto: 'Servicios', url: '#servicios' },
-  { texto: 'Contacto', url: '#contacto' },
+  { texto: 'Inicio', url: '/' },
+  { texto: 'Nosotros', url: '/nosotros/' },
+  { texto: 'Proyectos', url: '/proyectos/' },
+  { texto: 'Servicios', url: '/servicios/' },
+  { texto: 'Contacto', url: '/contacto/' },
 ];
 
 // Proyectos de ejemplo: cambiar por los reales (nombre, año, servicios y foto en /public/img/proyectos/).

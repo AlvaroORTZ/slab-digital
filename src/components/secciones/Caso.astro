@@ -1,0 +1,32 @@
+---
+import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo } from '../../datos';
+const anio = new Date().getFullYear();
+const barras = [38, 44, 52, 61, 74, 100];
+const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
+---
+<section class="contenedor caso">
+      <div class="foto tono-a caso-foto aparece">
+        <div class="caso-sup"><strong>Caso de estudio · Cliente 01</strong><small>Desarrollo web<br />Marketing de resultados</small></div>
+        <p class="caso-frase">De la notoriedad a contactos de calidad, y una marca que destaca en su sector.</p>
+        <a href="/contacto/" class="caso-enlace">Caso de estudio ↗</a>
+      </div>
+      <div class="caso-tarjeta caso-metricas aparece">
+        <small class="gris">Más rendimiento</small>
+        <p>Contactos<br /><strong>+212 %</strong><br />Coste por contacto<br /><strong>−41 %</strong></p>
+        <small class="gris">Mejora de la tasa de conversión</small>
+        <p><strong>2,7 % → 6,1 %</strong></p>
+        <div class="caso-cita"><div class="estrellas">★★★★★</div><small>Los contactos empezaron a llegar la primera semana y, lo más importante, eran los que buscábamos.</small><small><strong>Cliente 01</strong></small></div>
+      </div>
+      <div class="caso-col">
+        <div class="caso-tarjeta caso-velocidad aparece">
+          <svg viewBox="0 0 120 120" class="anillo" aria-hidden="true"><circle cx="60" cy="60" r="50" /><circle cx="60" cy="60" r="50" class="lleno" /></svg>
+          <strong class="anillo-num">99</strong>
+          <p>Puntuación de velocidad</p>
+          <small class="gris">Hecho para ir rápido, sin renunciar al diseño ni a las funciones.</small>
+        </div>
+        <div class="caso-tarjeta caso-visitas aparece">
+          <div><strong class="titular">21K</strong> <span class="chip">+40 %</span><br /><small class="gris">Visitas al mes</small></div>
+          <ul class="barras">{barras.map((b, i) => <li style={`--alto:${b}%`} class={i === barras.length - 1 ? 'ultima' : ''}><span>{meses[i]}</span></li>)}</ul>
+        </div>
+      </div>
+    </section>

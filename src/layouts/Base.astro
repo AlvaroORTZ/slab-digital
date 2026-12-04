@@ -2,6 +2,9 @@
 import '@fontsource/anton';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
+import '../styles/inicio.css';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/secciones/Pie.astro';
 import { marca } from '../datos';
 interface Props { titulo?: string; descripcion?: string }
 const { titulo = `${marca.nombre} · Agencia digital`, descripcion = 'Diseño web, branding, redes sociales, SEO y marketing de resultados.' } = Astro.props;
@@ -15,10 +18,21 @@ const { titulo = `${marca.nombre} · Agencia digital`, descripcion = 'Diseño we
     <meta name="description" content={descripcion} />
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Si venimos de otra página con el telón, la nueva empieza tapada (sin parpadeo) -->
+    <script is:inline>
+      try { if (sessionStorage.getItem('telon') === '1') { sessionStorage.removeItem('telon'); document.documentElement.classList.add('llegando'); } } catch (e) {}
+    </script>
   </head>
   <body>
-    <slot />
+    <Cabecera />
+    <div class="pagina">
+      <main><slot /></main>
+      <Pie />
+    </div>
+    <div class="telon" aria-hidden="true"></div>
     <script>
+      import { iniciarTransiciones } from '../transiciones';
+      iniciarTransiciones();
       const io = new IntersectionObserver((entradas) => {
         for (const e of entradas) if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
       }, { rootMargin: '0px 0px -10% 0px' });

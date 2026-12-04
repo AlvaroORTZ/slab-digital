@@ -1,0 +1,32 @@
+---
+import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo } from '../../datos';
+const anio = new Date().getFullYear();
+const barras = [38, 44, 52, 61, 74, 100];
+const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
+---
+<section id="nosotros" class="seccion contenedor">
+      <div class="cabecera">
+        <span class="etiqueta">Conócenos</span>
+        <h2 class="titular aparece">Por qué elegir {marca.nombre} para <span class="gris">diseño web, branding, redes sociales y marketing de resultados.</span></h2>
+      </div>
+      <div class="porque">
+        <div class="foto tono-negro porque-foto aparece"><span class="mas" aria-hidden="true">+</span></div>
+        <div class="porque-der">
+          <p class="porque-texto aparece">Cada proyecto se construye con diseño inteligente, funcionalidad práctica y la vista puesta en los objetivos de tu negocio. Incluimos medición desde el primer día, contenidos que responden a lo que busca la gente y SEO preparado para la IA. El resultado: un trabajo que se ve bien, funciona mejor y te hace crecer.</p>
+          <div class="porque-cifras">
+            <div class="cifra-tarjeta aparece">
+              <span class="num">01</span>
+              <strong class="titular">27+</strong>
+              <p class="cifra-tit">Proyectos terminados con éxito</p>
+              <p class="gris cifra-pie">Hemos entregado más de 25 proyectos que dan resultados reales a las empresas.</p>
+            </div>
+            <div class="cifra-tarjeta aparece">
+              <span class="num">02</span>
+              <strong class="titular">50%</strong>
+              <p class="cifra-tit">Más clientes que repiten</p>
+              <ul class="mini-logos">{['Cliente 01', 'Cliente 02', 'Cliente 03'].map((c) => <li>{c}</li>)}</ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

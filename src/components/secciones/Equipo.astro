@@ -1,0 +1,22 @@
+---
+import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo } from '../../datos';
+const anio = new Date().getFullYear();
+const barras = [38, 44, 52, 61, 74, 100];
+const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
+---
+<section class="seccion contenedor">
+      <div class="equipo">
+        <div class="equipo-izq">
+          <h2 class="titular aparece">Conoce al <span class="gris">equipo fundador</span></h2>
+          <div class="equipo-pie">
+            <div><strong>Únete al equipo</strong><p class="gris">Si te gusta crear y colaborar, queremos conocerte.</p><a href="/contacto/" class="boton">Hablemos</a></div>
+            <p class="gris equipo-frase">Creemos que el buen trabajo nace de la <strong>colaboración</strong>. Por eso trabajamos codo con codo contigo para que cada proyecto cumpla tus objetivos y supere lo que esperas.</p>
+          </div>
+        </div>
+        <div class="equipo-fichas">
+          {equipo.map((p) => (
+            <div class="foto tono-negro ficha aparece"><span class="ficha-cargo">+ {p.cargo}</span><strong class="ficha-nombre">{p.nombre}</strong></div>
+          ))}
+        </div>
+      </div>
+    </section>

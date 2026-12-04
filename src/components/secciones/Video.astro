@@ -1,0 +1,21 @@
+---
+import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo } from '../../datos';
+const anio = new Date().getFullYear();
+const barras = [38, 44, 52, 61, 74, 100];
+const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
+---
+<section class="seccion contenedor">
+      <div class="cabecera">
+        <span class="etiqueta">Sobre nosotros</span>
+        <div>
+          <h2 class="titular aparece">Cómo hace {marca.nombre} <span class="gris">webs y campañas de marketing</span></h2>
+          <p class="entradilla aparece">Unimos estrategia, diseño y un conocimiento profundo de tu negocio para crear trabajo que conecta y convierte.</p>
+        </div>
+      </div>
+      <div class="foto tono-negro video aparece">
+        <button type="button" class="video-boton" aria-label="Ver el vídeo de presentación (próximamente)">
+          <span class="video-play" aria-hidden="true"></span>
+          <span><strong>Ver vídeo</strong><br /><small>(2024–{anio})</small></span>
+        </button>
+      </div>
+    </section>

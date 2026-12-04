@@ -1,0 +1,37 @@
+---
+import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo } from '../../datos';
+const { conCabecera = true } = Astro.props;
+const anio = new Date().getFullYear();
+const barras = [38, 44, 52, 61, 74, 100];
+const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
+---
+<section id="servicios" class="seccion">
+      <div class="oscuro servicios">
+        <div class="cabecera">
+          <span class="etiqueta">Qué hacemos</span>
+          <div>
+            {conCabecera && <h2 class="titular servicios-tit aparece">Servicios.</h2>}
+            <div class="acordeon">
+              {servicios.map((s, i) => (
+                <details class="servicio" name="servicios">
+                  <summary>
+                    <span class="servicio-num">(00{i + 1})</span>
+                    <span class="servicio-nombre">{s.titulo}</span>
+                    <span class="servicio-mas" aria-hidden="true"></span>
+                  </summary>
+                  <div class="servicio-cuerpo">
+                    <p>{s.texto}</p>
+                    <div>
+                      <span class="gris">Áreas</span>
+                      <ul>{s.categorias.map((c) => <li>{c}</li>)}</ul>
+                    </div>
+                    <div class="servicio-total"><strong class="titular">{s.categorias.length}+</strong><span class="gris">{s.titulo}</span></div>
+                  </div>
+                </details>
+              ))}
+            </div>
+            <a href="/contacto/" class="boton claro">Empezar</a>
+          </div>
+        </div>
+      </div>
+    </section>

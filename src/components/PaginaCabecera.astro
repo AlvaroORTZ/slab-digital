@@ -1,0 +1,12 @@
+---
+interface Props { titulo: string; etiqueta: string; texto: string; nota?: string }
+const { titulo, etiqueta, texto, nota } = Astro.props;
+---
+<section class="pag-cab contenedor">
+  <h1 class="titular aparece">{titulo}</h1>
+  <div class="pag-cab-fila">
+    <span class="etiqueta">{etiqueta}</span>
+    <div class="aparece"><p class="pag-cab-texto">{texto}</p><slot /></div>
+    {nota && <p class="pag-cab-nota aparece">{nota}</p>}
+  </div>
+</section>

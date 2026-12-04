@@ -1,0 +1,43 @@
+---
+import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo } from '../../datos';
+const anio = new Date().getFullYear();
+const barras = [38, 44, 52, 61, 74, 100];
+const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
+---
+<section id="contacto" class="seccion">
+      <div class="oscuro contacto">
+        <form class="formulario aparece" id="formulario">
+          <h3><strong>¿Tienes un proyecto</strong> <span class="gris">en mente?</span></h3>
+          <label>Tu nombre*<input name="nombre" required placeholder="Nombre y apellidos" autocomplete="name" /></label>
+          <label>Email*<input name="email" type="email" required placeholder="tu@email.com" autocomplete="email" /></label>
+          <label>Mensaje<textarea name="mensaje" rows="3" placeholder="Cuéntanos qué necesitas"></textarea></label>
+          <button class="boton enviar" type="submit">Enviar mensaje</button>
+          <small class="gris">Al enviar aceptas las <a href="#">condiciones</a> y la <a href="#">política de privacidad</a>.</small>
+        </form>
+        <div class="contacto-der">
+          <h2 class="titular gigante aparece">Hablemos.</h2>
+          <p class="contacto-sub aparece">De la idea a la ejecución: convertimos ideas digitales en motores de crecimiento que funcionan.</p>
+          <div class="contacto-pasos">
+            <div><strong>Respuesta rápida.</strong><p class="gris">Si te gusta crear y colaborar, nos encantará saber de ti.</p></div>
+            <div><strong>Siguientes pasos claros.</strong><p class="gris">Tras la primera reunión te enviamos un plan detallado con plazos.</p></div>
+          </div>
+          <div class="fundador aparece">
+            <div class="foto tono-e fundador-foto"></div>
+            <div class="fundador-datos"><small>Fundador</small><strong>Nombre Apellido</strong><a class="boton claro" href={`mailto:${marca.email}`}>Escríbele</a></div>
+          </div>
+        </div>
+        <small class="contacto-copy gris">© {anio} {marca.nombre}. Agencia digital</small>
+      </div>
+    </section>
+
+<script>
+  import { marca } from '../../datos';
+  // Sin servidor: el formulario abre el correo con el mensaje ya escrito.
+  const contacto = document.getElementById('formulario') as HTMLFormElement;
+  contacto.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(contacto);
+    const cuerpo = `Nombre: ${d.get('nombre')}\nEmail: ${d.get('email')}\n\n${d.get('mensaje') ?? ''}`;
+    location.href = `mailto:${marca.email}?subject=${encodeURIComponent('Nuevo proyecto')}&body=${encodeURIComponent(cuerpo)}`;
+  });
+</script>
