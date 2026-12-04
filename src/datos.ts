@@ -19,9 +19,9 @@ export const enlaces = [
   { texto: 'Contacto', url: ruta('contacto/') },
 ];
 
-// Proyectos de ejemplo: cambiar por los reales (nombre, año, servicios, foto en /public/img/proyectos/ y texto alternativo).
+// Proyectos de ejemplo: cambiar por los reales (nombre, año, servicios, foto en /public/img/proyectos/, texto alternativo y, si hay, logo en blanco en /public/img/logos/, que se pone delante de la foto).
 export const proyectos = [
-  { nombre: 'Proyecto Laguna', foto: ruta('img/proyectos/proyecto-laguna.webp'), alt: 'App móvil de Proyecto Laguna en un iPhone sobre una superficie gris texturizada', anio: 2025, tono: 'a', etiquetas: ['Marketing de resultados', 'Diseño web', 'Desarrollo', 'Notoriedad de marca'] },
+  { nombre: 'Proyecto Laguna', foto: ruta('img/proyectos/proyecto-laguna.webp'), logo: ruta('img/logos/proyecto-laguna.svg'), alt: 'App móvil de Proyecto Laguna en un iPhone sobre una superficie gris texturizada', anio: 2025, tono: 'a', etiquetas: ['Marketing de resultados', 'Diseño web', 'Desarrollo', 'Notoriedad de marca'] },
   { nombre: 'Obrador Dulce', foto: ruta('img/proyectos/obrador-dulce.webp'), alt: 'Pantalla de Obrador Dulce en un reloj inteligente con correa verde', anio: 2025, tono: 'b', etiquetas: ['Branding'] },
   { nombre: 'Bosque Estudio', foto: ruta('img/proyectos/bosque-estudio.webp'), alt: 'Tarjetas de visita amarillas de Bosque Estudio en las manos', anio: 2024, tono: 'c', etiquetas: ['Diseño web', 'Marketing de resultados', 'SEO'] },
   { nombre: 'Fachadas Norte', foto: ruta('img/proyectos/fachadas-norte.webp'), alt: 'Web móvil de Fachadas Norte en un iPhone sobre fondo naranja', anio: 2024, tono: 'd', etiquetas: ['Branding', 'Diseño web', 'Desarrollo'] },

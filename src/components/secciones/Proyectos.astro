@@ -24,6 +24,7 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
             </div>
             <div class={`foto proyecto-foto tono-${p.tono} ${p.foto ? 'con-foto' : ''}`}>
               {p.foto ? <img src={p.foto} alt={p.alt} loading="lazy" decoding="async" width="840" height="580" /> : <span class="marca-foto">{p.nombre}</span>}
+              {p.logo && <img class="proyecto-logo" src={p.logo} alt={`Logotipo de ${p.nombre}`} loading="lazy" />}
               <ul class="proyecto-etiquetas">{p.etiquetas.map((t) => <li>{t}</li>)}</ul>
             </div>
           </a>
