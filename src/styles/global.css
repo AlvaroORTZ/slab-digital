@@ -1,0 +1,64 @@
+:root {
+  --fondo: #f2f2f2;
+  --tarjeta: #ffffff;
+  --negro: #0b0b0b;
+  --gris: #8c8c8c;
+  --gris-claro: #d9d9d9;
+  --radio: 14px;
+  --margen: clamp(16px, 2.2vw, 36px);
+  --titular: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --texto: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--fondo); color: var(--negro); font-family: var(--texto); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; color: inherit; }
+h1, h2, h3 { margin: 0; font-weight: 400; }
+p { margin: 0; }
+.contenedor { padding-inline: var(--margen); }
+.titular { font-family: var(--titular); text-transform: none; line-height: .95; letter-spacing: -.01em; }
+.gris { color: var(--gris); }
+.seccion { padding-block: clamp(80px, 11vw, 180px) 0; }
+
+/* Etiqueta de sección «● Texto» */
+.etiqueta { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; }
+.etiqueta::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--negro); box-shadow: inset 0 0 0 4px var(--negro), inset 0 0 0 5px #fff; }
+.oscuro .etiqueta::before { background: #fff; box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 5px var(--negro); }
+
+/* Cabecera de sección: etiqueta a la izquierda, titular a la derecha */
+.cabecera { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; align-items: start; }
+.cabecera h2 { font-size: clamp(44px, 6.4vw, 104px); }
+.cabecera .entradilla { margin-top: 24px; max-width: 620px; font-size: clamp(17px, 1.4vw, 21px); }
+@media (max-width: 800px) { .cabecera { grid-template-columns: 1fr; } }
+
+/* Botón píldora */
+.boton { display: inline-flex; align-items: center; gap: 14px; padding: 12px 14px 12px 22px; border-radius: 999px; background: var(--negro); color: #fff; font-weight: 500; font-size: 15px; border: 0; cursor: pointer; transition: transform .25s, background .25s; }
+.boton::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; transition: transform .25s; }
+.boton:hover { transform: translateY(-2px); }
+.boton:hover::after { transform: scale(1.6); }
+.boton.claro { background: #fff; color: var(--negro); }
+
+/* Imagen de ejemplo (hasta tener fotos reales) */
+.foto { position: relative; overflow: hidden; border-radius: var(--radio); background: #1a1a1a; }
+.foto::after { content: ''; position: absolute; inset: 0; background: url('/img/textura-lineas.svg') center/cover; opacity: .8; }
+.foto .marca-foto { position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; color: #fff; font-family: var(--titular); font-size: clamp(28px, 3.6vw, 56px); letter-spacing: .02em; }
+.tono-a { background: linear-gradient(160deg, #6f8f8a, #1d3b3a 60%, #0d1a19); }
+.tono-b { background: linear-gradient(200deg, #6b4c37, #2b1d14 60%, #110b07); }
+.tono-c { background: linear-gradient(170deg, #3d5a3b, #172616 60%, #0a120a); }
+.tono-d { background: linear-gradient(190deg, #a05a3c, #4a2a1d 55%, #1a0e09); }
+.tono-e { background: linear-gradient(160deg, #9a9a9a, #3a3a3a 55%, #0e0e0e); }
+.tono-f { background: linear-gradient(180deg, #8fb0d0, #42607e 55%, #141f2b); }
+.tono-negro { background: radial-gradient(ellipse at 50% 30%, #3a3a3a, #0b0b0b 70%); }
+
+/* Bloques oscuros con textura */
+.oscuro { background: var(--negro) url('/img/textura-lineas.svg') center/cover; color: #fff; border-radius: 20px; margin-inline: 4px; }
+
+/* Aparición al hacer scroll */
+.aparece { opacity: 0; transform: translateY(36px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+.aparece.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aparece { opacity: 1; transform: none; transition: none; }
+}

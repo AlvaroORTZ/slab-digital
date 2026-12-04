@@ -1,0 +1,48 @@
+---
+import { marca, enlaces } from '../datos';
+---
+<header class="barra">
+  <a href="#inicio" class="logo titular" aria-label={`${marca.nombre}, inicio`}>{marca.nombre}<span>.</span></a>
+  <button class="abrir-menu" type="button" aria-expanded="false" aria-controls="menu">Menú <span class="punto"></span></button>
+</header>
+<nav id="menu" class="menu" aria-label="Menú principal" hidden>
+  <ul>
+    {enlaces.map((e, i) => <li><a href={e.url}><small>0{i + 1}</small>{e.texto}</a></li>)}
+  </ul>
+  <div class="menu-pie">
+    <a href={`tel:${marca.telefono.replace(/\s/g, '')}`}>{marca.telefono}</a>
+    <a href={`mailto:${marca.email}`}>{marca.email}</a>
+  </div>
+</nav>
+
+<style>
+  .barra { position: fixed; z-index: 50; top: 16px; left: var(--margen); right: var(--margen); display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+  .barra > * { pointer-events: auto; }
+  .logo { font-size: 30px; mix-blend-mode: difference; color: #fff; }
+  .logo span { color: var(--gris); }
+  .abrir-menu { display: inline-flex; align-items: center; gap: 12px; padding: 10px 14px 10px 20px; border-radius: 999px; border: 0; background: rgba(255,255,255,.85); backdrop-filter: blur(12px); cursor: pointer; font-weight: 500; }
+  .punto { width: 8px; height: 8px; border-radius: 50%; background: var(--negro); transition: transform .3s; }
+  .abrir-menu[aria-expanded='true'] .punto { transform: scale(1.8); }
+  .menu { position: fixed; z-index: 40; inset: 8px; border-radius: 20px; background: var(--negro) url('/img/textura-lineas.svg') center/cover; color: #fff; display: flex; flex-direction: column; justify-content: space-between; padding: 110px var(--margen) var(--margen); animation: entra .45s cubic-bezier(.2,.7,.2,1); }
+  .menu[hidden] { display: none; }
+  .menu ul { list-style: none; margin: 0; padding: 0; }
+  .menu li a { display: flex; align-items: baseline; gap: 18px; font-family: var(--titular); font-size: clamp(48px, 9vw, 120px); line-height: 1.02; color: #fff; transition: color .2s, transform .3s; }
+  .menu li a:hover { color: var(--gris); transform: translateX(10px); }
+  .menu small { font-family: var(--texto); font-size: 14px; color: var(--gris); }
+  .menu-pie { display: flex; gap: 32px; flex-wrap: wrap; color: var(--gris-claro); }
+  @keyframes entra { from { opacity: 0; transform: translateY(-16px); } }
+</style>
+
+<script>
+  const boton = document.querySelector<HTMLButtonElement>('.abrir-menu')!;
+  const menu = document.getElementById('menu')!;
+  const poner = (abierto: boolean) => {
+    menu.hidden = !abierto;
+    boton.setAttribute('aria-expanded', String(abierto));
+    boton.firstChild!.textContent = abierto ? 'Cerrar ' : 'Menú ';
+    document.body.style.overflow = abierto ? 'hidden' : '';
+  };
+  boton.addEventListener('click', () => poner(menu.hidden));
+  menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) poner(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) poner(false); });
+</script>

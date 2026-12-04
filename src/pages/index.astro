@@ -1,0 +1,287 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/Cabecera.astro';
+import '../styles/inicio.css';
+import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo } from '../datos';
+const anio = new Date().getFullYear();
+const barras = [38, 44, 52, 61, 74, 100];
+const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
+---
+<Base>
+  <Cabecera />
+  <main id="inicio">
+
+    <!-- Portada -->
+    <section class="portada contenedor">
+      <div class="portada-tarjeta">
+        <div class="portada-fondo" aria-hidden="true"></div>
+        <div class="portada-texto">
+          <h1 class="titular aparece">{marca.nombre} convierte la atención en ventas.</h1>
+          <p class="portada-sub aparece">Diseño web, branding, redes sociales, SEO preparado para la IA y marketing de resultados.</p>
+          <p class="portada-nota aparece">Empezamos por entender tu negocio: tus cifras, tus retos y tus clientes. Después construimos lo que falta: identidad, alcance, claridad y crecimiento.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clientes -->
+    <section class="clientes contenedor">
+      <div class="clientes-cab">
+        <span class="etiqueta">Nuestros clientes</span>
+        <span>Con quién trabajamos (2024–{anio})</span>
+      </div>
+      <ul class="clientes-logos">
+        {Array.from({ length: 6 }, (_, i) => <li class="aparece"><span>Cliente 0{i + 1}</span></li>)}
+      </ul>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos" class="seccion contenedor">
+      <div class="cabecera">
+        <span class="etiqueta">Proyectos <sup>0{proyectos.length}</sup></span>
+        <div>
+          <h2 class="titular aparece">Proyectos. <span class="gris">Lo que hemos hecho y lo que ha conseguido.</span></h2>
+          <p class="entradilla aparece">Cada proyecto empieza con un problema de negocio. Lo resolvemos con ideas claras, diseño cuidado y resultados que se pueden medir.</p>
+        </div>
+      </div>
+      <div class="proyectos">
+        {proyectos.map((p) => (
+          <a href="#contacto" class="proyecto aparece">
+            <div class="proyecto-cab">
+              <strong>{p.nombre}</strong><span class="gris">/{p.anio}</span>
+              <span class="puntos" aria-hidden="true">•••</span>
+            </div>
+            <div class={`foto proyecto-foto tono-${p.tono}`}>
+              <span class="marca-foto">{p.nombre}</span>
+              <ul class="proyecto-etiquetas">{p.etiquetas.map((t) => <li>{t}</li>)}</ul>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Por qué -->
+    <section id="nosotros" class="seccion contenedor">
+      <div class="cabecera">
+        <span class="etiqueta">Conócenos</span>
+        <h2 class="titular aparece">Por qué elegir {marca.nombre} para <span class="gris">diseño web, branding, redes sociales y marketing de resultados.</span></h2>
+      </div>
+      <div class="porque">
+        <div class="foto tono-negro porque-foto aparece"><span class="mas" aria-hidden="true">+</span></div>
+        <div class="porque-der">
+          <p class="porque-texto aparece">Cada proyecto se construye con diseño inteligente, funcionalidad práctica y la vista puesta en los objetivos de tu negocio. Incluimos medición desde el primer día, contenidos que responden a lo que busca la gente y SEO preparado para la IA. El resultado: un trabajo que se ve bien, funciona mejor y te hace crecer.</p>
+          <div class="porque-cifras">
+            <div class="cifra-tarjeta aparece">
+              <span class="num">01</span>
+              <strong class="titular">27+</strong>
+              <p class="cifra-tit">Proyectos terminados con éxito</p>
+              <p class="gris cifra-pie">Hemos entregado más de 25 proyectos que dan resultados reales a las empresas.</p>
+            </div>
+            <div class="cifra-tarjeta aparece">
+              <span class="num">02</span>
+              <strong class="titular">50%</strong>
+              <p class="cifra-tit">Más clientes que repiten</p>
+              <ul class="mini-logos">{['Cliente 01', 'Cliente 02', 'Cliente 03'].map((c) => <li>{c}</li>)}</ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="seccion">
+      <div class="oscuro servicios">
+        <div class="cabecera">
+          <span class="etiqueta">Qué hacemos</span>
+          <div>
+            <h2 class="titular servicios-tit aparece">Servicios.</h2>
+            <div class="acordeon">
+              {servicios.map((s, i) => (
+                <details class="servicio" name="servicios">
+                  <summary>
+                    <span class="servicio-num">(00{i + 1})</span>
+                    <span class="servicio-nombre">{s.titulo}</span>
+                    <span class="servicio-mas" aria-hidden="true"></span>
+                  </summary>
+                  <div class="servicio-cuerpo">
+                    <p>{s.texto}</p>
+                    <div>
+                      <span class="gris">Áreas</span>
+                      <ul>{s.categorias.map((c) => <li>{c}</li>)}</ul>
+                    </div>
+                    <div class="servicio-total"><strong class="titular">{s.categorias.length}+</strong><span class="gris">{s.titulo}</span></div>
+                  </div>
+                </details>
+              ))}
+            </div>
+            <a href="#contacto" class="boton claro">Empezar</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo trabajamos + vídeo -->
+    <section class="seccion contenedor">
+      <div class="cabecera">
+        <span class="etiqueta">Sobre nosotros</span>
+        <div>
+          <h2 class="titular aparece">Cómo hace {marca.nombre} <span class="gris">webs y campañas de marketing</span></h2>
+          <p class="entradilla aparece">Unimos estrategia, diseño y un conocimiento profundo de tu negocio para crear trabajo que conecta y convierte.</p>
+        </div>
+      </div>
+      <div class="foto tono-negro video aparece">
+        <button type="button" class="video-boton" aria-label="Ver el vídeo de presentación (próximamente)">
+          <span class="video-play" aria-hidden="true"></span>
+          <span><strong>Ver vídeo</strong><br /><small>(2024–{anio})</small></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="seccion contenedor">
+      <div class="cabecera">
+        <span class="etiqueta">Testimonios</span>
+        <div>
+          <h2 class="titular gigante aparece">Experiencias.</h2>
+          <p class="anio">©{anio}</p>
+        </div>
+      </div>
+      <div class="testimonios">
+        <div class="testimonio resumen aparece">
+          <p>Llevamos <strong>más de 10 clientes</strong> y les damos resultados reales y medibles, mes tras mes.</p>
+          <div>
+            <strong class="titular logo-peq">{marca.nombre}.</strong>
+            <div class="estrellas" aria-label="5 de 5">★★★★★</div>
+            <small class="gris"><strong>Con la confianza</strong> de clientes de varios países</small>
+          </div>
+        </div>
+        {testimonios.map((t, i) => (
+          <div class={`testimonio aparece ${i % 2 ? 'invertido' : ''}`}>
+            <div class="testimonio-quien"><span class="avatar" aria-hidden="true">{t.empresa.slice(-2)}</span><span><strong>{t.empresa}</strong><br /><small class="gris">{t.sector}</small></span></div>
+            <div class="testimonio-texto"><div class="estrellas" aria-label="5 de 5">★★★★★</div><p>{t.texto}</p></div>
+          </div>
+        ))}
+      </div>
+
+      <ul class="cifras">
+        {cifras.map((c) => <li class="aparece"><strong>{c.valor}</strong><span class="gris">{c.texto}</span></li>)}
+      </ul>
+
+      <div class="declaracion aparece">
+        <p class="declaracion-grande"><strong>Nuestro trabajo está hecho para ser distinto:</strong> <span class="gris">ágil, rápido y con estrategia, pensado para que actúes, no para que admires. No diseñamos para llamar la atención. Diseñamos para conseguir resultados.</span></p>
+        <p>Combinamos claridad, velocidad y conversión: cada proyecto sirve a un objetivo de negocio, no a un capricho visual. No vendemos humo. Solo buen diseño, estrategia clara y herramientas que mueven las cifras.</p>
+      </div>
+    </section>
+
+    <!-- Caso de estudio -->
+    <section class="contenedor caso">
+      <div class="foto tono-a caso-foto aparece">
+        <div class="caso-sup"><strong>Caso de estudio · Cliente 01</strong><small>Desarrollo web<br />Marketing de resultados</small></div>
+        <p class="caso-frase">De la notoriedad a contactos de calidad, y una marca que destaca en su sector.</p>
+        <a href="#contacto" class="caso-enlace">Caso de estudio ↗</a>
+      </div>
+      <div class="caso-tarjeta caso-metricas aparece">
+        <small class="gris">Más rendimiento</small>
+        <p>Contactos<br /><strong>+212 %</strong><br />Coste por contacto<br /><strong>−41 %</strong></p>
+        <small class="gris">Mejora de la tasa de conversión</small>
+        <p><strong>2,7 % → 6,1 %</strong></p>
+        <div class="caso-cita"><div class="estrellas">★★★★★</div><small>Los contactos empezaron a llegar la primera semana y, lo más importante, eran los que buscábamos.</small><small><strong>Cliente 01</strong></small></div>
+      </div>
+      <div class="caso-col">
+        <div class="caso-tarjeta caso-velocidad aparece">
+          <svg viewBox="0 0 120 120" class="anillo" aria-hidden="true"><circle cx="60" cy="60" r="50" /><circle cx="60" cy="60" r="50" class="lleno" /></svg>
+          <strong class="anillo-num">99</strong>
+          <p>Puntuación de velocidad</p>
+          <small class="gris">Hecho para ir rápido, sin renunciar al diseño ni a las funciones.</small>
+        </div>
+        <div class="caso-tarjeta caso-visitas aparece">
+          <div><strong class="titular">21K</strong> <span class="chip">+40 %</span><br /><small class="gris">Visitas al mes</small></div>
+          <ul class="barras">{barras.map((b, i) => <li style={`--alto:${b}%`} class={i === barras.length - 1 ? 'ultima' : ''}><span>{meses[i]}</span></li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Equipo -->
+    <section class="seccion contenedor">
+      <div class="equipo">
+        <div class="equipo-izq">
+          <h2 class="titular aparece">Conoce al <span class="gris">equipo fundador</span></h2>
+          <div class="equipo-pie">
+            <div><strong>Únete al equipo</strong><p class="gris">Si te gusta crear y colaborar, queremos conocerte.</p><a href="#contacto" class="boton">Hablemos</a></div>
+            <p class="gris equipo-frase">Creemos que el buen trabajo nace de la <strong>colaboración</strong>. Por eso trabajamos codo con codo contigo para que cada proyecto cumpla tus objetivos y supere lo que esperas.</p>
+          </div>
+        </div>
+        <div class="equipo-fichas">
+          {equipo.map((p) => (
+            <div class="foto tono-negro ficha aparece"><span class="ficha-cargo">+ {p.cargo}</span><strong class="ficha-nombre">{p.nombre}</strong></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="seccion">
+      <div class="oscuro contacto">
+        <form class="formulario aparece" id="formulario">
+          <h3><strong>¿Tienes un proyecto</strong> <span class="gris">en mente?</span></h3>
+          <label>Tu nombre*<input name="nombre" required placeholder="Nombre y apellidos" autocomplete="name" /></label>
+          <label>Email*<input name="email" type="email" required placeholder="tu@email.com" autocomplete="email" /></label>
+          <label>Mensaje<textarea name="mensaje" rows="3" placeholder="Cuéntanos qué necesitas"></textarea></label>
+          <button class="boton enviar" type="submit">Enviar mensaje</button>
+          <small class="gris">Al enviar aceptas las <a href="#">condiciones</a> y la <a href="#">política de privacidad</a>.</small>
+        </form>
+        <div class="contacto-der">
+          <h2 class="titular gigante aparece">Hablemos.</h2>
+          <p class="contacto-sub aparece">De la idea a la ejecución: convertimos ideas digitales en motores de crecimiento que funcionan.</p>
+          <div class="contacto-pasos">
+            <div><strong>Respuesta rápida.</strong><p class="gris">Si te gusta crear y colaborar, nos encantará saber de ti.</p></div>
+            <div><strong>Siguientes pasos claros.</strong><p class="gris">Tras la primera reunión te enviamos un plan detallado con plazos.</p></div>
+          </div>
+          <div class="fundador aparece">
+            <div class="foto tono-e fundador-foto"></div>
+            <div class="fundador-datos"><small>Fundador</small><strong>Nombre Apellido</strong><a class="boton claro" href={`mailto:${marca.email}`}>Escríbele</a></div>
+          </div>
+        </div>
+        <small class="contacto-copy gris">© {anio} {marca.nombre}. Agencia digital</small>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie -->
+  <footer class="pie contenedor">
+    <div class="pie-sup">
+      <p class="pie-frase gris">De la idea a la ejecución, convertimos ideas digitales en motores de crecimiento que funcionan.</p>
+      <form class="boletin" id="boletin">
+        <h3>Boletín</h3>
+        <label>Tu nombre*<input name="nombre" required /></label>
+        <label>Email*<input name="email" type="email" required /></label>
+        <button class="boton" type="submit">Suscribirme</button>
+        <small class="gris">Suscríbete y te contamos las últimas tendencias en diseño digital.</small>
+      </form>
+    </div>
+    <div class="pie-cols">
+      <div><strong>Contacto</strong><p>{marca.telefono}</p><a class="pie-email" href={`mailto:${marca.email}`}>{marca.email}</a></div>
+      <div><strong class="titular logo-peq">{marca.nombre}.</strong><small class="gris">Navegación</small><ul>{enlaces.map((e) => <li><a href={e.url}>{e.texto}</a></li>)}</ul></div>
+      <div><strong>Proyectos <sup>0{proyectos.length}</sup></strong><small class="gris">Redes</small><ul><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+    </div>
+    <div class="pie-logo"><span class="titular">{marca.nombre}<i></i></span><p>Agencia digital</p></div>
+  </footer>
+  <div class="pie-legal"><span>© {anio} {marca.nombre}. Todos los derechos reservados.</span><a href="#">Política de privacidad</a><span>Web en construcción</span></div>
+</Base>
+
+<script>
+  import { marca } from '../datos';
+  // Sin servidor: el formulario abre el correo con el mensaje ya escrito.
+  const contacto = document.getElementById('formulario') as HTMLFormElement;
+  contacto.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(contacto);
+    const cuerpo = `Nombre: ${d.get('nombre')}\nEmail: ${d.get('email')}\n\n${d.get('mensaje') ?? ''}`;
+    location.href = `mailto:${marca.email}?subject=${encodeURIComponent('Nuevo proyecto')}&body=${encodeURIComponent(cuerpo)}`;
+  });
+  const boletin = document.getElementById('boletin') as HTMLFormElement;
+  boletin.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(boletin);
+    location.href = `mailto:${marca.email}?subject=${encodeURIComponent('Alta en el boletín')}&body=${encodeURIComponent(`${d.get('nombre')} <${d.get('email')}>`)}`;
+  });
+</script>
