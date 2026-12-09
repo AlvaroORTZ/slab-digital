@@ -1,5 +1,5 @@
 ---
-import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo } from '../../datos';
+import { marca, testimonios, cifras, fotosExperiencias } from '../../datos';
 const anio = new Date().getFullYear();
 const barras = [38, 44, 52, 61, 74, 100];
 const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
@@ -18,13 +18,14 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
         <p>Llevamos <strong>más de 10 clientes</strong> y les damos resultados reales y medibles, mes tras mes.</p>
         <div>
           <strong class="titular logo-peq">{marca.nombre}.</strong>
+          <ul class="caras">{fotosExperiencias.map((f) => <li><img src={f} alt="Cliente satisfecho (foto de muestra)" loading="lazy" /></li>)}</ul>
           <div class="estrellas" aria-label="5 de 5">★★★★★</div>
           <small class="gris"><strong>Con la confianza</strong> de clientes de varios países</small>
         </div>
       </div>
       {testimonios.map((t, i) => (
         <div class={`testimonio aparece ${i % 2 ? 'invertido' : ''}`}>
-          <div class="testimonio-quien"><span class="avatar" aria-hidden="true">{t.empresa.slice(-2)}</span><span><strong>{t.empresa}</strong><br /><small class="gris">{t.sector}</small></span></div>
+          <div class="testimonio-quien"><img class="avatar" src={fotosExperiencias[i % fotosExperiencias.length]} alt={`Persona de contacto de ${t.empresa} (foto de muestra)`} loading="lazy" /><span><strong>{t.empresa}</strong><br /><small class="gris">{t.sector}</small></span></div>
           <div class="testimonio-texto"><div class="estrellas" aria-label="5 de 5">★★★★★</div><p>{t.texto}</p></div>
         </div>
       ))}

@@ -1,0 +1,15 @@
+---
+// Tarjeta de una entrada del blog: foto, fecha, título y resumen.
+import { ruta } from '../../datos';
+import { fechaLarga, type Entrada } from '../../blog';
+interface Props { e: Entrada }
+const { e } = Astro.props;
+---
+<a href={ruta(`blog/${e.slug}/`)} class="entrada aparece">
+  <div class="bloque-gris entrada-foto"><img class="foto" src={e.foto} alt={e.alt} loading="lazy" /></div>
+  <div class="entrada-datos">
+    <small class="gris"><time datetime={e.fecha}>{fechaLarga(e.fecha)}</time> · {e.categoria}</small>
+    <strong class="entrada-tit">{e.titulo}</strong>
+    <p class="gris">{e.resumen}</p>
+  </div>
+</a>

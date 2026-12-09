@@ -18,16 +18,17 @@ Web de Slab, agencia digital. Proyecto independiente: **no tiene nada que ver co
 ## Estructura
 
 ```
-src/datos.ts                      Todos los textos editables: marca, enlaces, proyectos (con foto y alt), servicios, testimonios, cifras y equipo
+src/datos.ts                      Todos los textos editables: marca, enlaces, proyectos (con foto y galería), servicios, testimonios, cifras, equipo y fotos de relleno
+src/blog.ts                       Entradas del blog (textos propios de relleno)
 src/layouts/Base.astro            Plantilla: cabecera, pie, telón de transición y apariciones al hacer scroll
 src/transiciones.ts               Transición entre páginas (telón negro que sube, tapa y se va por arriba)
 src/components/Cabecera.astro     Barra superior (texto que rueda al pasar el ratón) y menú a pantalla completa en móvil
 src/components/PaginaCabecera.astro  Titular gigante de las páginas interiores
 src/components/secciones/*.astro  Secciones de la home, reutilizadas en las demás páginas (TarjetaProyecto.astro: tarjeta de proyecto)
-src/pages/                        Inicio, nosotros, proyectos (lista y una página por proyecto en proyectos/[slug].astro), servicios y contacto
+src/pages/                        Inicio, nosotros, proyectos (lista y una página por proyecto en proyectos/[slug].astro), servicios, blog (lista y blog/[slug].astro) y contacto
 src/assets/                       Texturas SVG (las procesa Astro para que valgan con cualquier raíz)
 src/styles/global.css / inicio.css  Estilos
-public/img/proyectos/             Fotos de proyectos
+public/img/                       Fotos (proyectos, equipo, servicios, experiencias, generales y blog). Origen de cada una en CREDITOS-IMAGENES.md
 ```
 
 ## Reglas
@@ -36,4 +37,5 @@ public/img/proyectos/             Fotos de proyectos
 - Referencia de diseño y movimiento: blunt.ae (estructura y transiciones), con contenido propio. No copiar textos, logos ni fotos de esa web.
 - Testimonios, cifras, equipo, email y teléfono son de ejemplo: sustituirlos por los reales antes de publicar.
 - Todas las imágenes con `alt` descriptivo.
-- Espaciado copiado de blunt.ae (medido a 1700 px): márgenes 36 px, contenido máx. 1520 px, 108 px entre secciones, rejillas de 4 columnas con 4 px de hueco, radios 18/25 px. Mientras no haya fotos, las imágenes son bloques grises (`.bloque-gris`).
+- Espaciado copiado de blunt.ae (medido a 1700 px): márgenes 36 px, contenido máx. 1520 px, 108 px entre secciones, rejillas de 4 columnas con 4 px de hueco, radios 18/25 px. Mientras no haya fotos reales, los huecos llevan fotos de relleno de Unsplash dentro de `.bloque-gris` (`<img class="foto">`).
+- No copiar imágenes ni textos de plantillas de pago que no se hayan comprado (p. ej. Fabrica de Framer): solo bancos libres como Unsplash.

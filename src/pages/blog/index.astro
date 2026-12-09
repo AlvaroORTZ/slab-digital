@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import PaginaCabecera from '../../components/PaginaCabecera.astro';
+import Blog from '../../components/secciones/Blog.astro';
+import Contacto from '../../components/secciones/Contacto.astro';
+import { marca } from '../../datos';
+---
+<Base titulo={`Blog · ${marca.nombre}`}>
+  <PaginaCabecera titulo="Blog." etiqueta="Ideas"
+    texto="Diseño web, marca y estrategia digital explicados sin rodeos, para que tu negocio destaque."
+    nota="Desde principios de diseño hasta mejoras técnicas: lo que necesitas para que lo digital funcione." />
+  <Blog todas /><Contacto />
+</Base>

@@ -1,0 +1,45 @@
+---
+// Página de cada entrada del blog.
+import Base from '../../layouts/Base.astro';
+import TarjetaEntrada from '../../components/secciones/TarjetaEntrada.astro';
+import Contacto from '../../components/secciones/Contacto.astro';
+import { marca, ruta } from '../../datos';
+import { entradas, fechaLarga } from '../../blog';
+
+export function getStaticPaths() {
+  return entradas.map((e) => ({ params: { slug: e.slug } }));
+}
+const i = entradas.findIndex((e) => e.slug === Astro.params.slug);
+const e = entradas[i];
+const otras = [1, 2, 3].map((n) => entradas[(i + n) % entradas.length]);
+---
+<Base titulo={`${e.titulo} · ${marca.nombre}`} descripcion={e.resumen}>
+  <article class="contenedor articulo">
+    <div class="ancho articulo-ancho">
+      <header class="articulo-cab">
+        <small class="gris"><a href={ruta('blog/')}>Blog</a> · <time datetime={e.fecha}>{fechaLarga(e.fecha)}</time> · {e.categoria}</small>
+        <h1 class="titular articulo-tit aparece">{e.titulo}</h1>
+        <p class="entradilla aparece">{e.resumen}</p>
+      </header>
+      <div class="bloque-gris articulo-foto aparece"><img class="foto" src={e.foto} alt={e.alt} /></div>
+      <div class="articulo-texto">
+        <p class="t-medio">{e.intro}</p>
+        {e.bloques.map((b) => (
+          <section>
+            <h2>{b.subtitulo}</h2>
+            {b.texto.map((t) => <p>{t}</p>)}
+          </section>
+        ))}
+        <p class="articulo-cierre"><strong>{e.cierre}</strong></p>
+        <a href={ruta('contacto/')} class="boton">Hablemos de tu proyecto</a>
+      </div>
+    </div>
+  </article>
+  <section class="seccion contenedor blog-sec">
+    <div class="ancho blog-ancho">
+      <div class="blog-fila"><h2 class="titular t-grande">Sigue leyendo.</h2><a href={ruta('blog/')} class="boton peq">Ver todo</a></div>
+      <div class="entradas">{otras.map((o) => <TarjetaEntrada e={o} />)}</div>
+    </div>
+  </section>
+  <Contacto />
+</Base>

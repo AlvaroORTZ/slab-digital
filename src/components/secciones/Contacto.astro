@@ -1,5 +1,5 @@
 ---
-import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo } from '../../datos';
+import { marca, responsable } from '../../datos';
 const anio = new Date().getFullYear();
 const barras = [38, 44, 52, 61, 74, 100];
 const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
@@ -25,8 +25,8 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
             <div><strong>Siguientes pasos claros.</strong><p class="gris">Tras la primera reunión te enviamos un plan detallado con plazos.</p></div>
           </div>
           <div class="fundador aparece">
-            <div class="bloque-gris fundador-foto"></div>
-            <div class="fundador-datos"><small>Fundador</small><strong>Nombre Apellido</strong><a class="boton claro" href={`mailto:${marca.email}`}>Escríbele</a></div>
+            <div class="bloque-gris fundador-foto"><img class="foto" src={responsable.foto} alt={`Retrato de ${responsable.nombre}, ${responsable.cargo.toLowerCase()} (foto de muestra)`} loading="lazy" /></div>
+            <div class="fundador-datos"><small>{responsable.cargo}</small><strong>{responsable.nombre}</strong><a class="boton claro" href={`mailto:${marca.email}`}>Escríbele</a></div>
           </div>
         </div>
       </div>
