@@ -4,22 +4,22 @@ Fotos de relleno descargadas de Unsplash (licencia Unsplash: uso libre, también
 
 | Archivo | Foto original |
 |---|---|
-| public/img/proyectos/cronos-collections-portada.webp | https://unsplash.com/photos/UfKsb8GF4FA |
+| public/img/proyectos/cronos-collections-portada.webp | https://unsplash.com/photos/SNlY_Yp0zVo |
 | public/img/proyectos/cronos-collections-1.webp | https://unsplash.com/photos/S0qh0ONK-AE |
 | public/img/proyectos/cronos-collections-2.webp | https://unsplash.com/photos/lBeFmGO00bA |
 | public/img/proyectos/cronos-collections-3.webp | https://unsplash.com/photos/OOHsoUNRxt8 |
 | public/img/proyectos/cronos-collections-4.webp | https://unsplash.com/photos/u1b6E6IkSGQ |
-| public/img/proyectos/ledbox-portada.webp | https://unsplash.com/photos/csDVMvtsS50 |
+| public/img/proyectos/ledbox-portada.webp | https://unsplash.com/photos/QRawWgV6gmo |
 | public/img/proyectos/ledbox-1.webp | https://unsplash.com/photos/5fvMWp1r2n0 |
 | public/img/proyectos/ledbox-2.webp | https://unsplash.com/photos/TNRjg8dWD9c |
 | public/img/proyectos/ledbox-3.webp | https://unsplash.com/photos/1SAnrIxw5OY |
 | public/img/proyectos/ledbox-4.webp | https://unsplash.com/photos/6OF-Ly-5oJY |
-| public/img/proyectos/faustino-perez-portada.webp | https://unsplash.com/photos/fMveBTz2qWw |
+| public/img/proyectos/faustino-perez-portada.webp | https://unsplash.com/photos/CSjytrInmPk |
 | public/img/proyectos/faustino-perez-1.webp | https://unsplash.com/photos/ghsa1586bVU |
 | public/img/proyectos/faustino-perez-2.webp | https://unsplash.com/photos/ddHtguPiVLY |
 | public/img/proyectos/faustino-perez-3.webp | https://unsplash.com/photos/hj1Q5YYz65w |
 | public/img/proyectos/faustino-perez-4.webp | https://unsplash.com/photos/e7EHsvvhP_k |
-| public/img/proyectos/cronoslive-portada.webp | https://unsplash.com/photos/iq2RzBMj-Wg |
+| public/img/proyectos/cronoslive-portada.webp | https://unsplash.com/photos/biHCJxTeo9k |
 | public/img/proyectos/cronoslive-1.webp | https://unsplash.com/photos/bs2Ba7t69mM |
 | public/img/proyectos/cronoslive-2.webp | https://unsplash.com/photos/voRfgeyiBKA |
 | public/img/proyectos/cronoslive-3.webp | https://unsplash.com/photos/p0Sn8X2htRs |
