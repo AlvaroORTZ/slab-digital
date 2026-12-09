@@ -1,6 +1,6 @@
-# newo2 · guía para Claude Code
+# Slab · guía para Claude Code
 
-Web de newo2 (nombre provisional), agencia digital. Proyecto independiente: **no tiene nada que ver con Cronos Collection Cars**; no mezclar código, textos ni datos.
+Web de Slab, agencia digital. Proyecto independiente: **no tiene nada que ver con Cronos Collection Cars**; no mezclar código, textos ni datos.
 
 ## Publicar
 

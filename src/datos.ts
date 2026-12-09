@@ -5,7 +5,7 @@ export const ruta = (p = '') => `${B}${p.replace(/^\//, '')}`;
 
 // Datos de la marca. Todo lo que pone «(provisional)» se cambia aquí.
 export const marca = {
-  nombre: 'newo2',
+  nombre: 'Slab',
   email: 'hola@newo2.com', // (provisional)
   telefono: '+34 600 000 000', // (provisional)
   lema: 'Convertimos la atención en ventas.',
@@ -87,7 +87,7 @@ export const servicios = [
 ];
 
 export const testimonios = [
-  { empresa: 'Cliente 01', sector: 'Piscinas naturales', texto: 'Desde que trabajamos con newo2 recibimos consultas cada día. Tenemos más reuniones, varios proyectos en marcha y las conversiones han subido.' },
+  { empresa: 'Cliente 01', sector: 'Piscinas naturales', texto: 'Desde que trabajamos con Slab recibimos consultas cada día. Tenemos más reuniones, varios proyectos en marcha y las conversiones han subido.' },
   { empresa: 'Cliente 02', sector: 'Arquitectura', texto: 'Ahora llegamos antes y mejor a nuestro público, sobre todo arquitectos y promotores. El camino hasta la venta es más corto.' },
   { empresa: 'Cliente 03', sector: 'Producto sostenible', texto: 'Nos ayudaron a mostrar la calidad y la sostenibilidad de nuestros productos. Hoy hablamos con muchos más profesionales y particulares.' },
 ];
