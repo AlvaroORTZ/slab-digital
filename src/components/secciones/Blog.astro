@@ -1,22 +1,24 @@
 ---
-// Últimas entradas del blog (en la home) o todas (en /blog/).
-import { ruta } from '../../datos';
+// Bloque de blog de la home: titular, dos últimas entradas y una imagen grande «¿Qué hay de nuevo en digital?».
+import { marca, ruta } from '../../datos';
 import { entradas } from '../../blog';
 import TarjetaEntrada from './TarjetaEntrada.astro';
-const { todas = false } = Astro.props;
-const lista = todas ? entradas : entradas.slice(0, 3);
 ---
-<section class={todas ? 'contenedor blog-sec' : 'seccion contenedor blog-sec'}>
+<section class="seccion contenedor blog-sec">
   <div class="ancho blog-ancho">
-    {!todas && (
-      <div class="cabecera">
-        <span class="etiqueta">Blog</span>
-        <div class="cabecera-tit dos">
-          <h2 class="titular t-grande aparece">Novedades e ideas <span class="gris">de nuestro equipo.</span></h2>
-          <a href={ruta('blog/')} class="boton peq">Ver todo</a>
-        </div>
-      </div>
-    )}
-    <div class="entradas">{lista.map((e) => <TarjetaEntrada e={e} />)}</div>
+    <div class="blog-cab">
+      <h2 class="titular t-grande aparece">Novedades e ideas <span class="gris">de nuestro equipo.</span></h2>
+      <p class="gris aparece">Lo último de nuestros proyectos, tendencias y lo que aprendemos por el camino.</p>
+      <a href={ruta('blog/')} class="boton peq aparece">Ver todo</a>
+    </div>
+    <div class="blog-home">
+      {entradas.slice(0, 2).map((e, i) => <TarjetaEntrada e={e} retraso={i * 120} />)}
+      <a href={ruta('blog/')} class="blog-portada aparece" style="transition-delay:240ms">
+        <img src={ruta('img/blog/novedades.webp')} alt="Mujer trabajando con un portátil en casa" loading="lazy" />
+        <strong class="blog-portada-marca">{marca.nombre}.</strong>
+        <span class="blog-portada-mas" aria-hidden="true">+</span>
+        <span class="titular blog-portada-tit">¿Qué hay de nuevo en digital?</span>
+      </a>
+    </div>
   </div>
 </section>

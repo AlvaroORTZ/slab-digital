@@ -1,15 +1,17 @@
 ---
-// Tarjeta de una entrada del blog: foto, fecha, título y resumen.
+// Tarjeta del blog: miniatura arriba a la izquierda, «+» arriba a la derecha y fecha, título y resumen abajo.
+// Con destacada, la foto ocupa toda la tarjeta y el texto va en blanco sobre un degradado.
 import { ruta } from '../../datos';
 import { fechaLarga, type Entrada } from '../../blog';
-interface Props { e: Entrada }
-const { e } = Astro.props;
+interface Props { e: Entrada; destacada?: boolean; retraso?: number }
+const { e, destacada = false, retraso = 0 } = Astro.props;
 ---
-<a href={ruta(`blog/${e.slug}/`)} class="entrada aparece">
-  <div class="bloque-gris entrada-foto"><img class="foto" src={e.foto} alt={e.alt} loading="lazy" /></div>
+<a href={ruta(`blog/${e.slug}/`)} class={`entrada aparece ${destacada ? 'destacada' : ''}`} style={`transition-delay:${retraso}ms`}>
+  <div class="entrada-foto"><img src={e.foto} alt={e.alt} loading="lazy" /></div>
+  {!destacada && <span class="entrada-mas" aria-hidden="true"></span>}
   <div class="entrada-datos">
-    <small class="gris"><time datetime={e.fecha}>{fechaLarga(e.fecha)}</time> · {e.categoria}</small>
+    <small><time datetime={e.fecha}>{fechaLarga(e.fecha)}</time></small>
     <strong class="entrada-tit">{e.titulo}</strong>
-    <p class="gris">{e.resumen}</p>
+    <p>{e.resumen}</p>
   </div>
 </a>
