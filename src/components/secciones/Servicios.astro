@@ -5,33 +5,31 @@ const anio = new Date().getFullYear();
 const barras = [38, 44, 52, 61, 74, 100];
 const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
 ---
-<section id="servicios" class="seccion">
-      <div class="oscuro servicios">
-        <div class="cabecera">
-          <span class="etiqueta">Qué hacemos</span>
-          <div>
-            {conCabecera && <h2 class="titular servicios-tit aparece">Servicios.</h2>}
-            <div class="acordeon">
-              {servicios.map((s, i) => (
-                <details class="servicio" name="servicios">
-                  <summary>
-                    <span class="servicio-num">(00{i + 1})</span>
-                    <span class="servicio-nombre">{s.titulo}</span>
-                    <span class="servicio-mas" aria-hidden="true"></span>
-                  </summary>
-                  <div class="servicio-cuerpo">
-                    <p>{s.texto}</p>
-                    <div>
-                      <span class="gris">Áreas</span>
-                      <ul>{s.categorias.map((c) => <li>{c}</li>)}</ul>
-                    </div>
-                    <div class="servicio-total"><strong class="titular">{s.categorias.length}+</strong><span class="gris">{s.titulo}</span></div>
-                  </div>
-                </details>
-              ))}
+<section id="servicios" class="seccion oscuro servicios">
+  <div class="ancho servicios-ancho">
+    <div class="cabecera">
+      <span class="etiqueta">Qué hacemos</span>
+      {conCabecera && <div class="cabecera-tit"><h2 class="titular t-gigante aparece">Servicios.</h2></div>}
+    </div>
+    <div class="acordeon">
+      {servicios.map((s, i) => (
+        <details class="servicio" name="servicios">
+          <summary>
+            <span class="servicio-num">(00{i + 1})</span>
+            <span class="servicio-nombre">{s.titulo}</span>
+            <span class="servicio-mas" aria-hidden="true"></span>
+          </summary>
+          <div class="servicio-cuerpo">
+            <p>{s.texto}</p>
+            <div>
+              <span class="gris">Áreas</span>
+              <ul>{s.categorias.map((c) => <li>{c}</li>)}</ul>
             </div>
-            <a href={ruta('contacto/')} class="boton claro">Empezar</a>
+            <div class="servicio-total"><strong class="titular">{s.categorias.length}+</strong><span class="gris">{s.titulo}</span></div>
           </div>
-        </div>
-      </div>
-    </section>
+        </details>
+      ))}
+    </div>
+    <a href={ruta('contacto/')} class="boton claro servicios-boton">Empezar</a>
+  </div>
+</section>

@@ -1,15 +1,14 @@
 ---
-import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo } from '../../datos';
 const anio = new Date().getFullYear();
-const barras = [38, 44, 52, 61, 74, 100];
-const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
 ---
 <section class="clientes contenedor">
-      <div class="clientes-cab">
-        <span class="etiqueta">Nuestros clientes</span>
-        <span>Con quién trabajamos (2024–{anio})</span>
-      </div>
-      <ul class="clientes-logos">
-        {Array.from({ length: 6 }, (_, i) => <li class="aparece"><span>Cliente 0{i + 1}</span></li>)}
-      </ul>
-    </section>
+  <div class="clientes-ancho">
+    <div class="clientes-cab">
+      <span class="etiqueta">Nuestros clientes</span>
+      <span>Con quién trabajamos (2024–{anio})</span>
+    </div>
+    <ul class="clientes-logos">
+      {Array.from({ length: 6 }, (_, i) => <li class="aparece"><span>Cliente 0{i + 1}</span></li>)}
+    </ul>
+  </div>
+</section>

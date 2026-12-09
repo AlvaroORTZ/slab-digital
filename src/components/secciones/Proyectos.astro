@@ -1,33 +1,22 @@
 ---
-import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo, ruta } from '../../datos';
+import { proyectos } from '../../datos';
+import TarjetaProyecto from './TarjetaProyecto.astro';
 const { conCabecera = true } = Astro.props;
-const anio = new Date().getFullYear();
-const barras = [38, 44, 52, 61, 74, 100];
-const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
 ---
-<section id="proyectos" class={conCabecera ? "seccion contenedor" : "contenedor"}>
-      {conCabecera && (
+<section id="proyectos" class={conCabecera ? 'seccion proyectos-sec contenedor' : 'contenedor'}>
+  <div class="ancho proyectos-ancho">
+    {conCabecera && (
       <div class="cabecera">
-        <span class="etiqueta">Proyectos <sup>0{proyectos.length}</sup></span>
-        <div>
-          <h2 class="titular aparece">Proyectos. <span class="gris">Lo que hemos hecho y lo que ha conseguido.</span></h2>
-          <p class="entradilla aparece">Cada proyecto empieza con un problema de negocio. Lo resolvemos con ideas claras, diseño cuidado y resultados que se pueden medir.</p>
+        <span aria-hidden="true"></span>
+        <div class="cabecera-tit dos">
+          <h2 class="titular t-gigante aparece">Proyectos.</h2>
+          <p class="subtitulo aparece">Lo que hemos hecho y lo que ha conseguido</p>
         </div>
+        <p class="cabecera-lado aparece">Cada proyecto empieza con un problema de negocio. Lo resolvemos con ideas claras, diseño cuidado y resultados que se pueden medir.</p>
       </div>
-      )}
-      <div class="proyectos">
-        {proyectos.map((p) => (
-          <a href={ruta('contacto/')} class="proyecto aparece">
-            <div class="proyecto-cab">
-              <strong>{p.nombre}</strong><span class="gris">/{p.anio}</span>
-              <span class="puntos" aria-hidden="true">•••</span>
-            </div>
-            <div class={`foto proyecto-foto tono-${p.tono} ${p.foto ? 'con-foto' : ''}`}>
-              {p.foto ? <img src={p.foto} alt={p.alt} loading="lazy" decoding="async" width="840" height="580" /> : <span class="marca-foto">{p.nombre}</span>}
-              {p.logo && <img class="proyecto-logo" src={p.logo} alt={`Logotipo de ${p.nombre}`} loading="lazy" />}
-              <ul class="proyecto-etiquetas">{p.etiquetas.map((t) => <li>{t}</li>)}</ul>
-            </div>
-          </a>
-        ))}
-      </div>
-    </section>
+    )}
+    <div class="proyectos">
+      {proyectos.map((p) => <TarjetaProyecto p={p} />)}
+    </div>
+  </div>
+</section>

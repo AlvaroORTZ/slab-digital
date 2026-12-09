@@ -1,0 +1,132 @@
+---
+// Página interna de cada proyecto, con la misma estructura que las de la referencia:
+// titular, introducción con ficha (año, sector, servicios, cliente), galería, reto, galería, resultado y más proyectos.
+// Las imágenes son bloques grises hasta tener las fotos reales.
+import Base from '../../layouts/Base.astro';
+import TarjetaProyecto from '../../components/secciones/TarjetaProyecto.astro';
+import Contacto from '../../components/secciones/Contacto.astro';
+import { marca, proyectos, ruta } from '../../datos';
+
+export function getStaticPaths() {
+  return proyectos.map((p) => ({ params: { slug: p.slug } }));
+}
+const { slug } = Astro.params;
+const i = proyectos.findIndex((p) => p.slug === slug);
+const p = proyectos[i];
+const otros = [1, 2].map((n) => proyectos[(i + n) % proyectos.length]);
+const anio = new Date().getFullYear();
+---
+<Base titulo={`${p.nombre} · ${marca.nombre}`} descripcion={p.intro}>
+  <section class="contenedor ficha-sec">
+    <div class="ancho ficha-ancho">
+      <h1 class="titular ficha-tit aparece">{p.nombre}</h1>
+      <div class="ficha-cuerpo">
+        <div class="dos-col">
+          <span class="etiqueta">Introducción</span>
+          <p class="entradilla ficha-intro aparece">{p.intro}</p>
+        </div>
+        <div class="ficha-datos">
+          <dl>
+            <div class="fila"><dt>Año</dt><dd>{p.anio}</dd></div>
+            <div class="fila"><dt>Sector</dt><dd>{p.sector}</dd></div>
+            <div class="fila"><dt>Servicios</dt><dd class="ficha-servicios">{p.etiquetas.map((t) => <span>/ {t}</span>)}</dd></div>
+            <div class="fila"><dt>Cliente</dt><dd></dd></div>
+          </dl>
+          <div class="dos-col"><span></span><img class="ficha-logo" src={p.logo} alt={`Logotipo de ${p.nombre}`} /></div>
+        </div>
+      </div>
+      <div class="galeria-dos">
+        <div class="bloque-gris imagen aparece" role="img" aria-label="Imagen del proyecto (pendiente)"></div>
+        <div class="bloque-gris imagen aparece" role="img" aria-label="Imagen del proyecto (pendiente)"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contenedor ficha-bloque">
+    <div class="ancho dos-col">
+      <span class="etiqueta">El reto</span>
+      <div class="ficha-texto aparece">
+        <p class="t-medio">{p.reto}</p>
+        <p class="subtitulo">{p.retoTexto}</p>
+        <a href={ruta('proyectos/')} class="boton peq">Ver todos los proyectos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contenedor ficha-bloque">
+    <div class="ancho galeria-ancha">
+      <div class="bloque-gris imagen aparece" role="img" aria-label="Imagen del proyecto (pendiente)"></div>
+      <div class="bloque-gris imagen aparece" role="img" aria-label="Imagen del proyecto (pendiente)"></div>
+    </div>
+  </section>
+
+  <section class="contenedor ficha-bloque">
+    <div class="ancho dos-col">
+      <span class="etiqueta">El resultado</span>
+      <div class="ficha-texto aparece">
+        <p class="t-medio">{p.resultado}</p>
+        <p class="subtitulo">{p.resultadoTexto}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contenedor ficha-bloque">
+    <div class="ancho mas-proyectos">
+      <div class="mas-cab">
+        <div class="mas-fila">
+          <h2 class="titular t-gigante aparece">Más proyectos.</h2>
+          <a href={ruta('proyectos/')} class="boton peq">Ver todos</a>
+        </div>
+        <p class="anio">(2024–{String(anio).slice(2)})</p>
+      </div>
+      <div class="proyectos">{otros.map((o) => <TarjetaProyecto p={o} />)}</div>
+    </div>
+  </section>
+
+  <div class="ficha-contacto"><Contacto /></div>
+</Base>
+
+<style>
+  /* Medidas de las páginas de proyecto de la referencia: 340 px hasta el titular y 180 px entre bloques */
+  .ficha-sec { padding-top: 340px; }
+  .ficha-ancho { display: flex; flex-direction: column; gap: 120px; }
+  .ficha-tit { font-size: 148px; line-height: .96; letter-spacing: -.01em; }
+  .ficha-cuerpo { display: flex; flex-direction: column; gap: 100px; }
+  .dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; align-items: start; }
+  .ficha-intro { max-width: 630px; }
+  .ficha-datos { display: flex; flex-direction: column; gap: 60px; }
+  dl { margin: 0; border-top: 1px solid var(--gris-claro); }
+  .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .fila dt, .fila dd { margin: 0; }
+  .fila dd { grid-column: 2; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 19px 0; border-bottom: 1px solid var(--gris-claro); font-size: 15px; line-height: 1.4; font-weight: 500; }
+  .fila dt { grid-column: 2; grid-row: 1; align-self: center; z-index: 1; font-size: 12px; line-height: 1.3; font-weight: 500; letter-spacing: -.03em; }
+  .fila dd { grid-row: 1; justify-content: flex-end; min-height: 59px; }
+  .ficha-servicios { flex-wrap: wrap; column-gap: 10px !important; }
+  .ficha-logo { grid-column: 2; width: 114px; height: 54px; object-fit: contain; object-position: left; filter: brightness(0); }
+  .galeria-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding-top: 20px; }
+  .galeria-dos .imagen { aspect-ratio: 758 / 608; border-radius: 25px; }
+  .ficha-bloque { margin-top: 180px; }
+  .ficha-texto { grid-column: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 40px; }
+  .ficha-texto .boton { margin-top: 20px; }
+  .galeria-ancha { display: flex; flex-direction: column; gap: 4px; }
+  .galeria-ancha .imagen { aspect-ratio: 1520 / 930; border-radius: 25px; }
+  .mas-proyectos { display: flex; flex-direction: column; gap: 100px; }
+  .mas-cab { display: flex; flex-direction: column; gap: 22px; }
+  .mas-fila { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+  .mas-fila .boton { margin-bottom: 12px; }
+  .ficha-contacto :global(.contacto-sec) { margin-top: 180px; }
+  @media (max-width: 1199px) { .ficha-sec { padding-top: 220px; } .ficha-tit { font-size: 110px; } .ficha-bloque, .ficha-contacto :global(.contacto-sec) { margin-top: 120px; } }
+  @media (max-width: 809px) {
+    .ficha-sec { padding-top: 140px; }
+    .ficha-ancho, .ficha-cuerpo { gap: 50px; }
+    .ficha-tit { font-size: clamp(52px, 15vw, 80px); }
+    .dos-col { grid-template-columns: 1fr; gap: 18px; }
+    .fila { grid-template-columns: 1fr; }
+    .fila dt, .fila dd, .ficha-texto, .ficha-logo { grid-column: 1; }
+    .galeria-dos { grid-template-columns: 1fr; }
+    .ficha-bloque, .ficha-contacto :global(.contacto-sec) { margin-top: 80px; }
+    .ficha-texto { gap: 24px; }
+    .mas-proyectos { gap: 40px; }
+    .mas-fila { flex-direction: column; align-items: flex-start; }
+  }
+</style>

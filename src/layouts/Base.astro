@@ -21,6 +21,11 @@ const { titulo = `${marca.nombre} · Agencia digital`, descripcion = 'Diseño we
     <!-- Si venimos de otra página con el telón, la nueva empieza tapada (sin parpadeo) -->
     <script is:inline>
       try { if (sessionStorage.getItem('telon') === '1') { sessionStorage.removeItem('telon'); document.documentElement.classList.add('llegando'); } } catch (e) {}
+      // Pantalla de entrada con el logo: solo al entrar en la web, no al pasar de una página a otra
+      if (!document.documentElement.classList.contains('llegando') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('entrando');
+        setTimeout(function () { document.documentElement.classList.remove('entrando'); }, 1500);
+      }
     </script>
   </head>
   <body>
@@ -30,6 +35,8 @@ const { titulo = `${marca.nombre} · Agencia digital`, descripcion = 'Diseño we
       <Pie />
     </div>
     <div class="telon" aria-hidden="true"></div>
+    <!-- Pantalla de entrada: logo a pantalla completa que se va casi al instante. Logo provisional en texto (cambiar por el SVG cuando exista) -->
+    <div class="entrada" aria-hidden="true"><span class="entrada-logo titular"><i></i>{marca.logoEntrada}</span></div>
     <script>
       import { iniciarTransiciones } from '../transiciones';
       iniciarTransiciones();

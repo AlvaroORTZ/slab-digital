@@ -9,6 +9,7 @@ export const marca = {
   email: 'hola@newo2.com', // (provisional)
   telefono: '+34 600 000 000', // (provisional)
   lema: 'Convertimos la atención en ventas.',
+  logoEntrada: 'SLAB.', // texto de la pantalla de entrada (provisional hasta tener el logo)
 };
 
 export const enlaces = [
@@ -19,14 +20,47 @@ export const enlaces = [
   { texto: 'Contacto', url: ruta('contacto/') },
 ];
 
-// Proyectos de ejemplo: cambiar por los reales (nombre, año, servicios, foto en /public/img/proyectos/, texto alternativo y, si hay, logo en blanco en /public/img/logos/, que se pone delante de la foto).
+// Proyectos de ejemplo: cambiar por los reales. De momento todos llevan el mismo logo provisional
+// (public/img/logos/proyecto-laguna.svg, en blanco) y las imágenes son bloques grises que marcan dónde irán las fotos.
+// Cada proyecto tiene su página en /proyectos/<slug>/.
+const LOGO_PROVISIONAL = ruta('img/logos/proyecto-laguna.svg');
 export const proyectos = [
-  { nombre: 'Proyecto Laguna', foto: ruta('img/proyectos/proyecto-laguna.webp'), logo: ruta('img/logos/proyecto-laguna.svg'), alt: 'App móvil de Proyecto Laguna en un iPhone sobre una superficie gris texturizada', anio: 2025, tono: 'a', etiquetas: ['Marketing de resultados', 'Diseño web', 'Desarrollo', 'Notoriedad de marca'] },
-  { nombre: 'Obrador Dulce', foto: ruta('img/proyectos/obrador-dulce.webp'), alt: 'Pantalla de Obrador Dulce en un reloj inteligente con correa verde', anio: 2025, tono: 'b', etiquetas: ['Branding'] },
-  { nombre: 'Bosque Estudio', foto: ruta('img/proyectos/bosque-estudio.webp'), alt: 'Tarjetas de visita amarillas de Bosque Estudio en las manos', anio: 2024, tono: 'c', etiquetas: ['Diseño web', 'Marketing de resultados', 'SEO'] },
-  { nombre: 'Fachadas Norte', foto: ruta('img/proyectos/fachadas-norte.webp'), alt: 'Web móvil de Fachadas Norte en un iPhone sobre fondo naranja', anio: 2024, tono: 'd', etiquetas: ['Branding', 'Diseño web', 'Desarrollo'] },
-  { nombre: 'Taller Martín', foto: ruta('img/proyectos/taller-martin.webp'), alt: 'Cartel publicitario digital de Taller Martín en una estación', anio: 2024, tono: 'e', etiquetas: ['Diseño web', 'Branding'] },
-  { nombre: 'Grupo Horizonte', foto: ruta('img/proyectos/grupo-horizonte.webp'), alt: 'Web de Grupo Horizonte en un portátil sobre una silla transparente', anio: 2023, tono: 'f', etiquetas: ['Diseño web', 'Desarrollo', 'Branding', 'SEO'] },
+  {
+    slug: 'proyecto-laguna', nombre: 'Proyecto Laguna', logo: LOGO_PROVISIONAL, anio: 2025, sector: 'Ocio y turismo',
+    etiquetas: ['Marketing de resultados', 'Diseño web', 'Desarrollo', 'Notoriedad de marca'],
+    intro: 'Proyecto Laguna es una marca de ocio al aire libre con años de recorrido. La ayudamos a diferenciarse en un mercado lleno de copias con una marca y un embudo de captación que transmiten claridad, confianza y llevan a la venta.',
+    reto: 'Su sector está lleno de competidores que prometen lo mismo y la marca no conseguía explicar por qué era distinta.',
+    retoTexto: 'Rehicimos su presencia digital con un mensaje claro, una web pensada para convertir y campañas que llevan a la gente adecuada hasta el formulario.',
+    resultado: 'En tres meses, las consultas cualificadas se multiplicaron y el equipo comercial empezó a cerrar antes.',
+    resultadoTexto: 'Posicionamiento, web nueva y campañas trabajando juntos desde el primer día, con medición para saber qué funciona.',
+  },
+  {
+    slug: 'obrador-dulce', nombre: 'Obrador Dulce', logo: LOGO_PROVISIONAL, anio: 2025, sector: 'Alimentación',
+    etiquetas: ['Branding'],
+    intro: 'Obrador Dulce elabora repostería artesanal y quería dar el salto a tiendas gourmet sin perder su esencia de obrador de barrio.',
+    reto: 'La marca no estaba a la altura del producto y en el lineal pasaba desapercibida.',
+    retoTexto: 'Creamos una identidad nueva, un sistema de envases y un tono de voz cercano que se reconoce de un vistazo.',
+    resultado: 'Entró en nuevas tiendas en el primer trimestre y las ventas en línea crecieron de forma constante.',
+    resultadoTexto: 'Una marca coherente en el envase, la web y las redes, preparada para crecer.',
+  },
+  {
+    slug: 'bosque-estudio', nombre: 'Bosque Estudio', logo: LOGO_PROVISIONAL, anio: 2024, sector: 'Arquitectura',
+    etiquetas: ['Diseño web', 'Marketing de resultados', 'SEO'],
+    intro: 'Bosque Estudio es un estudio de arquitectura que necesitaba una web que mostrara su trabajo y atrajera clientes de su zona.',
+    reto: 'Tenía buenos proyectos, pero nadie los encontraba en los buscadores.',
+    retoTexto: 'Diseñamos una web rápida centrada en sus obras y trabajamos el SEO local y los contenidos para aparecer cuando se les busca.',
+    resultado: 'Las visitas desde buscadores se triplicaron y llegan más encargos de clientes de su zona.',
+    resultadoTexto: 'Web, SEO y campañas medidas mes a mes para seguir mejorando.',
+  },
+  {
+    slug: 'fachadas-norte', nombre: 'Fachadas Norte', logo: LOGO_PROVISIONAL, anio: 2024, sector: 'Construcción',
+    etiquetas: ['Branding', 'Diseño web', 'Desarrollo'],
+    intro: 'Fachadas Norte rehabilita fachadas para comunidades de vecinos y empresas, y quería una imagen a la altura de sus obras.',
+    reto: 'Su imagen no transmitía la seriedad ni la calidad de su trabajo frente a constructoras más grandes.',
+    retoTexto: 'Renovamos la marca y construimos una web clara, con casos reales y un presupuesto en línea sencillo.',
+    resultado: 'Más peticiones de presupuesto y reuniones con administradores de fincas desde el primer mes.',
+    resultadoTexto: 'Una marca sólida y una web que trabaja para el equipo comercial.',
+  },
 ];
 
 export const servicios = [

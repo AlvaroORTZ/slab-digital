@@ -1,0 +1,18 @@
+---
+// Tarjeta de proyecto: barra con nombre y año, y debajo la imagen (de momento un bloque gris con el logo).
+import { ruta } from '../../datos';
+interface Props { p: { slug: string; nombre: string; anio: number; logo?: string; etiquetas: string[] } }
+const { p } = Astro.props;
+---
+<a href={ruta(`proyectos/${p.slug}/`)} class="proyecto aparece">
+  <div class="proyecto-cab">
+    <strong>{p.nombre}</strong><span class="proyecto-anio">/{p.anio}</span>
+    <span class="puntos" aria-hidden="true">•••</span>
+  </div>
+  <div class="proyecto-marco">
+    <div class="bloque-gris proyecto-foto" role="img" aria-label={`Imagen de ${p.nombre} (pendiente)`}>
+      {p.logo && <img class="proyecto-logo" src={p.logo} alt={`Logotipo de ${p.nombre}`} loading="lazy" />}
+      <ul class="proyecto-etiquetas">{p.etiquetas.map((t) => <li>{t}</li>)}</ul>
+    </div>
+  </div>
+</a>
