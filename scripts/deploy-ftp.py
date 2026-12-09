@@ -57,12 +57,22 @@ def remote_site_present(ftp, local_manifest):
 
 def connect_ftp():
     """Connect to FTP server with proper configuration."""
-    host = os.environ.get("FTP_HOST")
-    user = os.environ.get("FTP_USER")
-    password = os.environ.get("FTP_PASSWORD")
+    raw = {k: os.environ.get(k) or "" for k in ("FTP_HOST", "FTP_USER", "FTP_PASSWORD")}
+    # Al pegar los secretos es fácil colar un espacio o un salto de línea: se quitan.
+    for k, v in raw.items():
+        if v != v.strip():
+            print(f"   ⚠ {k} tenía espacios o saltos de línea al principio o al final; se ignoran")
+    host = raw["FTP_HOST"].strip()
+    for prefix in ("ftp://", "ftps://"):
+        if host.lower().startswith(prefix):
+            host = host[len(prefix):]
+    host = host.rstrip("/")
+    user = raw["FTP_USER"].strip()
+    password = raw["FTP_PASSWORD"].strip()
 
     if not all([host, user, password]):
         raise ValueError("Missing FTP credentials: FTP_HOST, FTP_USER, or FTP_PASSWORD")
+    print(f"   Usuario: {len(user)} caracteres{' (con @)' if '@' in user else ' (sin @)'}")
 
     ftp = FTP_TLS(encoding="latin-1")
     ftp.connect(host, 21, timeout=30)
@@ -75,7 +85,17 @@ def connect_ftp():
         ftp.connect(host, 21, timeout=30)
         ftp.login(user, password)
         return ftp
-    ftp.login(user, password)
+    try:
+        ftp.login(user, password)
+    except error_perm as e:
+        if not str(e).startswith("530"):
+            raise
+        # Algunos servidores rechazan el usuario por FTPS y lo aceptan en FTP plano.
+        print(f"   ⚠ Acceso rechazado por FTPS ({e}); se reintenta en FTP sin cifrar")
+        ftp = FTP(encoding="latin-1")
+        ftp.connect(host, 21, timeout=30)
+        ftp.login(user, password)
+        return ftp
     ftp.prot_p()
     print("   🔒 Conexión cifrada (FTPS)")
     return ftp
@@ -93,7 +113,7 @@ def deploy_files():
         # Connect to FTP
         print("🔗 Connecting to FTP server...")
         ftp = connect_ftp()
-        print(f"   Connected to {os.environ.get('FTP_HOST')}\n")
+        print("   Conectado\n")
 
         try:
             # Download remote manifest
