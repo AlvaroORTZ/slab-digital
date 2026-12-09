@@ -23,8 +23,8 @@ src/layouts/Base.astro            Plantilla: cabecera, pie, telón de transició
 src/transiciones.ts               Transición entre páginas (telón negro que sube, tapa y se va por arriba)
 src/components/Cabecera.astro     Barra superior (texto que rueda al pasar el ratón) y menú a pantalla completa en móvil
 src/components/PaginaCabecera.astro  Titular gigante de las páginas interiores
-src/components/secciones/*.astro  Secciones de la home, reutilizadas en las demás páginas
-src/pages/                        Inicio, nosotros, proyectos, servicios y contacto
+src/components/secciones/*.astro  Secciones de la home, reutilizadas en las demás páginas (TarjetaProyecto.astro: tarjeta de proyecto)
+src/pages/                        Inicio, nosotros, proyectos (lista y una página por proyecto en proyectos/[slug].astro), servicios y contacto
 src/assets/                       Texturas SVG (las procesa Astro para que valgan con cualquier raíz)
 src/styles/global.css / inicio.css  Estilos
 public/img/proyectos/             Fotos de proyectos
@@ -36,3 +36,4 @@ public/img/proyectos/             Fotos de proyectos
 - Referencia de diseño y movimiento: blunt.ae (estructura y transiciones), con contenido propio. No copiar textos, logos ni fotos de esa web.
 - Testimonios, cifras, equipo, email y teléfono son de ejemplo: sustituirlos por los reales antes de publicar.
 - Todas las imágenes con `alt` descriptivo.
+- Espaciado copiado de blunt.ae (medido a 1700 px): márgenes 36 px, contenido máx. 1520 px, 108 px entre secciones, rejillas de 4 columnas con 4 px de hueco, radios 18/25 px. Mientras no haya fotos, las imágenes son bloques grises (`.bloque-gris`).

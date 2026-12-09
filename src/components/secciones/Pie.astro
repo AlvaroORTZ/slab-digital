@@ -5,24 +5,32 @@ const barras = [38, 44, 52, 61, 74, 100];
 const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
 ---
 <footer class="pie contenedor">
+  <div class="ancho">
     <div class="pie-sup">
-      <p class="pie-frase gris">De la idea a la ejecución, convertimos ideas digitales en motores de crecimiento que funcionan.</p>
+      <p class="t-medio pie-frase">De la idea a la ejecución, convertimos ideas digitales en motores de crecimiento que funcionan.</p>
       <form class="boletin" id="boletin">
         <h3>Boletín</h3>
-        <label>Tu nombre*<input name="nombre" required /></label>
-        <label>Email*<input name="email" type="email" required /></label>
-        <button class="boton" type="submit">Suscribirme</button>
+        <div class="boletin-campos">
+          <label>Tu nombre*<input name="nombre" required /></label>
+          <label>Email*<input name="email" type="email" required /></label>
+        </div>
+        <button class="boton peq" type="submit">Suscribirme</button>
         <small class="gris">Suscríbete y te contamos las últimas tendencias en diseño digital.</small>
       </form>
     </div>
-    <div class="pie-cols">
-      <div><strong>Contacto</strong><p>{marca.telefono}</p><a class="pie-email" href={`mailto:${marca.email}`}>{marca.email}</a></div>
-      <div><strong class="titular logo-peq">{marca.nombre}.</strong><small class="gris">Navegación</small><ul>{enlaces.map((e) => <li><a href={e.url}>{e.texto}</a></li>)}</ul></div>
-      <div><strong>Proyectos <sup>0{proyectos.length}</sup></strong><small class="gris">Redes</small><ul><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+    <div class="pie-inf">
+      <div class="pie-contacto"><span class="cruz" aria-hidden="true">+</span><div class="pie-contacto-datos"><p>{marca.telefono}</p><a class="pie-email" href={`mailto:${marca.email}`}>{marca.email}</a></div></div>
+      <div class="pie-der">
+        <div class="pie-cols">
+          <div><span class="cruz" aria-hidden="true">+</span><div class="pie-lista"><small class="gris">Navegación</small><ul>{enlaces.map((e) => <li><a href={e.url}>{e.texto}</a></li>)}</ul></div></div>
+          <div><span class="cruz" aria-hidden="true">+</span><div class="pie-lista"><small class="gris">Redes</small><ul><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li></ul></div></div>
+        </div>
+        <div class="pie-logo"><span class="titular">{marca.nombre}<i></i></span><p>Agencia digital</p></div>
+      </div>
     </div>
-    <div class="pie-logo"><span class="titular">{marca.nombre}<i></i></span><p>Agencia digital</p></div>
-  </footer>
-  <div class="pie-legal"><span>© {anio} {marca.nombre}. Todos los derechos reservados.</span><a href={ruta('contacto/')}>Política de privacidad</a><span>Web en construcción</span></div>
+  </div>
+</footer>
+<div class="pie-legal"><div class="ancho pie-legal-fila"><span>© {anio} {marca.nombre}. Todos los derechos reservados.</span><a href={ruta('contacto/')}>Política de privacidad</a><span>Web en construcción</span></div></div>
 
 <script is:inline define:vars={{ email: marca.email }}>
   const boletin = document.getElementById('boletin');

@@ -4,8 +4,9 @@ const anio = new Date().getFullYear();
 const barras = [38, 44, 52, 61, 74, 100];
 const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
 ---
-<section class="contenedor caso">
-      <div class="foto tono-a caso-foto aparece">
+<section class="seccion contenedor">
+  <div class="ancho caso">
+      <div class="bloque-gris caso-foto aparece">
         <div class="caso-sup"><strong>Caso de estudio · Cliente 01</strong><small>Desarrollo web<br />Marketing de resultados</small></div>
         <p class="caso-frase">De la notoriedad a contactos de calidad, y una marca que destaca en su sector.</p>
         <a href={ruta('contacto/')} class="caso-enlace">Caso de estudio ↗</a>
@@ -29,4 +30,5 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
           <ul class="barras">{barras.map((b, i) => <li style={`--alto:${b}%`} class={i === barras.length - 1 ? 'ultima' : ''}><span>{meses[i]}</span></li>)}</ul>
         </div>
       </div>
-    </section>
+  </div>
+</section>

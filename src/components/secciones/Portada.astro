@@ -1,16 +1,13 @@
 ---
-import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo } from '../../datos';
-const anio = new Date().getFullYear();
-const barras = [38, 44, 52, 61, 74, 100];
-const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
+import { marca } from '../../datos';
 ---
-<section class="portada contenedor">
-      <div class="portada-tarjeta">
-        <div class="portada-fondo" aria-hidden="true"></div>
-        <div class="portada-texto">
-          <h1 class="titular aparece">{marca.nombre} convierte la atención en ventas.</h1>
-          <p class="portada-sub aparece">Diseño web, branding, redes sociales, SEO preparado para la IA y marketing de resultados.</p>
-          <p class="portada-nota aparece">Empezamos por entender tu negocio: tus cifras, tus retos y tus clientes. Después construimos lo que falta: identidad, alcance, claridad y crecimiento.</p>
-        </div>
-      </div>
-    </section>
+<section class="portada">
+  <div class="portada-tarjeta">
+    <div class="portada-fondo" aria-hidden="true"></div>
+    <div class="portada-texto">
+      <h1 class="titular aparece">{marca.nombre} convierte la atención en ventas.</h1>
+      <p class="portada-sub aparece">Diseño web, branding, redes sociales, SEO preparado para la IA y marketing de resultados.</p>
+      <p class="portada-nota aparece">Empezamos por entender tu negocio: tus cifras, tus retos y tus clientes. Después construimos lo que falta: identidad, alcance, claridad y crecimiento.</p>
+    </div>
+  </div>
+</section>
