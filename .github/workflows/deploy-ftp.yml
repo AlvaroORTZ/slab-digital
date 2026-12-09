@@ -20,7 +20,11 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci
-      - run: npm run build
+      - name: Compilar para https://slabdigital.es/
+        env:
+          SITE_URL: https://slabdigital.es
+          BASE_PATH: /
+        run: npm run build
       - name: Subir por FTP
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
