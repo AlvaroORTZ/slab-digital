@@ -5,8 +5,8 @@ Web de newo2 (nombre provisional), agencia digital. Proyecto independiente: **no
 ## Publicar
 
 - Cada push a `main` ejecuta `.github/workflows/deploy-ftp.yml`: compila con Astro y sube `dist/` por FTP (`scripts/deploy-ftp.py`, subida incremental). Mientras no existan los secretos `FTP_HOST`, `FTP_USER` y `FTP_PASSWORD` en GitHub, solo compila.
-- Cada push a `main` también publica en GitHub Pages (`.github/workflows/pages.yml`): https://alvaroortz.github.io/slab-digital/ (requiere Settings → Pages → Source: GitHub Actions).
-- Rutas internas siempre con `ruta()` de `src/datos.ts` (nunca `/algo/` a pelo): en Pages la raíz es `/slab-digital/` y en el hosting propio `/` (variable BASE_PATH al compilar).
+- Cada push a `main` también publica en GitHub Pages (`.github/workflows/pages.yml`) con dominio propio: https://slabdigital.es/ (Settings → Pages → Source: GitHub Actions y Custom domain: slabdigital.es). La antigua alvaroortz.github.io/slab-digital/ redirige al dominio.
+- Rutas internas siempre con `ruta()` de `src/datos.ts` (nunca `/algo/` a pelo): la raíz se fija con la variable BASE_PATH al compilar (hoy `/` en todas partes).
 - Al terminar cada cambio pedido: commit en `main` con mensaje claro en español y push.
 - Nunca subir `.env` ni contraseñas (van en GitHub Secrets).
 

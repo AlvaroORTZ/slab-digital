@@ -1,4 +1,4 @@
-// Raíz de la web: «/» en el hosting propio y «/slab-digital/» en GitHub Pages (BASE_PATH al compilar).
+// Raíz de la web: «/» en slabdigital.es (BASE_PATH al compilar; antes «/slab-digital/» en github.io).
 export const B = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 /** Ruta interna con la raíz delante: ruta('contacto/') → /slab-digital/contacto/ */
 export const ruta = (p = '') => `${B}${p.replace(/^\//, '')}`;
