@@ -11,7 +11,7 @@ export interface Entrada {
   foto: string;
   alt: string;
   intro: string;
-  bloques: { subtitulo: string; texto: string[] }[];
+  bloques: { subtitulo: string; texto: string[]; lista?: string[] }[];
   cierre: string;
 }
 
@@ -46,7 +46,7 @@ export const entradas: Entrada[] = [
     bloques: [
       { subtitulo: 'Cada color cuenta algo', texto: ['Los azules transmiten confianza y calma; los rojos, energía y urgencia; los verdes, naturaleza y equilibrio; los negros, elegancia y autoridad. No son reglas fijas, pero sí asociaciones que el público ya trae aprendidas.'] },
       { subtitulo: 'Contexto y competencia', texto: ['Un color funciona en relación con los demás. Si todo tu sector usa azul, un tono distinto puede ayudarte a destacar, siempre que encaje con lo que quieres transmitir.'] },
-      { subtitulo: 'Un sistema, no un color', texto: ['Una paleta útil tiene un color principal, uno o dos de apoyo y neutros para el texto y los fondos. Y debe cumplir el contraste mínimo para que todo el mundo pueda leer.'] },
+      { subtitulo: 'Un sistema, no un color', texto: ['Una paleta útil tiene:'], lista: ['Un color principal que te identifique', 'Uno o dos colores de apoyo', 'Neutros para textos y fondos', 'Contraste suficiente para que todo el mundo pueda leer'] },
     ],
     cierre: 'Define tu paleta con intención y úsala con constancia: así el color se convierte en memoria de marca.',
   },
@@ -60,9 +60,10 @@ export const entradas: Entrada[] = [
     alt: 'Persona revisando gráficas de analítica web en un portátil',
     intro: 'Nadie espera a que cargue una web lenta, sobre todo desde el móvil. Una página que tarda demasiado pierde visitas, posiciones en Google y, al final, ventas.',
     bloques: [
-      { subtitulo: 'Lo que más pesa', texto: ['Imágenes sin optimizar, demasiados scripts de terceros y plantillas cargadas de funciones que no se usan son los culpables habituales.'] },
+      { subtitulo: 'Lo que más pesa', texto: ['Casi siempre son los mismos culpables:'], lista: ['Imágenes grandes sin comprimir', 'Demasiados scripts de terceros', 'Plantillas cargadas de funciones que no se usan', 'Un alojamiento lento o sin caché'] },
       { subtitulo: 'Mejoras rápidas', texto: ['Servir imágenes en formatos modernos y al tamaño justo, cargar solo lo necesario y alojar las fuentes en tu propio dominio suele dar una mejora visible en pocos días.'] },
       { subtitulo: 'Medir con datos reales', texto: ['Herramientas como PageSpeed Insights muestran cómo perciben tu web los usuarios reales. Revísalas tras cada cambio importante.'] },
+      { subtitulo: 'Lo que ganas', texto: ['Una web rápida suele traer:'], lista: ['Más conversiones', 'Mejores posiciones en Google', 'Usuarios más satisfechos', 'Menos rebote'] },
     ],
     cierre: 'Una web rápida se nota en la experiencia, en el posicionamiento y en la cuenta de resultados.',
   },
