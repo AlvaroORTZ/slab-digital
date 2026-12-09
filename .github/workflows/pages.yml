@@ -24,10 +24,10 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci
-      - name: Compilar para https://alvaroortz.github.io/new-o2/
+      - name: Compilar para https://alvaroortz.github.io/slab-digital/
         env:
           SITE_URL: https://alvaroortz.github.io
-          BASE_PATH: /new-o2/
+          BASE_PATH: /slab-digital/
         run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
