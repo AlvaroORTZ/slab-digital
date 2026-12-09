@@ -1,5 +1,5 @@
 ---
-import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo, ruta } from '../../datos';
+import { ruta, imagenes } from '../../datos';
 const anio = new Date().getFullYear();
 const barras = [38, 44, 52, 61, 74, 100];
 const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
@@ -7,6 +7,7 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
 <section class="seccion contenedor">
   <div class="ancho caso">
       <div class="bloque-gris caso-foto aparece">
+        <img class="foto oscurece" src={imagenes.caso} alt="Mujer con traje negro posando en la calle, imagen del caso de estudio" loading="lazy" />
         <div class="caso-sup"><strong>Caso de estudio · Cliente 01</strong><small>Desarrollo web<br />Marketing de resultados</small></div>
         <p class="caso-frase">De la notoriedad a contactos de calidad, y una marca que destaca en su sector.</p>
         <a href={ruta('contacto/')} class="caso-enlace">Caso de estudio ↗</a>

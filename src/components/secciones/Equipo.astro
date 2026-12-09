@@ -1,5 +1,5 @@
 ---
-import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo, ruta } from '../../datos';
+import { equipo, ruta } from '../../datos';
 const anio = new Date().getFullYear();
 const barras = [38, 44, 52, 61, 74, 100];
 const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
@@ -15,7 +15,7 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
         </div>
         <div class="equipo-fichas">
           {equipo.map((p) => (
-            <div class="bloque-gris ficha aparece"><span class="ficha-cargo">+ {p.cargo}</span><strong class="ficha-nombre">{p.nombre}</strong></div>
+            <div class="bloque-gris ficha aparece"><img class="foto oscurece-abajo" src={p.foto} alt={`Retrato de ${p.nombre}, ${p.cargo.toLowerCase()} (foto de muestra)`} loading="lazy" /><span class="ficha-cargo">+ {p.cargo}</span><strong class="ficha-nombre">{p.nombre}</strong></div>
           ))}
         </div>
       </div>

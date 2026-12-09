@@ -1,5 +1,5 @@
 ---
-import { marca, ruta } from '../../datos';
+import { marca, ruta, imagenes } from '../../datos';
 ---
 <section id="nosotros" class="seccion contenedor">
   <div class="ancho porque-ancho">
@@ -11,6 +11,7 @@ import { marca, ruta } from '../../datos';
     </div>
     <div class="porque">
       <div class="bloque-gris porque-foto aparece">
+        <img class="foto oscurece" src={imagenes.porque} alt="Equipo trabajando junto en una oficina luminosa" loading="lazy" />
         <span class="mas" aria-hidden="true">+</span>
         <div class="porque-foto-pie">
           <p>Tu socio digital para crecer: estrategia, diseño y resultados medibles.</p>

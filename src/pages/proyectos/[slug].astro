@@ -1,7 +1,7 @@
 ---
 // Página interna de cada proyecto, con la misma estructura que las de la referencia:
 // titular, introducción con ficha (año, sector, servicios, cliente), galería, reto, galería, resultado y más proyectos.
-// Las imágenes son bloques grises hasta tener las fotos reales.
+// Las imágenes son fotos de relleno (Unsplash) hasta tener las reales.
 import Base from '../../layouts/Base.astro';
 import TarjetaProyecto from '../../components/secciones/TarjetaProyecto.astro';
 import Contacto from '../../components/secciones/Contacto.astro';
@@ -36,8 +36,8 @@ const anio = new Date().getFullYear();
         </div>
       </div>
       <div class="galeria-dos">
-        <div class="bloque-gris imagen aparece" role="img" aria-label="Imagen del proyecto (pendiente)"></div>
-        <div class="bloque-gris imagen aparece" role="img" aria-label="Imagen del proyecto (pendiente)"></div>
+        <div class="bloque-gris imagen aparece"><img class="foto" src={p.galeria[0]} alt={`Imagen de muestra 1 del proyecto ${p.nombre}`} loading="lazy" /></div>
+        <div class="bloque-gris imagen aparece"><img class="foto" src={p.galeria[1]} alt={`Imagen de muestra 2 del proyecto ${p.nombre}`} loading="lazy" /></div>
       </div>
     </div>
   </section>
@@ -55,8 +55,8 @@ const anio = new Date().getFullYear();
 
   <section class="contenedor ficha-bloque">
     <div class="ancho galeria-ancha">
-      <div class="bloque-gris imagen aparece" role="img" aria-label="Imagen del proyecto (pendiente)"></div>
-      <div class="bloque-gris imagen aparece" role="img" aria-label="Imagen del proyecto (pendiente)"></div>
+      <div class="bloque-gris imagen aparece"><img class="foto" src={p.galeria[2]} alt={`Imagen de muestra 3 del proyecto ${p.nombre}`} loading="lazy" /></div>
+      <div class="bloque-gris imagen aparece"><img class="foto" src={p.galeria[3]} alt={`Imagen de muestra 4 del proyecto ${p.nombre}`} loading="lazy" /></div>
     </div>
   </section>
 

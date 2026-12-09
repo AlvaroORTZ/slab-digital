@@ -1,5 +1,5 @@
 ---
-import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo } from '../../datos';
+import { marca, imagenes } from '../../datos';
 const anio = new Date().getFullYear();
 const barras = [38, 44, 52, 61, 74, 100];
 const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
@@ -14,6 +14,7 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
       </div>
     </div>
     <div class="bloque-gris video aparece">
+      <img class="foto" src={imagenes.video} alt="Formas abstractas oscuras, fotograma de presentación del vídeo" loading="lazy" />
       <button type="button" class="video-boton" aria-label="Ver el vídeo de presentación (próximamente)">
         <span class="video-play" aria-hidden="true"></span>
         <span><strong>Ver vídeo</strong><br /><small>(2024–{anio})</small></span>
