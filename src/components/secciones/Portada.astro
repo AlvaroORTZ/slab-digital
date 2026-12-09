@@ -1,9 +1,12 @@
 ---
-import { marca } from '../../datos';
+import { marca, ruta } from '../../datos';
+// Vídeo de fondo: lo sube Alvaro a mano por FTP a /videos/smoke-header.mp4 (Envato, con licencia). No está en el repo:
+// el despliegue solo borra lo que subió él mismo, así que no lo toca. En la vista previa de GitHub Pages no existe y se ve la textura.
 ---
 <section class="portada">
   <div class="portada-tarjeta">
     <div class="portada-fondo" aria-hidden="true"></div>
+    <video class="portada-video" src={ruta('videos/smoke-header.mp4')} autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="portada-texto">
       <h1 class="titular aparece">{marca.nombre} convierte la atención en ventas.</h1>
       <p class="portada-sub aparece">Diseño web, branding, redes sociales, SEO preparado para la IA y marketing de resultados.</p>
@@ -11,3 +14,13 @@ import { marca } from '../../datos';
     </div>
   </div>
 </section>
+
+<script>
+  // El vídeo aparece con un fundido cuando ya puede reproducirse; si no existe, se queda la textura.
+  const v = document.querySelector<HTMLVideoElement>('.portada-video');
+  if (v) {
+    const mostrar = () => v.classList.add('lista');
+    if (v.readyState >= 3) mostrar(); else v.addEventListener('canplay', mostrar, { once: true });
+    v.addEventListener('error', () => v.remove(), { once: true });
+  }
+</script>
