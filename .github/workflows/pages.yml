@@ -24,10 +24,10 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci
-      - name: Compilar para https://slabdigital.es/
+      - name: Compilar para https://alvaroortz.github.io/slab-digital/ (copia de vista previa)
         env:
-          SITE_URL: https://slabdigital.es
-          BASE_PATH: /
+          SITE_URL: https://alvaroortz.github.io
+          BASE_PATH: /slab-digital/
         run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
