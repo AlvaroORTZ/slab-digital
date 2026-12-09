@@ -1,6 +1,6 @@
-// Raíz de la web: «/» en el hosting propio y «/new-o2/» en GitHub Pages (BASE_PATH al compilar).
+// Raíz de la web: «/» en el hosting propio y «/slab-digital/» en GitHub Pages (BASE_PATH al compilar).
 export const B = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
-/** Ruta interna con la raíz delante: ruta('contacto/') → /new-o2/contacto/ */
+/** Ruta interna con la raíz delante: ruta('contacto/') → /slab-digital/contacto/ */
 export const ruta = (p = '') => `${B}${p.replace(/^\//, '')}`;
 
 // Datos de la marca. Todo lo que pone «(provisional)» se cambia aquí.
