@@ -22,7 +22,7 @@ src/datos.ts                      Todos los textos editables: marca, enlaces, pr
 src/blog.ts                       Entradas del blog (textos propios de relleno)
 src/layouts/Base.astro            Plantilla: cabecera, pie, telón de transición y apariciones al hacer scroll
 src/transiciones.ts               Transición entre páginas (telón negro que sube, tapa y se va por arriba)
-src/components/Cabecera.astro     Barra superior (texto que rueda al pasar el ratón) y menú a pantalla completa en móvil
+src/components/Cabecera.astro     Barra y menú al estilo Fabrica: panel blanco que baja con los enlaces grandes (escritorio, tableta y móvil)
 src/components/PaginaCabecera.astro  Titular gigante de las páginas interiores
 src/components/secciones/*.astro  Secciones de la home, reutilizadas en las demás páginas (TarjetaProyecto.astro: tarjeta de proyecto)
 src/pages/                        Inicio, nosotros, proyectos (lista y una página por proyecto en proyectos/[slug].astro), servicios, blog (lista y blog/[slug].astro) y contacto
