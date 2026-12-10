@@ -177,9 +177,8 @@ export const casoEstudio = {
 
 // Equipo: nombres y fotos de relleno (Unsplash) hasta tener los reales.
 export const equipo = [
-  { nombre: 'Nombre Apellido', cargo: 'Fundador', foto: ruta('img/equipo/persona-1.webp') },
-  { nombre: 'Nombre Apellido', cargo: 'Dirección digital', foto: ruta('img/equipo/persona-2.webp') },
-  { nombre: 'Nombre Apellido', cargo: 'Dirección creativa', foto: ruta('img/equipo/persona-3.webp') },
+  { nombre: 'María Pía Pereyra', cargo: 'Dirección de ventas', foto: ruta('img/equipo/persona-1.webp'), muestra: true },
+  { nombre: 'Álvaro Ortiz', cargo: 'Dirección creativa', foto: ruta('img/equipo/alvaro-ortiz.webp'), muestra: false },
 ];
 
 // Persona de contacto de la tarjeta «Hablemos» (provisional).

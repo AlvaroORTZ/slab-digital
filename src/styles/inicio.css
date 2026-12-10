@@ -382,19 +382,19 @@
 }
 
 /* Equipo: tarjeta blanca con 10 px de borde interior */
-.equipo { background: var(--tarjeta); border-radius: var(--radio-bloque); padding: 10px; display: grid; grid-template-columns: 1000fr 500fr; }
+.equipo { background: var(--tarjeta); border-radius: var(--radio-bloque); padding: 10px; display: grid; grid-template-columns: 1000fr 640fr; }
 .equipo-izq { padding: 60px 90px 60px 60px; display: flex; flex-direction: column; justify-content: space-between; gap: 120px; }
 .equipo-izq h2 { max-width: 480px; }
 .equipo-pie { display: grid; grid-template-columns: 1fr 1fr; gap: var(--hueco); font-size: 16px; line-height: 1.4; }
 .equipo-pie .boton { margin-top: 28px; }
 .equipo-frase { font-size: 16px; }
 .equipo-frase strong { color: var(--tinta); font-weight: 500; }
-.equipo-fichas { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 325px; gap: var(--hueco); }
+.equipo-fichas { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(325px, 1fr); gap: var(--hueco); }
 .ficha { color: var(--sobre-bloque); padding: 20px; }
 .ficha-cargo { position: absolute; z-index: 1; top: 20px; right: 20px; font-size: 13px; }
 .ficha-nombre { position: absolute; z-index: 1; left: 20px; bottom: 20px; font-size: 20px; font-weight: 500; }
-@media (max-width: 1199px) { .equipo { grid-template-columns: 1fr; } .equipo-izq { padding: 40px; gap: 60px; } }
-@media (max-width: 809px) { .equipo-izq { padding: 20px; } .equipo-pie { grid-template-columns: 1fr; gap: 24px; } .equipo-fichas { grid-auto-rows: 240px; } }
+@media (max-width: 1199px) { .equipo { grid-template-columns: 1fr; } .equipo-izq { padding: 40px; gap: 60px; } .equipo-fichas { grid-auto-rows: 480px; } }
+@media (max-width: 809px) { .equipo-izq { padding: 20px; } .equipo-pie { grid-template-columns: 1fr; gap: 24px; } .equipo-fichas { grid-auto-rows: 320px; } .ficha-nombre { font-size: 17px; right: 16px; left: 16px; bottom: 16px; } .ficha-cargo { font-size: 12px; } }
 
 /* Contacto: tarjeta oscura casi a sangre, 200 px de aire */
 .contacto-sec { position: relative; margin-inline: 6px; border-radius: var(--radio-bloque); padding: 200px 30px; }
