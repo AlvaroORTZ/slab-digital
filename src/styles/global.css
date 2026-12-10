@@ -38,13 +38,6 @@
   --font-titular: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
   --font-texto: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
-/* Prueba de tipografías de titulares (selector de ProbarFuentes.astro, solo con ?fuentes).
-   Fuentes con licencia de Alvaro: se suben a mano al FTP en /fuentes/ y no van en el repositorio (es público).
-   En la vista previa de GitHub Pages no existen y se ve Anton. */
-@font-face { font-family: 'Aachen Slab'; src: url('/fuentes/Aachen%20Bold.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Clarendon Condensed'; src: url('/fuentes/Clarendon%20Condensed%20Bold.otf') format('opentype'); font-weight: 400; font-style: normal; font-display: swap; }
-html[data-titular='aachen'] { --font-titular: 'Aachen Slab', 'Anton', 'Impact', sans-serif; }
-html[data-titular='clarendon'] { --font-titular: 'Clarendon Condensed', 'Anton', 'Impact', sans-serif; }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: var(--font-texto); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
