@@ -6,8 +6,8 @@ export const ruta = (p = '') => `${B}${p.replace(/^\//, '')}`;
 // Datos de la marca. Todo lo que pone «(provisional)» se cambia aquí.
 export const marca = {
   nombre: 'Slab',
-  email: 'hola@newo2.com', // (provisional)
-  telefono: '+34 600 000 000', // (provisional)
+  email: 'info@slabdigital.es',
+  telefono: '923 197 833',
   lema: 'Convertimos la atención en ventas.',
   logoEntrada: 'Slab.', // texto de la pantalla de entrada (provisional hasta tener el logo)
 };
@@ -21,10 +21,10 @@ export const enlaces = [
   { texto: 'Contacto', url: ruta('contacto/') },
 ];
 
-// Enlaces legales del menú (provisional: aún no hay páginas legales, llevan a contacto)
+// Enlaces legales del menú
 export const legales = [
-  { texto: 'Política de privacidad', url: ruta('contacto/') },
-  { texto: 'Aviso legal', url: ruta('contacto/') },
+  { texto: 'Política de privacidad', url: ruta('privacidad/') },
+  { texto: 'Términos de uso', url: ruta('terminos/') },
 ];
 
 // Proyectos: nombres reales; textos, año, sector y servicios aún provisionales.
