@@ -98,13 +98,24 @@
 .proyecto-anio { font-size: 12px; font-weight: 500; letter-spacing: -.04em; color: var(--tinta); }
 .puntos { margin-left: auto; color: var(--linea); letter-spacing: 2px; transition: color .3s; }
 .proyecto:hover .puntos { color: var(--tinta); }
-.proyecto-marco { background: var(--tarjeta); border-radius: var(--radio); padding: 4px; }
-.proyecto-foto { aspect-ratio: 750 / 547; border-radius: 16px; }
-.proyecto-foto::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0); transition: background .6s; }
-.proyecto:hover .proyecto-foto::before { background: rgba(0,0,0,.12); }
-.proyecto-logo { position: absolute; left: 50%; top: 50%; width: 25.3%; height: 19.4%; object-fit: contain; translate: -50% -50%; transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
-.proyecto:hover .proyecto-logo { transform: scale(1.06); }
-.proyecto-etiquetas { position: absolute; z-index: 2; left: 14px; bottom: 14px; right: 14px; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+/* Rollover como en Fabrica: el marco blanco se recoge (la foto llena la tarjeta), la foto se acerca con desenfoque y el logo se aleja.
+   Mismo tiempo que allí: muelle de 1,2 s con un rebote mínimo y 0,2 s de espera. */
+.proyecto-marco { background: var(--tarjeta); border-radius: var(--radio); }
+.proyecto-foto { aspect-ratio: 750 / 547; clip-path: inset(var(--hueco) round 16px); }
+.proyecto-foto::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0); }
+.proyecto-logo { position: absolute; left: 50%; top: 50%; width: 25.3%; height: 19.4%; object-fit: contain; translate: -50% -50%; }
+.proyecto-foto, .proyecto-foto::before, .proyecto-foto > img.foto, .proyecto-logo {
+  transition: clip-path 1.2s .2s, background 1.2s .2s, transform 1.2s .2s, filter 1.2s .2s;
+  transition-timing-function: cubic-bezier(.25, .8, .3, 1);
+  transition-timing-function: linear(0, .087, .261, .447, .609, .736, .83, .895, .938, .966, .983, .992, .998, 1, 1.001, 1.002, 1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .proyecto:hover .proyecto-foto { clip-path: inset(0 round var(--radio)); }
+  .proyecto:hover .proyecto-foto::before { background: rgba(0,0,0,.12); }
+  .proyecto:hover .proyecto-foto > img.foto { transform: scale(1.13); filter: brightness(.78) blur(7px); }
+  .proyecto:hover .proyecto-logo { transform: scale(.8); }
+}
+.proyecto-etiquetas { position: absolute; z-index: 2; left: 18px; bottom: 18px; right: 18px; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .proyecto-etiquetas li { background: var(--etiqueta-foto); color: var(--tinta); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: var(--pildora); opacity: 0; transform: translateY(10px); transition: opacity .35s, transform .35s; }
 .proyecto:hover .proyecto-etiquetas li { opacity: 1; transform: none; }
 .proyecto-etiquetas li:nth-child(2) { transition-delay: .04s; } .proyecto-etiquetas li:nth-child(3) { transition-delay: .08s; } .proyecto-etiquetas li:nth-child(4) { transition-delay: .12s; }
@@ -449,8 +460,7 @@ body { overflow-x: clip; }
 .bloque-gris > img.foto { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
 .bloque-gris > img.foto.oscurece { filter: brightness(.6); }
 .bloque-gris > img.foto.oscurece-abajo { filter: brightness(.82); }
-.proyecto-foto > img.foto { filter: brightness(.78); transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
-.proyecto:hover .proyecto-foto > img.foto { transform: scale(1.04); }
+.proyecto-foto > img.foto { filter: brightness(.78) blur(0); }
 .proyecto-foto::before { z-index: 1; }
 .proyecto-logo { z-index: 1; }
 .servicio-fotos { list-style: none; padding: 0; margin: 0 0 18px; display: flex; gap: 6px; }
