@@ -6,13 +6,14 @@ Web de Slab, agencia digital. Proyecto independiente: **no tiene nada que ver co
 
 - Web oficial: https://slabdigital.es/, en el hosting propio. Cada push a `main` ejecuta `.github/workflows/deploy-ftp.yml`: compila con Astro y sube `dist/` por FTP a la carpeta raíz de la cuenta FTP (`scripts/deploy-ftp.py`, subida incremental). Mientras no existan los secretos `FTP_HOST`, `FTP_USER` y `FTP_PASSWORD` en GitHub, solo compila.
 - Cada push a `main` también publica una copia de vista previa en GitHub Pages (`.github/workflows/pages.yml`): https://alvaroortz.github.io/slab-digital/, sin dominio propio en Settings → Pages.
+- Páginas legales: `/privacidad/`, `/terminos/` y `/cookies/` (PaginaLegal.astro); titular en `titular` de `src/datos.ts`. Google Analytics: ID en `analytics.id`, solo se carga tras aceptar el aviso de cookies (AvisoCookies.astro). El formulario envía a `public/contacto.php` (mail() del hosting; destinatarios dentro del PHP).
 - Rutas internas siempre con `ruta()` de `src/datos.ts` (nunca `/algo/` a pelo): la raíz se fija con la variable BASE_PATH al compilar (`/` en slabdigital.es y `/slab-digital/` en Pages).
 - Al terminar cada cambio pedido: commit en `main` con mensaje claro en español y push.
 - Nunca subir `.env` ni contraseñas (van en GitHub Secrets).
 
 ## Stack
 
-- Astro 5, salida estática. Sin servidor: los formularios abren el correo (mailto).
+- Astro 5, salida estática. Sin servidor propio: el formulario de contacto usa `contacto.php` del hosting y, si no hay PHP (vista previa en Pages), abre el correo (mailto).
 - Fuentes alojadas en el propio proyecto (@fontsource: Anton e Inter). Nada de Google Fonts ni terceros sin consentimiento.
 
 ## Estructura

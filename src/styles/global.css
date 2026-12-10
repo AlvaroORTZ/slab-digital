@@ -128,3 +128,36 @@ p { margin: 0; }
 @keyframes pagina-sube { from { transform: translateY(100vh); } }
 .entrando .barra { animation: barra-baja .6s cubic-bezier(.2,.7,.2,1) 2.1s both; }
 @keyframes barra-baja { from { transform: translateY(-100%); opacity: 0; } }
+
+/* Páginas legales (privacidad, términos y cookies): misma maquetación que las de Fabrica, medida a 1440 px */
+.legal { padding-top: clamp(150px, 22vh, 260px); }
+.legal-tit { font-size: clamp(64px, 10.3vw, 160px); line-height: .95; overflow-wrap: anywhere; }
+.legal-fila { margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 343px) minmax(0, 800px); align-items: start; }
+.legal-fecha { display: grid; gap: 6px; }
+.legal-fecha small { font-size: 15px; font-weight: 500; }
+.legal-fecha strong { font-size: 18px; font-weight: 600; }
+.legal-cuerpo .legal-entradilla { color: var(--negro); font-size: clamp(22px, 2.1vw, 30px); line-height: 1.2; font-weight: 500; letter-spacing: -.02em; margin-bottom: 72px; }
+.legal-cuerpo h2 { font-size: 23px; line-height: 1.3; font-weight: 600; letter-spacing: -.02em; margin: 48px 0 16px; }
+.legal-cuerpo h3 { font-size: 18px; line-height: 1.4; font-weight: 600; margin: 28px 0 12px; }
+.legal-cuerpo p, .legal-cuerpo li, .legal-cuerpo td, .legal-cuerpo th { font-size: 17px; line-height: 1.4; font-weight: 500; color: rgba(10, 10, 10, .6); }
+.legal-cuerpo p + p { margin-top: 12px; }
+.legal-cuerpo ul { margin: 8px 0 0; padding-left: 22px; }
+.legal-cuerpo a { color: var(--negro); text-decoration: underline; text-underline-offset: 3px; }
+.legal-cuerpo strong { color: var(--negro); font-weight: 600; }
+.legal-cuerpo .tabla { overflow-x: auto; margin-top: 16px; }
+.legal-cuerpo table { width: 100%; border-collapse: collapse; min-width: 560px; }
+.legal-cuerpo th, .legal-cuerpo td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--gris-claro); font-size: 15px; }
+.legal-cuerpo th { color: var(--negro); font-weight: 600; }
+.legal-cuerpo .boton { margin-top: 20px; }
+@media (max-width: 809px) { .legal-fila { grid-template-columns: 1fr; gap: 32px; } .legal-entradilla { margin-bottom: 40px; } }
+
+/* Aviso de cookies: tarjeta blanca abajo a la izquierda. Google Analytics no se carga hasta pulsar «Aceptar». */
+.cookies { position: fixed; left: 16px; bottom: 16px; z-index: 250; width: min(420px, calc(100% - 32px)); background: #fff; color: var(--negro); border-radius: var(--radio); padding: 24px; box-shadow: 0 20px 60px rgba(0,0,0,.18); display: grid; gap: 16px; }
+.cookies[hidden] { display: none; }
+.cookies p { font-size: 14px; line-height: 1.45; color: rgba(10,10,10,.7); }
+.cookies p strong { color: var(--negro); }
+.cookies a { text-decoration: underline; }
+.cookies-botones { display: flex; flex-wrap: wrap; gap: 8px; }
+.cookies-botones button { flex: 1 1 auto; border: 1px solid var(--negro); border-radius: 999px; padding: 11px 16px; font-size: 14px; font-weight: 600; cursor: pointer; background: #fff; }
+.cookies-botones .aceptar { background: var(--negro); color: #fff; }
+.enlace-boton { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; text-decoration: underline; }

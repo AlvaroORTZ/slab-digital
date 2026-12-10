@@ -1,0 +1,60 @@
+---
+// Aviso de cookies (LSSI-CE art. 22.2 y guía de cookies de la AEPD): Google Analytics no se carga
+// hasta que el visitante pulsa «Aceptar». «Rechazar» tiene el mismo peso que «Aceptar».
+// La elección se guarda en localStorage («slab-cookies») y se puede cambiar con cualquier
+// elemento que lleve data-cookies (pie, política de cookies).
+import { analytics, ruta } from '../datos';
+---
+<div class="cookies" id="cookies" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+  <p><strong>Usamos cookies analíticas</strong> (Google Analytics) para saber cuántas personas visitan la web y mejorarla. Solo se activan si las aceptas. Más información en la <a href={ruta('cookies/')}>política de cookies</a>.</p>
+  <div class="cookies-botones">
+    <button type="button" class="rechazar" data-eleccion="rechazadas">Rechazar</button>
+    <button type="button" class="aceptar" data-eleccion="aceptadas">Aceptar</button>
+  </div>
+</div>
+<script is:inline define:vars={{ gaId: analytics.id }}>
+  (function () {
+    var CLAVE = 'slab-cookies';
+    var aviso = document.getElementById('cookies');
+    function leer() { try { return localStorage.getItem(CLAVE); } catch (e) { return null; } }
+    function cargarGA() {
+      if (!gaId || window.gtag) return;
+      var s = document.createElement('script');
+      s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', gaId);
+    }
+    function borrarGA() {
+      // Borra las cookies _ga y _ga_<ID> en el dominio actual y en el dominio principal
+      var host = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (c) {
+        var nombre = c.split('=')[0].trim();
+        if (/^_ga/.test(nombre)) {
+          ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
+            document.cookie = nombre + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+          });
+        }
+      });
+      if (gaId) window['ga-disable-' + gaId] = true;
+    }
+    function aplicar(eleccion) { if (eleccion === 'aceptadas') cargarGA(); else borrarGA(); }
+    var actual = leer();
+    if (actual) aplicar(actual); else aviso.hidden = false;
+    aviso.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-eleccion]');
+      if (!b) return;
+      var eleccion = b.getAttribute('data-eleccion');
+      try { localStorage.setItem(CLAVE, eleccion); } catch (err) {}
+      aviso.hidden = true;
+      // Si antes estaban aceptadas y ahora no, GA ya cargado sigue en memoria: se recarga la página para descargarlo
+      if (actual === 'aceptadas' && eleccion !== 'aceptadas') { borrarGA(); location.reload(); return; }
+      actual = eleccion; aplicar(eleccion);
+    });
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-cookies]')) { e.preventDefault(); aviso.hidden = false; aviso.querySelector('button').focus(); }
+    });
+  })();
+</script>

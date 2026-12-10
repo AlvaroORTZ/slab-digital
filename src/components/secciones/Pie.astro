@@ -1,5 +1,5 @@
 ---
-import { marca, enlaces, proyectos, servicios, testimonios, cifras, equipo, ruta } from '../../datos';
+import { marca, enlaces, legales, proyectos, servicios, testimonios, cifras, equipo, ruta } from '../../datos';
 const anio = new Date().getFullYear();
 const barras = [38, 44, 52, 61, 74, 100];
 const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
@@ -15,7 +15,7 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
           <label>Email*<input name="email" type="email" required /></label>
         </div>
         <button class="boton peq" type="submit">Suscribirme</button>
-        <small class="gris">Suscríbete y te contamos las últimas tendencias en diseño digital.</small>
+        <small class="gris">Suscríbete y te contamos las últimas tendencias en diseño digital. Usaremos tu email solo para enviarte el boletín; puedes darte de baja cuando quieras. Más información en la <a href={ruta('privacidad/')}>política de privacidad</a>.</small>
       </form>
     </div>
     <div class="pie-inf">
@@ -30,7 +30,7 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
     </div>
   </div>
 </footer>
-<div class="pie-legal"><div class="ancho pie-legal-fila"><span>© {anio} {marca.nombre}. Todos los derechos reservados.</span><a href={ruta('contacto/')}>Política de privacidad</a><span>Web en construcción</span></div></div>
+<div class="pie-legal"><div class="ancho pie-legal-fila"><span>© {anio} {marca.nombre}. Todos los derechos reservados.</span><span class="pie-legal-enlaces">{legales.map((l) => <a href={l.url}>{l.texto}</a>)}<button type="button" class="enlace-boton" data-cookies>Configurar cookies</button></span></div></div>
 
 <script is:inline define:vars={{ email: marca.email }}>
   const boletin = document.getElementById('boletin');

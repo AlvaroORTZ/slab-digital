@@ -1,5 +1,5 @@
 ---
-import { marca, responsable } from '../../datos';
+import { marca, responsable, titular, ruta } from '../../datos';
 const anio = new Date().getFullYear();
 const barras = [38, 44, 52, 61, 74, 100];
 const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
@@ -12,8 +12,12 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
           <label>Tu nombre*<input name="nombre" required placeholder="Nombre y apellidos" autocomplete="name" /></label>
           <label>Email*<input name="email" type="email" required placeholder="tu@email.com" autocomplete="email" /></label>
           <label>Mensaje<textarea name="mensaje" rows="3" placeholder="Cuéntanos qué necesitas"></textarea></label>
+          <!-- Trampa para robots: las personas no ven este campo -->
+          <label class="trampa" aria-hidden="true">No rellenar<input name="web" tabindex="-1" autocomplete="off" /></label>
+          <label class="casilla"><input type="checkbox" name="acepto" required /><span>He leído y acepto la <a href={ruta('privacidad/')}>política de privacidad</a> y los <a href={ruta('terminos/')}>términos de uso</a>.*</span></label>
           <button class="boton enviar" type="submit">Enviar mensaje</button>
-          <small class="gris">Al enviar aceptas las <a href="#">condiciones</a> y la <a href="#">política de privacidad</a>.</small>
+          <p class="formulario-estado" role="status" aria-live="polite"></p>
+          <small class="gris formulario-info"><strong>Responsable:</strong> {titular.razonSocial}. <strong>Finalidad:</strong> responder a tu consulta. <strong>Legitimación:</strong> tu consentimiento. <strong>Destinatarios:</strong> no se ceden datos a terceros, salvo obligación legal. <strong>Derechos:</strong> acceso, rectificación, supresión y demás derechos en {titular.email}. Más información en la <a href={ruta('privacidad/')}>política de privacidad</a>.</small>
         </form>
         <small class="contacto-copy gris">© {anio} {marca.nombre}. Agencia digital</small>
         </div>
@@ -32,13 +36,28 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
       </div>
     </section>
 
-<script is:inline define:vars={{ email: marca.email }}>
-  // Sin servidor: el formulario abre el correo con el mensaje ya escrito.
+<script is:inline define:vars={{ email: marca.email, envio: ruta('contacto.php') }}>
+  // El formulario se envía a contacto.php (PHP del hosting), que lo manda por correo a los destinatarios.
+  // Si no hay PHP (por ejemplo, en la vista previa de GitHub Pages), abre el correo con el mensaje ya escrito.
   const contacto = document.getElementById('formulario');
-  contacto.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const d = new FormData(contacto);
+  const estado = contacto.querySelector('.formulario-estado');
+  const boton = contacto.querySelector('button[type="submit"]');
+  const abrirCorreo = (d) => {
     const cuerpo = `Nombre: ${d.get('nombre')}\nEmail: ${d.get('email')}\n\n${d.get('mensaje') ?? ''}`;
     location.href = `mailto:${email}?subject=${encodeURIComponent('Nuevo proyecto')}&body=${encodeURIComponent(cuerpo)}`;
+  };
+  contacto.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = new FormData(contacto);
+    boton.disabled = true; estado.textContent = 'Enviando…';
+    try {
+      const r = await fetch(envio, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
+      const json = r.headers.get('content-type')?.includes('json') ? await r.json() : null;
+      if (!json) { estado.textContent = ''; abrirCorreo(d); return; }
+      if (json.ok) { contacto.reset(); estado.textContent = '¡Gracias! Hemos recibido tu mensaje y te responderemos pronto.'; }
+      else estado.textContent = json.error || `No se ha podido enviar. Escríbenos a ${email}.`;
+    } catch (err) {
+      estado.textContent = ''; abrirCorreo(d);
+    } finally { boton.disabled = false; }
   });
 </script>
