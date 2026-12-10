@@ -1,5 +1,5 @@
 ---
-// Bloque de blog de la home: titular, dos últimas entradas y una imagen grande «BLOG MKT DIGITAL».
+// Bloque de blog de la home: titular, dos últimas entradas y una imagen grande «El radar digital».
 import { marca, ruta } from '../../datos';
 import { entradas } from '../../blog';
 import TarjetaEntrada from './TarjetaEntrada.astro';
@@ -14,10 +14,10 @@ import TarjetaEntrada from './TarjetaEntrada.astro';
     <div class="blog-home">
       {entradas.slice(0, 2).map((e, i) => <TarjetaEntrada e={e} retraso={i * 120} />)}
       <a href={ruta('blog/')} class="blog-portada aparece" style="transition-delay:240ms">
-        <img src={ruta('img/blog/blog-mkt-digital.webp')} alt="Manos sobre una tableta de la que salen iconos de servicios digitales: correo, compras, ubicación y redes" loading="lazy" />
+        <img src={ruta('img/blog/el-radar-digital.webp')} alt="Persona con un móvil del que sale un globo terráqueo rodeado de iconos de negocio, estrategia y analítica" loading="lazy" />
         <strong class="blog-portada-marca">{marca.nombre}.</strong>
         <span class="blog-portada-mas" aria-hidden="true">+</span>
-        <span class="titular blog-portada-tit">BLOG MKT DIGITAL</span>
+        <span class="titular blog-portada-tit">El radar digital</span>
       </a>
     </div>
   </div>
