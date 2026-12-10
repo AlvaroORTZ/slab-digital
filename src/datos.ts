@@ -31,10 +31,10 @@ export const legales = [
 // Titular de la web (aviso legal, privacidad y cookies). Datos facilitados por Alvaro el 2026-12-10.
 export const titular = {
   razonSocial: 'Office 2000 Sistemas Ofimáticos SL',
-  nombreComercial: 'LEDBOX',
+  nombreComercial: 'Slab Digital',
   nif: 'B37214954',
   domicilio: 'Calle Cuarta 24, 37188 Carbajosa de la Sagrada (Salamanca), España',
-  email: 'info@ledbox.es',
+  email: 'info@slabdigital.es',
   registro: 'Registro Mercantil: Tomo 5, Folio 219, Hoja 176, Inscripción 1ª',
   web: 'slabdigital.es',
 };
