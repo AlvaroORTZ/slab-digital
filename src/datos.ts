@@ -13,7 +13,7 @@ export const marca = {
 
 export const enlaces = [
   { texto: 'Inicio', url: ruta('') },
-  { texto: 'Nosotros', url: ruta('nosotros/') },
+  { texto: 'Estudio', url: ruta('estudio/') },
   { texto: 'Proyectos', url: ruta('proyectos/') },
   { texto: 'Servicios', url: ruta('servicios/') },
   { texto: 'Blog', url: ruta('blog/') },
