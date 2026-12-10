@@ -2,7 +2,7 @@
 // 1) al pulsar un enlace, un telón negro sube desde abajo y tapa la página (la página sube un poco);
 // 2) se carga la página nueva ya tapada;
 // 3) el telón sigue subiendo y se va por arriba mientras la página nueva sube y aparece.
-const SALIDA = 700; // ms, igual que la duración de .saliendo .telon en el CSS
+const SALIDA = 550; // ms, igual que la duración de .saliendo .telon en el CSS
 
 function esInterno(a: HTMLAnchorElement, e: MouseEvent) {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return false;
@@ -23,7 +23,7 @@ export function iniciarTransiciones() {
   if (raiz.classList.contains('llegando')) {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       raiz.classList.add('revelando');
-      setTimeout(() => raiz.classList.remove('llegando', 'revelando'), 1300);
+      setTimeout(() => raiz.classList.remove('llegando', 'revelando'), 700);
     }));
   }
 
