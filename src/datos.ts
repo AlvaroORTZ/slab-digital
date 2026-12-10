@@ -48,12 +48,8 @@ export const analytics = { id: '' };
 // Los logos se pintan en gris con una máscara, así que da igual el color del SVG.
 // De momento todos con el logo de Cronos Collection Cars (lo pidió Alvaro) hasta tener los de cada cliente.
 const LOGO_CLIENTE_PROVISIONAL = ruta('img/logos/cronos-collection-cars.svg');
-export const clientes: { nombre: string; logo?: string }[] = [
-  { nombre: 'Cronos Collections', logo: LOGO_CLIENTE_PROVISIONAL },
-  { nombre: 'Ledbox', logo: LOGO_CLIENTE_PROVISIONAL },
-  { nombre: 'Faustino Pérez', logo: LOGO_CLIENTE_PROVISIONAL },
-  { nombre: 'Cronoslive', logo: LOGO_CLIENTE_PROVISIONAL },
-];
+// 6 casillas iguales (lo pidió Alvaro): cambiar nombre y logo de cada una cuando estén los reales.
+export const clientes: { nombre: string; logo?: string }[] = Array.from({ length: 6 }, () => ({ nombre: 'Cronos Collection Cars', logo: LOGO_CLIENTE_PROVISIONAL }));
 
 // De momento todos llevan el logo de Cronos Collections (public/img/logos/cronos-collections.svg, en blanco)
 // Orígenes de las fotos en CREDITOS-IMAGENES.md. Cada proyecto tiene su página en /proyectos/<slug>/.

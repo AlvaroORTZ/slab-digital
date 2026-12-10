@@ -1,5 +1,5 @@
 ---
-import { marca, ruta, imagenes } from '../../datos';
+import { marca, ruta, imagenes, clientes } from '../../datos';
 ---
 <section id="nosotros" class="seccion contenedor">
   <div class="ancho porque-ancho">
@@ -32,7 +32,7 @@ import { marca, ruta, imagenes } from '../../datos';
             <div class="cifra-sup"><strong>50%</strong><span class="num">02</span></div>
             <div class="cifra-cuerpo">
               <p class="cifra-tit">Más clientes que repiten</p>
-              <ul class="mini-logos">{['Cliente 01', 'Cliente 02', 'Cliente 03'].map((c) => <li>{c}</li>)}</ul>
+              <ul class="mini-logos">{clientes.slice(0, 3).map((c) => <li class="cliente-logo" role="img" aria-label={c.nombre} style={`--logo:url('${c.logo}')`}></li>)}</ul>
             </div>
           </div>
         </div>
