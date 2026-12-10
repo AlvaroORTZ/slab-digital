@@ -15,8 +15,20 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
         </div>
         <div class="equipo-fichas">
           {equipo.map((p) => (
-            <div class="bloque-gris ficha aparece"><img class="foto oscurece-abajo" src={p.foto} alt={`Retrato de ${p.nombre}, ${p.cargo.toLowerCase()}${p.muestra ? ' (foto de muestra)' : ''}`} loading="lazy" /><span class="ficha-cargo">+ {p.cargo}</span><strong class="ficha-nombre">{p.nombre}</strong></div>
+            <div class="miembro aparece" tabindex="0">
+              <img class="miembro-foto" src={p.foto} alt={`Retrato de ${p.nombre}, ${p.cargo.toLowerCase()}`} loading="lazy" />
+              <div class="miembro-arriba"><span class="miembro-mas" aria-hidden="true"></span><span class="miembro-cargo">{p.cargo}</span></div>
+              <div class="miembro-abajo"><strong class="miembro-nombre">{p.nombre}</strong><div class="miembro-texto"><p>{p.texto}</p></div></div>
+            </div>
           ))}
         </div>
       </div>
     </section>
+
+<script>
+  // En pantallas táctiles (sin hover) la tarjeta se abre y se cierra al tocarla, como en Fabrica.
+  const tactil = window.matchMedia('(hover: none)');
+  document.querySelectorAll<HTMLElement>('.miembro').forEach((m) => {
+    m.addEventListener('click', () => { if (tactil.matches) m.classList.toggle('abierto'); });
+  });
+</script>
