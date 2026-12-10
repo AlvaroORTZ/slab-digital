@@ -24,10 +24,11 @@ export const enlaces = [
 // Proyectos: nombres reales; textos, año, sector y servicios aún provisionales.
 // De momento todos llevan el logo de Cronos Collections (public/img/logos/cronos-collections.svg, en blanco)
 // Fotos de relleno de Unsplash (libres) hasta tener las reales: ver CREDITOS-IMAGENES.md. Cada proyecto tiene su página en /proyectos/<slug>/.
+// galeria (6 fotos, mismo orden que las páginas de proyecto de Fabrica): 0-1 a media anchura junto a la ficha, 2-5 a toda anchura tras «El reto».
 const LOGO_PROVISIONAL = ruta('img/logos/cronos-collections.svg');
 export const proyectos = [
   {
-    slug: 'cronos-collections', foto: ruta('img/proyectos/cronos-collections-portada.webp'), galeria: [1, 2, 3, 4].map((n) => ruta(`img/proyectos/cronos-collections-${n}.webp`)), nombre: 'Cronos Collections', logo: LOGO_PROVISIONAL, anio: 2025, sector: 'Pendiente',
+    slug: 'cronos-collections', foto: ruta('img/proyectos/cronos-collections-portada.webp'), galeria: [...[1, 2, 3, 4].map((n) => ruta(`img/proyectos/cronos-collections-${n}.webp`)), ruta('img/generales/video.webp'), ruta('img/generales/por-que.webp')], nombre: 'Cronos Collections', logo: LOGO_PROVISIONAL, anio: 2025, sector: 'Pendiente',
     etiquetas: ['Diseño web', 'Branding', 'Marketing de resultados'],
     intro: 'Texto provisional: aquí irá la presentación de Cronos Collections, qué hace y qué necesitaba cuando empezamos a trabajar juntos.',
     reto: 'Texto provisional: el problema de negocio que había que resolver.',
@@ -36,7 +37,7 @@ export const proyectos = [
     resultadoTexto: 'Texto provisional: resumen del trabajo y de cómo seguimos mejorando.',
   },
   {
-    slug: 'ledbox', foto: ruta('img/proyectos/ledbox-portada.webp'), galeria: [1, 2, 3, 4].map((n) => ruta(`img/proyectos/ledbox-${n}.webp`)), nombre: 'Ledbox', logo: LOGO_PROVISIONAL, anio: 2025, sector: 'Pendiente',
+    slug: 'ledbox', foto: ruta('img/proyectos/ledbox-portada.webp'), galeria: [...[1, 2, 3, 4].map((n) => ruta(`img/proyectos/ledbox-${n}.webp`)), ruta('img/generales/video.webp'), ruta('img/generales/por-que.webp')], nombre: 'Ledbox', logo: LOGO_PROVISIONAL, anio: 2025, sector: 'Pendiente',
     etiquetas: ['Diseño web', 'Desarrollo'],
     intro: 'Texto provisional: aquí irá la presentación de Ledbox, qué hace y qué necesitaba cuando empezamos a trabajar juntos.',
     reto: 'Texto provisional: el problema de negocio que había que resolver.',
@@ -45,7 +46,7 @@ export const proyectos = [
     resultadoTexto: 'Texto provisional: resumen del trabajo y de cómo seguimos mejorando.',
   },
   {
-    slug: 'faustino-perez', foto: ruta('img/proyectos/faustino-perez-portada.webp'), galeria: [1, 2, 3, 4].map((n) => ruta(`img/proyectos/faustino-perez-${n}.webp`)), nombre: 'Faustino Pérez', logo: LOGO_PROVISIONAL, anio: 2024, sector: 'Pendiente',
+    slug: 'faustino-perez', foto: ruta('img/proyectos/faustino-perez-portada.webp'), galeria: [...[1, 2, 3, 4].map((n) => ruta(`img/proyectos/faustino-perez-${n}.webp`)), ruta('img/generales/video.webp'), ruta('img/generales/por-que.webp')], nombre: 'Faustino Pérez', logo: LOGO_PROVISIONAL, anio: 2024, sector: 'Pendiente',
     etiquetas: ['Branding', 'Diseño web'],
     intro: 'Texto provisional: aquí irá la presentación de Faustino Pérez, qué hace y qué necesitaba cuando empezamos a trabajar juntos.',
     reto: 'Texto provisional: el problema de negocio que había que resolver.',
@@ -54,7 +55,7 @@ export const proyectos = [
     resultadoTexto: 'Texto provisional: resumen del trabajo y de cómo seguimos mejorando.',
   },
   {
-    slug: 'cronoslive', foto: ruta('img/proyectos/cronoslive-portada.webp'), galeria: [1, 2, 3, 4].map((n) => ruta(`img/proyectos/cronoslive-${n}.webp`)), nombre: 'Cronoslive', logo: LOGO_PROVISIONAL, anio: 2024, sector: 'Pendiente',
+    slug: 'cronoslive', foto: ruta('img/proyectos/cronoslive-portada.webp'), galeria: [...[1, 2, 3, 4].map((n) => ruta(`img/proyectos/cronoslive-${n}.webp`)), ruta('img/generales/video.webp'), ruta('img/generales/por-que.webp')], nombre: 'Cronoslive', logo: LOGO_PROVISIONAL, anio: 2024, sector: 'Pendiente',
     etiquetas: ['Diseño web', 'Desarrollo', 'SEO'],
     intro: 'Texto provisional: aquí irá la presentación de Cronoslive, qué hace y qué necesitaba cuando empezamos a trabajar juntos.',
     reto: 'Texto provisional: el problema de negocio que había que resolver.',
