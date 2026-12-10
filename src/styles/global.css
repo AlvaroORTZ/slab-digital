@@ -23,6 +23,7 @@
   --foto-oscura: #111111;         /* tarjetas oscuras del blog */
   --etiqueta-foto: rgba(255, 255, 255, .92); /* etiquetas píldora sobre fotos */
   --estrella: #f5a400;            /* estrellas de los testimonios */
+  --marca: #f29100;               /* naranja de marca: solo toques de color (aún sin usar) */
   --tono-e: #3a3a3a;              /* gris de fondo del vídeo */
   /* Medidas */
   --margen: 36px;
