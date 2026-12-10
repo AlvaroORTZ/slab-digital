@@ -313,7 +313,7 @@
 /* Caso de estudio (como el «Case study» de Fabrica) */
 .caso { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hueco); }
 .caso-foto { grid-column: 1 / 3; position: relative; overflow: hidden; isolation: isolate; min-height: 600px; padding: 40px; border-radius: var(--radio); background: var(--tinta); color: var(--sobre-bloque); display: flex; flex-direction: column; justify-content: space-between; }
-.caso-fondo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 0% 30%; transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.caso-fondo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
 .caso-foto::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,0) 60%); }
 .caso-foto:hover .caso-fondo { transform: scale(1.04); }
 .caso-sup { display: flex; justify-content: space-between; align-items: flex-start; }
@@ -321,7 +321,7 @@
 .caso-sup strong { font-size: 16px; line-height: 1.4; font-weight: 500; letter-spacing: -.04em; }
 .caso-sup small, .caso-enlace { font-size: 12px; line-height: 1.3; font-weight: 500; letter-spacing: -.04em; }
 .caso-sup .cruz { width: 20px; height: 20px; }
-.caso-logo { width: min(320px, 70%); aspect-ratio: 476 / 64; background: var(--sobre-bloque); -webkit-mask: var(--logo) left center / contain no-repeat; mask: var(--logo) left center / contain no-repeat; }
+.caso-logo { align-self: center; width: min(320px, 70%); aspect-ratio: 476 / 64; background: var(--sobre-bloque); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
 .caso-inf { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
 .caso-frase { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; text-align: right; }
 .caso-frase strong { max-width: 290px; font-size: 22px; line-height: 1.2; font-weight: 500; letter-spacing: -.04em; }
@@ -333,10 +333,11 @@
 .caso-dato { position: relative; display: flex; flex-direction: column; gap: 8px; }
 .caso-dato small { font-size: 14px; line-height: 1.3; font-weight: 500; letter-spacing: -.04em; }
 .caso-dato p { margin: 0; font-size: 30px; line-height: 1.25; font-weight: 600; letter-spacing: -.04em; }
+.caso-dato span { max-width: 280px; font-size: 14px; line-height: 1.3; font-weight: 500; letter-spacing: -.04em; color: var(--gris); }
 .caso-cita { position: relative; margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
 .caso-cita p { margin: 0; max-width: 240px; font-size: 14px; line-height: 1.3; font-weight: 500; letter-spacing: -.04em; }
 .caso-autor { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; letter-spacing: -.04em; }
-.caso-autor img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+.caso-iniciales { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--tinta); color: var(--sobre-bloque); font-size: 9px; font-weight: 600; letter-spacing: 0; }
 .caso-col { display: grid; grid-template-rows: 308px 1fr; gap: var(--hueco); }
 .caso-velocidad { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; }
 .anillo { position: relative; width: 124px; height: 124px; display: grid; place-items: center; margin-bottom: 26px; }
@@ -368,7 +369,7 @@
 @media (max-width: 809px) {
   .caso { grid-template-columns: 1fr; }
   .caso-foto { grid-column: 1; min-height: 510px; padding: 30px; }
-  .caso-fondo { object-position: 45% 30%; }
+  .caso-fondo { object-position: 100% 100%; }
   .caso-inf { flex-direction: column-reverse; align-items: flex-start; gap: 30px; }
   .caso-frase { flex-direction: column-reverse; align-items: flex-start; text-align: left; }
   .caso-frase strong { font-size: 18px; }
