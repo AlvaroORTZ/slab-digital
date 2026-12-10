@@ -67,7 +67,7 @@ const GALERIA_PROVISIONAL = {
 };
 export const proyectos = [
   {
-    slug: 'cronos-collections', foto: GALERIA_PROVISIONAL.portada, galeria: GALERIA_PROVISIONAL.fotos, nombre: 'Cronos Collections', logo: LOGO_PROVISIONAL, anio: 2025, sector: 'Pendiente',
+    slug: 'cronos-collections', foto: ruta('img/proyectos/cronos-collections/portada.webp'), galeria: GALERIA_PROVISIONAL.fotos, nombre: 'Cronos Collections', logo: ruta('img/logos/cronos-collection-cars-negativo.svg'), anio: 2025, sector: 'Pendiente',
     etiquetas: ['Diseño web', 'Branding', 'Marketing de resultados'],
     intro: 'Texto provisional: aquí irá la presentación de Cronos Collections, qué hace y qué necesitaba cuando empezamos a trabajar juntos.',
     reto: 'Texto provisional: el problema de negocio que había que resolver.',
