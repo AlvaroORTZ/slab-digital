@@ -30,7 +30,7 @@ Fotos de relleno descargadas de Unsplash (licencia Unsplash: uso libre, también
 | public/img/blog/tipografia.webp | https://unsplash.com/photos/hQTa-4sCanA |
 | public/img/blog/brutalismo.webp | https://unsplash.com/photos/i6yrDhfZ-XQ |
 | public/img/blog/ilustracion.webp | https://unsplash.com/photos/43uaHFROAi4 |
-| public/img/blog/novedades.webp | https://unsplash.com/photos/vthdhlR0vu0 |
+| public/img/blog/blog-mkt-digital.webp | Enviada por Alvaro el 10-12-2026 (stock con licencia suya) |
 
 ## Fotos de stock compradas por Alvaro
 

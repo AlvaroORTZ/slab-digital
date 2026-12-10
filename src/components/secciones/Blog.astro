@@ -1,5 +1,5 @@
 ---
-// Bloque de blog de la home: titular, dos últimas entradas y una imagen grande «¿Qué hay de nuevo en digital?».
+// Bloque de blog de la home: titular, dos últimas entradas y una imagen grande «BLOG MKT DIGITAL».
 import { marca, ruta } from '../../datos';
 import { entradas } from '../../blog';
 import TarjetaEntrada from './TarjetaEntrada.astro';
@@ -7,17 +7,17 @@ import TarjetaEntrada from './TarjetaEntrada.astro';
 <section class="seccion contenedor blog-sec">
   <div class="ancho blog-ancho">
     <div class="blog-cab">
-      <h2 class="titular t-grande aparece">Novedades e ideas <span class="gris">de nuestro equipo.</span></h2>
-      <p class="gris aparece">Lo último de nuestros proyectos, tendencias y lo que aprendemos por el camino.</p>
+      <h2 class="titular t-grande aparece blog-cab-tit">Blog<span class="punto">.</span></h2>
+      <p class="gris aparece blog-cab-texto">Tendencias del Marketing digital</p>
       <a href={ruta('blog/')} class="boton peq aparece">Ver todo</a>
     </div>
     <div class="blog-home">
       {entradas.slice(0, 2).map((e, i) => <TarjetaEntrada e={e} retraso={i * 120} />)}
       <a href={ruta('blog/')} class="blog-portada aparece" style="transition-delay:240ms">
-        <img src={ruta('img/blog/novedades.webp')} alt="Mujer trabajando con un portátil en casa" loading="lazy" />
+        <img src={ruta('img/blog/blog-mkt-digital.webp')} alt="Manos sobre una tableta de la que salen iconos de servicios digitales: correo, compras, ubicación y redes" loading="lazy" />
         <strong class="blog-portada-marca">{marca.nombre}.</strong>
         <span class="blog-portada-mas" aria-hidden="true">+</span>
-        <span class="titular blog-portada-tit">¿Qué hay de nuevo en digital?</span>
+        <span class="titular blog-portada-tit">BLOG MKT DIGITAL</span>
       </a>
     </div>
   </div>
