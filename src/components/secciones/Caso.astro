@@ -44,7 +44,7 @@ const maximo = Math.max(...c.visitas.barras.map(([, v]) => v));
         <ul class="barras">
           {c.visitas.barras.map(([mes, v], i) => (
             <li class={i === c.visitas.barras.length - 1 ? 'ultima' : ''} style={`--alto:${Math.max(22, Math.round((v / maximo) * 100))}%;--retraso:${i * 70}ms`}>
-              <span class="barra"><span>+{String(v).replace('.', ',')}k</span></span>
+              <span class="caso-barra"><span>+{String(v).replace('.', ',')}k</span></span>
               <small>{mes}</small>
             </li>
           ))}
