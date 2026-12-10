@@ -377,14 +377,24 @@ img.avatar { object-fit: cover; }
 .post-vecina strong { font-size: 22px; font-weight: 500; line-height: 1.2; max-width: 360px; }
 .post-contacto { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 60px 0 100px; font-size: 14px; }
 .post-contacto p { margin: 0 0 10px; }
+/* Rejilla del blog: 6 columnas solo en pantallas grandes; entre 1200 y 1439 px pasa a 4 para que el texto no quede estrecho */
+@media (max-width: 1439px) { .blog-lista { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 1199px) {
   .blog-home { grid-template-columns: 1fr 1fr; } .blog-portada { grid-column: span 2; }
   .blog-lista { grid-template-columns: 1fr 1fr; } .blog-cab { grid-template-columns: 1fr; gap: 20px; } .blog-cab .boton { justify-self: start; }
+  .entrada, .blog-lista .entrada { min-height: 440px; } .blog-portada { min-height: 480px; }
 }
 @media (max-width: 809px) {
   .blog-ancho { gap: 40px; } .blog-home, .blog-lista { grid-template-columns: 1fr; } .blog-portada, .entrada.destacada { grid-column: auto; }
-  .entrada, .blog-lista .entrada { min-height: 380px; } .blog-portada { min-height: 420px; } .blog-portada-tit { font-size: 44px; right: 30px; bottom: 30px; }
+  .entrada, .blog-lista .entrada { min-height: 380px; } .blog-portada { min-height: 420px; } .blog-portada-tit { left: 24px; right: 24px; bottom: 28px; max-width: none; font-size: clamp(36px, 11vw, 52px); }
+  .blog-portada-marca { top: 24px; left: 24px; } .blog-portada-mas { top: 16px; right: 24px; }
   .post { grid-template-columns: 1fr; } .post-foto { position: relative; height: 70vh; } .post-cuerpo { padding: 0 16px; } .post-cab { min-height: 0; padding: 40px 0; }
+}
+/* Móvil grande y tableta pequeña (560–809 px): el blog en 2 columnas, con la portada y la destacada a lo ancho */
+@media (min-width: 560px) and (max-width: 809px) {
+  .blog-home, .blog-lista { grid-template-columns: 1fr 1fr; }
+  .blog-portada, .entrada.destacada { grid-column: span 2; }
+  .entrada-datos { padding: 0 14px; }
 }
 /* Formulario de contacto: casilla de privacidad, trampa para robots, estado del envío e información básica de protección de datos */
 .formulario .casilla { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.4; }
