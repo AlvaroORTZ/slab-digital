@@ -108,26 +108,59 @@
 @media (max-width: 809px) { .proyectos-ancho { gap: 40px; } .proyectos { grid-template-columns: 1fr; } .proyecto-etiquetas li { opacity: 1; transform: none; } .proyecto-logo { width: 40%; } }
 
 /* Por qué */
+/* Por qué elegirnos: maquetación del bloque «Why choose us.» de Fabrica (medido a 1440 px) */
 .porque-ancho { display: flex; flex-direction: column; gap: 120px; }
-.porque { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--hueco); }
-.porque-foto { min-height: 658px; padding: 30px; display: flex; flex-direction: column; justify-content: flex-end; color: var(--sobre-bloque); }
-.porque-foto-pie { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 26px; font-size: 16px; line-height: 1.4; }
-.mas { position: absolute; z-index: 1; top: 22px; right: 26px; color: var(--sobre-bloque); font-size: 22px; }
+.porque { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hueco); align-items: stretch; }
+.porque-foto { grid-column: 1; position: relative; overflow: hidden; border-radius: var(--radio); background: var(--foto-base); min-height: 560px; }
+.porque-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.porque-mas { position: absolute; z-index: 1; top: 20px; right: 20px; width: 18px; height: 18px; border-radius: 50%; background: var(--tinta); }
+.porque-mas::before, .porque-mas::after { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 1.5px; background: var(--tarjeta); transform: translate(-50%, -50%); }
+.porque-mas::after { transform: translate(-50%, -50%) rotate(90deg); }
 .porque-der { grid-column: 3 / 5; display: flex; flex-direction: column; gap: 80px; }
-.porque-texto { max-width: 550px; }
-.porque-cifras { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--hueco); }
+.porque-texto { margin: 0; max-width: 520px; font-size: 22px; line-height: 1.2; font-weight: 500; letter-spacing: -.04em; text-indent: 90px; }
+.porque-texto strong { font-weight: 500; }
+.porque-cifras { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: var(--hueco); }
 .cifra-tarjeta { display: flex; flex-direction: column; gap: var(--hueco); }
+.num { position: absolute; top: 22px; right: 30px; font-size: 13px; font-weight: 500; letter-spacing: -.04em; color: var(--tinta); }
 .cifra-sup, .cifra-cuerpo { background: var(--tarjeta); border-radius: var(--radio); }
 .cifra-sup { position: relative; height: 116px; padding: 16px 30px; display: flex; align-items: center; }
-.cifra-sup strong { font-family: var(--font-texto); font-size: 40px; font-weight: 500; letter-spacing: -.04em; line-height: 1; }
-.num { position: absolute; top: 16px; right: 20px; font-size: 12px; color: var(--gris); }
-.cifra-cuerpo { flex: 1; min-height: 326px; padding: 30px; display: flex; flex-direction: column; gap: 26px; }
-.cifra-tit { align-self: flex-end; max-width: 60%; text-align: right; font-size: 16px; line-height: 1.4; font-weight: 500; }
-.cifra-pie { margin-top: auto; font-size: 16px; line-height: 1.4; }
-.mini-logos { margin: auto 0 0; padding: 0; list-style: none; display: flex; gap: 12px; }
-.mini-logos .cliente-logo { flex: 1 1 0; min-width: 0; max-width: 96px; height: 14px; }
-@media (max-width: 1199px) { .porque { grid-template-columns: 1fr 1fr; } .porque-der { grid-column: 2; } .porque-cifras { grid-template-columns: 1fr; } }
-@media (max-width: 809px) { .porque-ancho { gap: 40px; } .porque { grid-template-columns: 1fr; } .porque-der { grid-column: 1; gap: 40px; } .porque-foto { min-height: 420px; } .cifra-cuerpo { min-height: 0; } }
+.cifra-sup strong, .cifra-signo { font-family: var(--font-texto); font-size: 46px; font-weight: 500; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.cifra-cuerpo { height: 343px; padding: 30px; display: flex; flex-direction: column; gap: 26px; }
+.cifra-tit { margin: 0; align-self: flex-end; max-width: 200px; text-align: right; font-size: 18px; line-height: 1.3; font-weight: 500; letter-spacing: -.04em; }
+.cifra-pie { margin: auto 0 0; max-width: 300px; font-size: 16px; line-height: 1.4; font-weight: 500; letter-spacing: -.04em; }
+.mini-logos { margin: auto 0 0; padding: 0; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.mini-logos .cliente-logo { flex: 1 1 0; min-width: 0; max-width: 90px; height: 16px; }
+/* Aparición escalonada con desenfoque, como en Fabrica */
+.porque .aparece { filter: blur(8px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1), filter .9s cubic-bezier(.2,.7,.2,1); }
+.porque .aparece.visible { filter: none; }
+.porque-cifras .cifra-tarjeta:nth-child(2) .aparece { transition-delay: .12s; }
+.porque-cifras .cifra-cuerpo.aparece { transition-delay: .08s; }
+.porque-cifras .cifra-tarjeta:nth-child(2) .cifra-cuerpo.aparece { transition-delay: .2s; }
+@media (prefers-reduced-motion: reduce) { .porque .aparece { filter: none; transition: none; } }
+@media (max-width: 1199px) {
+  .porque-ancho { gap: 60px; }
+  .porque-der { gap: 40px; }
+  .porque-texto { font-size: 19px; text-indent: 70px; }
+  .cifra-sup { height: 96px; padding: 14px 22px; }
+  .num { top: 16px; right: 22px; font-size: 12px; }
+  .cifra-sup strong, .cifra-signo { font-size: 38px; }
+  .cifra-cuerpo { height: 300px; padding: 22px; }
+  .cifra-tit { font-size: 16px; }
+  .cifra-pie { font-size: 14px; }
+}
+@media (max-width: 809px) {
+  .porque-ancho { gap: 30px; }
+  .porque { grid-template-columns: 1fr; }
+  .porque { row-gap: 30px; }
+  .porque-foto { grid-column: 1; min-height: 0; aspect-ratio: 350 / 530; }
+  .porque-der { grid-column: 1; gap: 40px; }
+  .porque-texto { font-size: 18px; text-indent: 56px; max-width: none; }
+  .porque-cifras { grid-template-columns: 1fr; }
+  .cifra-sup { height: 92px; padding: 14px 24px; }
+  .cifra-cuerpo { height: 244px; padding: 24px; }
+  .cifra-tit { font-size: 15px; }
+  .cifra-pie { font-size: 13px; }
+}
 
 /* Servicios: tarjeta oscura casi a sangre (6 px) con 200 px de aire arriba y abajo */
 .servicios { margin-inline: 6px; border-radius: var(--radio-bloque); padding: 200px 30px; }
@@ -302,7 +335,6 @@ body { overflow-x: clip; }
 .proyecto:hover .proyecto-foto > img.foto { transform: scale(1.04); }
 .proyecto-foto::before { z-index: 1; }
 .proyecto-logo { z-index: 1; }
-.porque-foto-pie { z-index: 1; }
 .servicio-fotos { list-style: none; padding: 0; margin: 0 0 18px; display: flex; gap: 6px; }
 .servicio-fotos img { width: 72px; height: 72px; border-radius: 12px; object-fit: cover; display: block; }
 .caras { list-style: none; padding: 0; margin: 0 0 12px; display: flex; }
