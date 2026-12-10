@@ -8,7 +8,7 @@ Fotos de relleno descargadas de Unsplash (licencia Unsplash: uso libre, también
 | public/img/equipo/persona-2.webp | https://unsplash.com/photos/TTdJV-K1IUg |
 | public/img/equipo/persona-3.webp | https://unsplash.com/photos/6xv4A1VA1rU |
 | public/img/equipo/responsable.webp | https://unsplash.com/photos/M7fbJyBuAag |
-| public/img/generales/caso-de-estudio.webp | https://unsplash.com/photos/dodzmVtjoKs |
+| public/img/generales/caso-de-estudio.webp | https://unsplash.com/photos/pv52J-nUYV0 |
 | public/img/generales/video.webp | https://unsplash.com/photos/V558Lx_ji6I |
 | public/img/generales/por-que.webp | https://unsplash.com/photos/on4m9g6bJe4 |
 | public/img/experiencias/persona-1.webp | https://unsplash.com/photos/rifCUO-4X8k |
