@@ -82,19 +82,18 @@ p { margin: 0; }
 .bloque-gris { position: relative; overflow: hidden; background: var(--gris-bloque); border-radius: var(--radio); }
 
 /* Botón píldora */
-.boton { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 18px; padding: 18px 20px 18px 26px; border-radius: var(--pildora); background: var(--tinta); color: var(--sobre-bloque); font-weight: 600; font-size: 18px; line-height: 1.2; letter-spacing: -.04em; border: 0; cursor: pointer; transition: transform .25s, color .45s cubic-bezier(.65,0,.35,1); }
-/* Al pasar el ratón, el naranja de marca rellena el botón de izquierda a derecha y el texto pasa a negro (contraste 8:1) */
-.boton::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--marca); transform: scaleX(0); transform-origin: left center; transition: transform .45s cubic-bezier(.65,0,.35,1); }
+.boton { --fondo-boton: var(--tinta); display: inline-flex; align-items: center; gap: 18px; padding: 18px 20px 18px 26px; border-radius: var(--pildora); background: linear-gradient(var(--marca), var(--marca)) left center / 0% 200% no-repeat, var(--fondo-boton); color: var(--sobre-bloque); font-weight: 600; font-size: 18px; line-height: 1.2; letter-spacing: -.04em; border: 0; cursor: pointer; transition: transform .25s, background-size .32s cubic-bezier(.65,0,.35,1), color .32s cubic-bezier(.65,0,.35,1); }
+/* Al pasar el ratón, el naranja de marca rellena el botón de izquierda a derecha y el texto pasa a negro (contraste 8:1).
+   El relleno es una capa del propio fondo (no un elemento encima), así el borde redondeado queda limpio, sin reborde oscuro */
 .boton::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; transition: transform .25s; }
-.boton:hover, .boton:focus-visible { transform: translateY(-2px); color: var(--tinta); }
-.boton:hover::before, .boton:focus-visible::before { transform: none; }
+.boton:hover, .boton:focus-visible { transform: translateY(-2px); color: var(--tinta); background-size: calc(100% + 2px) 200%, auto; }
 .boton:hover::after { transform: scale(1.6); }
-.boton:disabled::before { transform: scaleX(0); }
-@media (prefers-reduced-motion: reduce) { .boton, .boton::before, .boton::after { transition: none; } .boton:hover, .boton:focus-visible { transform: none; } }
+.boton:disabled { background-size: 0% 200%, auto; }
+@media (prefers-reduced-motion: reduce) { .boton, .boton::after { transition: none; } .boton:hover, .boton:focus-visible { transform: none; } }
 
 /* Punto final de los titulares grandes en naranja de marca (solo en titulares, nunca en texto pequeño) */
 .punto { color: var(--marca); }
-.boton.claro { background: var(--tarjeta); color: var(--tinta); }
+.boton.claro { --fondo-boton: var(--tarjeta); color: var(--tinta); }
 .boton.peq { gap: 34px; padding: 9px 11px 9px 12px; font-size: 12px; letter-spacing: -.02em; }
 .boton.peq::after { width: 6px; height: 6px; }
 
