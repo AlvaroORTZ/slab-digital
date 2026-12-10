@@ -135,13 +135,14 @@ p { margin: 0; }
 .telon::before, .telon::after { content: ''; position: absolute; left: 0; right: 0; height: var(--franja); background: var(--marca); }
 .telon::before { bottom: 100%; }
 .telon::after { top: 100%; }
-.saliendo .telon { visibility: visible; transform: none; animation: telon-sube .7s cubic-bezier(.76,0,.24,1) both; }
+/* Tiempos y curva medidos en Fabrica (fabrica.framer.media): 0,55 s por tramo, arranque lento y final rápido */
+.saliendo .telon { visibility: visible; transform: none; animation: telon-sube .55s cubic-bezier(.96,-.02,.38,1.01) both; }
 @keyframes telon-sube { from { transform: translateY(calc(100% + var(--franja))); } to { transform: none; } }
-.saliendo .pagina { transform: translateY(-60px); transition: transform .7s cubic-bezier(.76,0,.24,1); }
+.saliendo .pagina { transform: translateY(-60px); transition: transform .55s cubic-bezier(.96,-.02,.38,1.01); }
 .llegando .telon { visibility: visible; transform: none; }
-.llegando.revelando .telon { transform: translateY(calc(-100% - var(--franja))); transition: transform .8s cubic-bezier(.76,0,.24,1); }
+.llegando.revelando .telon { transform: translateY(calc(-100% - var(--franja))); transition: transform .55s cubic-bezier(.96,-.02,.38,1.01); }
 .llegando .pagina { opacity: .25; transform: translateY(120px); }
-.llegando.revelando .pagina { opacity: 1; transform: none; transition: transform 1.1s cubic-bezier(.2,.7,.2,1), opacity .9s ease .15s; }
+.llegando.revelando .pagina { opacity: 1; transform: none; transition: transform .55s cubic-bezier(.96,-.02,.38,1.01), opacity .55s cubic-bezier(.96,-.02,.38,1.01); }
 @media (prefers-reduced-motion: reduce) { .telon { display: none; } .llegando .pagina { opacity: 1; transform: none; } }
 
 /* Cabecera de las páginas interiores */
