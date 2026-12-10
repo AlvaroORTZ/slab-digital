@@ -45,7 +45,7 @@ const iniciales = c.cita.autor.split(' ').slice(0, 2).map((p) => p[0]).join('');
         <ul class="barras">
           {s.barras.map(([mes, v], i) => (
             <li class={i === s.barras.length - 1 ? 'ultima' : ''} style={`--alto:${Math.max(22, Math.round((v / maximo) * 100))}%;--retraso:${i * 70}ms`}>
-              <span class="barra"><span>{v}</span></span>
+              <span class="caso-barra"><span>{v}</span></span>
               <small>{mes}</small>
             </li>
           ))}
