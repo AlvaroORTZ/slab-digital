@@ -566,3 +566,28 @@ body { overflow-x: clip; }
 .formulario-estado:empty { display: none; }
 .formulario-info { font-size: 11px; line-height: 1.45; }
 .formulario-info strong { font-weight: 600; }
+
+/* FAQ (Faq.astro), medido en Fabrica a 1440 px: dos columnas iguales con 4 px de hueco, tarjetas blancas (radio de la web),
+   relleno 26 px, pregunta 18 px/500, respuesta 15 px/500 al 60 %, botón redondo negro de 18 px con «+».
+   Abrir/cerrar: la altura se anima .4 s y el «+» gira 180°; solo una abierta a la vez. */
+.faq { display: grid; grid-template-columns: 1fr 1fr; gap: var(--hueco); align-items: start; }
+.faq-cabeza { display: flex; flex-direction: column; gap: 30px; }
+.faq-texto { max-width: 380px; font-size: 16px; line-height: 1.4; font-weight: 500; letter-spacing: -.04em; color: var(--gris); }
+.faq-lista { display: flex; flex-direction: column; gap: var(--hueco); }
+.faq-item { background: var(--tarjeta); border-radius: var(--radio); }
+.faq-pregunta { margin: 0; font: inherit; }
+.faq-boton { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px; cursor: pointer; font-size: 18px; line-height: 1.3; font-weight: 500; letter-spacing: -.04em; color: var(--tinta); }
+.faq-boton:focus-visible { outline: 2px solid var(--tinta); outline-offset: -4px; border-radius: var(--radio); }
+.faq-mas { position: relative; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--tinta); transition: transform .4s cubic-bezier(.44, 0, .56, 1); }
+.faq-mas::before, .faq-mas::after { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 1.5px; background: var(--tarjeta); border-radius: 1px; transform: translate(-50%, -50%); }
+.faq-mas::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq-boton:hover .faq-mas { background: var(--marca); }
+.faq-item.abierto .faq-mas { transform: rotate(180deg); }
+.faq-respuesta { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.44, 0, .56, 1); }
+.faq-respuesta > div { overflow: hidden; }
+.faq-respuesta p { padding: 0 26px 26px; max-width: 630px; font-size: 15px; line-height: 1.4; font-weight: 500; letter-spacing: -.04em; color: var(--tinta-legal); opacity: 0; transition: opacity .3s; }
+.faq-item.abierto .faq-respuesta { grid-template-rows: 1fr; }
+.faq-item.abierto .faq-respuesta p { opacity: 1; transition-delay: .1s; }
+@media (max-width: 1199px) { .faq { grid-template-columns: 1fr; gap: 48px; } }
+@media (max-width: 809px) { .faq-boton { padding: 20px; font-size: 17px; } .faq-respuesta p { padding: 0 20px 20px; } }
+@media (prefers-reduced-motion: reduce) { .faq-mas, .faq-respuesta, .faq-respuesta p { transition: none; } }

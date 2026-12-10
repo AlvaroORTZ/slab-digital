@@ -141,6 +141,20 @@ export const servicios = [
   },
 ];
 
+// Preguntas frecuentes (sección FAQ de la home, componente Faq.astro). Textos propios; revisar plazos antes de publicar.
+export const faq = {
+  titulo: 'FAQ',
+  texto: '¿Tienes dudas? Aquí respondemos a lo que más nos preguntan antes de empezar a trabajar juntos.',
+  preguntas: [
+    { pregunta: '¿Cuánto se tarda en hacer una web?', respuesta: 'Depende del tamaño y de lo que necesites. Una web corporativa suele estar lista en cuatro a seis semanas y una tienda online o un proyecto a medida puede llevar algo más. En la primera reunión te damos un calendario cerrado con cada entrega.' },
+    { pregunta: '¿Hacéis webs a medida o usáis plantillas?', respuesta: 'Diseñamos cada web desde cero a partir de tu marca y tus objetivos. Nada de plantillas genéricas: código limpio, rápido y pensado para que la web venda.' },
+    { pregunta: '¿Qué incluye vuestro servicio de SEO?', respuesta: 'Auditoría técnica, estudio de palabras clave, optimización de cada página, contenidos y enlaces de calidad. Cada mes te enviamos un informe claro con posiciones, visitas y próximos pasos.' },
+    { pregunta: '¿Os encargáis de las redes sociales y la publicidad?', respuesta: 'Sí. Preparamos la estrategia, creamos el contenido, gestionamos la comunidad y lanzamos campañas de pago en Meta, Google y LinkedIn, siempre midiendo qué funciona para invertir mejor tu presupuesto.' },
+    { pregunta: '¿Podéis renovar mi web o mi marca actual?', respuesta: 'Claro. Revisamos lo que ya tienes, conservamos lo que funciona y lo llevamos a otro nivel, tanto en diseño como en velocidad, posicionamiento e identidad de marca.' },
+    { pregunta: '¿Cómo empezamos?', respuesta: 'Escríbenos o llámanos. Hablamos de tu proyecto, te enviamos una propuesta con precio y plazos y, si te encaja, nos ponemos manos a la obra.' },
+  ],
+};
+
 // Testimonios DE EJEMPLO (empresa, sector y texto provisionales; fotos de Unsplash): sustituir por los reales.
 export const testimonios = [
   { empresa: 'Cliente 01', sector: 'Piscinas naturales', texto: 'Desde que trabajamos con Slab recibimos consultas cada día. Tenemos más reuniones, varios proyectos en marcha y las conversiones han subido.' },
