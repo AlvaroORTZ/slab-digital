@@ -55,3 +55,7 @@ Fotos de relleno descargadas de Unsplash (licencia Unsplash: uso libre, también
 | public/img/blog/brutalismo.webp | https://unsplash.com/photos/i6yrDhfZ-XQ |
 | public/img/blog/ilustracion.webp | https://unsplash.com/photos/43uaHFROAi4 |
 | public/img/blog/novedades.webp | https://unsplash.com/photos/vthdhlR0vu0 |
+
+## Fondos generados
+
+- src/assets/marmol-negro.webp y marmol-negro-movil.webp: fondo de mármol negro de Servicios y Hablemos, generado por código propio (scripts/fondo-marmol.py, semilla 7). No procede de ninguna plantilla ni banco de imágenes.

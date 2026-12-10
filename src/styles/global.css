@@ -78,6 +78,12 @@ p { margin: 0; }
 /* Bloques oscuros con textura */
 .oscuro { background: var(--negro) url('../assets/textura-lineas.svg') center/cover; color: #fff; border-radius: 25px; margin-inline: 6px; }
 
+/* Fondo mármol negro (imagen generada para Slab, sin terceros) con grano por encima, como en Servicios y Hablemos.
+   El grano es un SVG feTurbulence propio; va encima del contenido con pointer-events: none y mezcla overlay. */
+.marmol { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255,255,255,.09), transparent 70%), var(--negro) url('../assets/marmol-negro.webp') center/cover; }
+.marmol::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .3; mix-blend-mode: overlay; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+@media (max-width: 809px) { .marmol { background-image: radial-gradient(ellipse 90% 40% at 50% 0%, rgba(255,255,255,.08), transparent 70%), url('../assets/marmol-negro-movil.webp'); } }
+
 /* Aparición al hacer scroll */
 .aparece { opacity: 0; transform: translateY(36px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
 .aparece.visible { opacity: 1; transform: none; }
