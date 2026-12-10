@@ -4,7 +4,6 @@ Fotos de relleno descargadas de Unsplash (licencia Unsplash: uso libre, también
 
 | Archivo | Foto original |
 |---|---|
-| public/img/equipo/persona-1.webp | https://unsplash.com/photos/JRa8lCQQhSs |
 | public/img/equipo/responsable.webp | https://unsplash.com/photos/M7fbJyBuAag |
 | public/img/generales/video.webp | https://unsplash.com/photos/V558Lx_ji6I |
 | public/img/generales/por-que.webp | https://unsplash.com/photos/on4m9g6bJe4 |
@@ -57,4 +56,4 @@ Portada y galería de las páginas de proyecto, compartidas por los 4 proyectos 
 - src/assets/marmol-negro.webp y marmol-negro-movil.webp: fondo de mármol negro de Servicios y Hablemos, generado por código propio (scripts/fondo-marmol.py, semilla 7). No procede de ninguna plantilla ni banco de imágenes.
 - src/assets/grano.png: tesela de ruido aleatorio generada con código propio (numpy, semilla 2026) para el grano animado.
 
-Fotos reales del equipo (aportadas por Slab): public/img/equipo/alvaro-ortiz.webp (Álvaro Ortiz).
+Fotos reales del equipo (aportadas por Slab): public/img/equipo/maria-pia-pereyra.webp (María Pía Pereyra) y public/img/equipo/alvaro-ortiz.webp (Álvaro Ortiz).
