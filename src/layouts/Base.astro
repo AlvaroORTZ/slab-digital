@@ -6,6 +6,7 @@ import '../styles/inicio.css';
 import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/secciones/Pie.astro';
 import AvisoCookies from '../components/AvisoCookies.astro';
+import ProbarFuentes from '../components/ProbarFuentes.astro';
 import { marca, ruta } from '../datos';
 interface Props { titulo?: string; descripcion?: string }
 const { titulo = `${marca.nombre} · Agencia digital`, descripcion = 'Diseño web, branding, redes sociales, SEO y marketing de resultados.' } = Astro.props;
@@ -21,6 +22,8 @@ const { titulo = `${marca.nombre} · Agencia digital`, descripcion = 'Diseño we
     <link rel="icon" href={ruta('favicon.svg')} type="image/svg+xml" />
     <!-- Si venimos de otra página con el telón, la nueva empieza tapada (sin parpadeo) -->
     <script is:inline>
+      // Prueba de tipografías de titulares (ProbarFuentes.astro): se aplica antes de pintar para que no parpadee
+      try { var f = localStorage.getItem('fuente-titular'); if (f && sessionStorage.getItem('probar-fuentes') === '1') document.documentElement.dataset.titular = f; } catch (e) {}
       try { if (sessionStorage.getItem('telon') === '1') { sessionStorage.removeItem('telon'); document.documentElement.classList.add('llegando'); } } catch (e) {}
       // Pantalla de entrada con el logo: solo al entrar en la web, no al pasar de una página a otra
       if (!document.documentElement.classList.contains('llegando') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -36,6 +39,7 @@ const { titulo = `${marca.nombre} · Agencia digital`, descripcion = 'Diseño we
       <Pie />
     </div>
     <AvisoCookies />
+    <ProbarFuentes />
     <div class="telon" aria-hidden="true"></div>
     <!-- Pantalla de entrada: fondo negro, el logo pequeño se escribe letra a letra y la página sube desde abajo. Logo provisional en texto (cambiar por el SVG cuando exista) -->
     <div class="pantalla-entrada" aria-hidden="true"><span class="entrada-logo titular"><i></i>{[...marca.logoEntrada].map((l, n) => <span style={`--n:${n}`}>{l}</span>)}</span></div>
