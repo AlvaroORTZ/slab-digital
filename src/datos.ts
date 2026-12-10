@@ -196,7 +196,7 @@ export const equipo = [
   { nombre: 'Álvaro Ortiz', cargo: 'Dirección creativa', foto: ruta('img/equipo/alvaro-ortiz.webp'), texto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.' },
 ];
 
-// Persona de contacto de la tarjeta «Hablemos» (provisional).
+// Autor de las entradas del blog (provisional). La tarjeta «Hablemos» usa a la primera persona de `equipo`.
 export const responsable = { nombre: 'Nombre Apellido', cargo: 'Responsable de equipo', foto: ruta('img/equipo/responsable.webp') };
 
 // Fotos de relleno de la sección «Experiencias» (provisionales).

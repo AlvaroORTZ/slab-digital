@@ -1,5 +1,7 @@
 ---
-import { marca, responsable, titular, ruta } from '../../datos';
+import { marca, equipo, titular, ruta } from '../../datos';
+// Persona de contacto de la tarjeta: María Pía Pereyra (primera del equipo).
+const contacto = equipo[0];
 const anio = new Date().getFullYear();
 const barras = [38, 44, 52, 61, 74, 100];
 const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
@@ -29,8 +31,8 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
             <div><strong>Siguientes pasos claros.</strong><p class="gris">Tras la primera reunión te enviamos un plan detallado con plazos.</p></div>
           </div>
           <div class="fundador aparece">
-            <div class="bloque-gris fundador-foto"><img class="foto" src={responsable.foto} alt={`Retrato de ${responsable.nombre}, ${responsable.cargo.toLowerCase()} (foto de muestra)`} loading="lazy" /></div>
-            <div class="fundador-datos"><small>{responsable.cargo}</small><strong>{responsable.nombre}</strong><a class="boton claro" href={`mailto:${marca.email}`}>Escríbele</a></div>
+            <div class="bloque-gris fundador-foto"><img class="foto" src={contacto.foto} alt={`Retrato de ${contacto.nombre}, ${contacto.cargo.toLowerCase()}`} loading="lazy" /></div>
+            <div class="fundador-datos"><small>{contacto.cargo}</small><strong>{contacto.nombre}</strong><a class="boton claro" href={`mailto:${marca.email}`}>¿Hablamos?</a></div>
           </div>
         </div>
       </div>
