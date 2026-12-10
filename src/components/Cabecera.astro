@@ -10,7 +10,7 @@ const anio = new Date().getFullYear();
 ---
 <header class="barra">
   <div class="barra-fila">
-    <a href={ruta()} class="logo" aria-label={`${marca.nombre}, inicio`}>{marca.nombre}.</a>
+    <a href={ruta()} class="logo titular" aria-label={`${marca.nombre}, inicio`}><i aria-hidden="true"></i>{marca.nombre}.</a>
     <nav class="barra-nav" aria-label="Menú principal">
       {barra.map((e) => (
         <a href={e.url} aria-current={actual === e.url ? 'page' : undefined}>{e.texto}{e === proy && <sup>{proyectos.length}</sup>}</a>
@@ -42,7 +42,8 @@ const anio = new Date().getFullYear();
   .barra { position: fixed; z-index: 50; top: 0; left: 0; right: 0; --abre: cubic-bezier(.75, 0, .15, 1); }
   .barra-fila { position: relative; z-index: 2; height: 60px; padding: 0 var(--margen); display: flex; align-items: center; justify-content: space-between; gap: 24px; background: var(--fondo); transition: background-color .3s ease; }
   .abierto .barra-fila { background: #fff; }
-  .logo { font-size: 20px; line-height: 22px; font-weight: 600; letter-spacing: -.04em; }
+  .logo { display: inline-flex; align-items: center; gap: 6px; font-size: 20px; letter-spacing: .01em; } /* logo provisional de antes, hasta tener el definitivo */
+  .logo i { width: 15px; height: 11px; background: var(--negro); border-radius: 2px; }
   .barra-nav { display: contents; }
   .barra-nav a { position: relative; font-size: 16px; line-height: 1.1; font-weight: 600; letter-spacing: -.04em; transition: opacity .35s ease .25s; }
   .barra-nav sup { position: absolute; left: calc(100% + 4px); top: -1px; font-size: 9px; line-height: 1; letter-spacing: -.04em; opacity: .6; }
