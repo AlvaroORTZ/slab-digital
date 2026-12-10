@@ -159,17 +159,20 @@ export const cifras = [
 // Tarjeta resumen de «Experiencias» (DE EJEMPLO: nota media y número de proyectos provisionales).
 export const valoracion = { nota: 4.9, proyectos: '25+' };
 
-// Caso de estudio de la home (DE EJEMPLO: cifras, cita y gráfico provisionales hasta tener los datos reales del cliente).
+// Caso de estudio de la home (Cronos Collection). Cifras y cita del cliente dadas por Alvaro (2026-12-10).
+// El gráfico de solicitudes es DE EJEMPLO: 6 meses inventados que acaban en ~1K y con +40 % sobre el mes anterior.
 export const casoEstudio = {
   proyecto: 'cronos-collections',
-  subtitulo: 'Rediseño web, SEO y campañas',
-  frase: 'De la marca a la web y el marketing',
-  pie: 'Lo hacemos todo.',
-  rendimiento: { titulo: 'Más rendimiento:', valor: 'Contactos +212 %, coste por contacto −41 %' },
-  conversion: { titulo: 'Mejora de la tasa de conversión:', desde: '2,7 %', hasta: '6,1 %' },
-  cita: { texto: '«Desde el rediseño, los contactos que nos llegan han crecido mes a mes.»', autor: 'Cliente 01' },
+  subtitulo: 'Branding, UI/UX, CMS, ERP, SEO/GEO',
+  frase: 'Digitalización total para un negocio tradicional',
+  datos: [
+    { titulo: 'Tiempo de gestión:', valor: '−75 %', texto: 'De horas a segundos en emisión documental' },
+    { titulo: 'Leads cualificados:', valor: '+185 %', texto: 'Fichas verificadas con transparencia fiscal (REBU) y contacto en un clic' },
+  ],
+  cita: { texto: '«Gracias a Slab hemos dado un salto definitivo en nuestra digitalización, optimizando cada proceso interno para seguir creciendo.»', autor: 'Iván López Cristobal' },
   velocidad: { nota: 99, titulo: 'Puntuación de velocidad', texto: 'Priorizamos el rendimiento sin renunciar al diseño ni a las funciones.' },
-  visitas: { total: 21, signo: 'K', subida: '+40 %', texto: 'Visitas al mes', barras: [['Oct', 1.2], ['Nov', 1.6], ['Dic', 1.4], ['Ene', 2.0], ['Feb', 2.9], ['Mar', 6.1]] as [string, number][] },
+  // Solicitudes de información al mes: 1020 en noviembre, +40 % sobre las 730 de octubre.
+  solicitudes: { total: 1, signo: 'K', subida: '+40 %', texto: 'Solicitudes de información / mes', barras: [['Jun', 360], ['Jul', 410], ['Ago', 390], ['Sep', 540], ['Oct', 730], ['Nov', 1020]] as [string, number][] },
 };
 
 // Equipo: nombres y fotos de relleno (Unsplash) hasta tener los reales.
@@ -189,5 +192,5 @@ export const fotosExperiencias = [1, 2, 3, 4].map((n) => ruta(`img/experiencias/
 export const imagenes = {
   porque: ruta('img/generales/por-que.webp'),
   video: ruta('img/generales/video.webp'),
-  caso: ruta('img/generales/caso-de-estudio.webp'),
+  caso: ruta('img/generales/caso-cronos.webp'),
 };

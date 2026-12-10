@@ -1,15 +1,17 @@
 ---
 // Caso de estudio: misma maquetación que el bloque «Case study» de Fabrica (código y textos propios).
-// Tarjeta oscura con foto y logo del proyecto + métricas + velocidad + gráfico de visitas.
-// Cifras, cita y gráfico son DE EJEMPLO (casoEstudio en src/datos.ts).
-import { ruta, imagenes, proyectos, casoEstudio as c, fotosExperiencias } from '../../datos';
+// Tarjeta oscura con foto y logo del proyecto + métricas + velocidad + gráfico de solicitudes.
+// Textos en casoEstudio (src/datos.ts); el gráfico es DE EJEMPLO.
+import { ruta, imagenes, proyectos, casoEstudio as c } from '../../datos';
 const proyecto = proyectos.find((p) => p.slug === c.proyecto) ?? proyectos[0];
-const maximo = Math.max(...c.visitas.barras.map(([, v]) => v));
+const s = c.solicitudes;
+const maximo = Math.max(...s.barras.map(([, v]) => v));
+const iniciales = c.cita.autor.split(' ').slice(0, 2).map((p) => p[0]).join('');
 ---
 <section class="seccion contenedor">
   <div class="ancho caso">
     <a href={ruta(`proyectos/${proyecto.slug}/`)} class="caso-foto aparece">
-      <img class="caso-fondo" src={imagenes.caso} alt="Retrato de una mujer sobre fondo negro, imagen del caso de estudio" loading="lazy" width="1400" height="961" />
+      <img class="caso-fondo" src={imagenes.caso} alt="Detalle de la zaga de un Porsche 911 GT3 negro en penumbra, con la luz trasera roja, imagen del caso de estudio" loading="lazy" width="1400" height="1501" />
       <div class="caso-sup">
         <span><strong>Caso de estudio</strong><small>{c.subtitulo}</small></span>
         <span class="cruz clara" aria-hidden="true"></span>
@@ -17,17 +19,16 @@ const maximo = Math.max(...c.visitas.barras.map(([, v]) => v));
       <span class="caso-logo" role="img" aria-label={proyecto.nombre} style={`--logo:url('${proyecto.logo}')`}></span>
       <div class="caso-inf">
         <span class="caso-enlace">Ver proyecto <span aria-hidden="true">↗</span></span>
-        <span class="caso-frase"><strong>{c.frase}</strong><small>{c.pie}</small></span>
+        <span class="caso-frase"><strong>{c.frase}</strong></span>
       </div>
     </a>
     <div class="caso-tarjeta caso-metricas aparece">
       <svg class="caso-ondas" viewBox="0 0 400 400" aria-hidden="true"><circle cx="120" cy="90" r="110" /><circle cx="120" cy="90" r="170" /><circle cx="120" cy="90" r="230" /><circle cx="120" cy="90" r="290" /></svg>
-      <div class="caso-dato"><small>{c.rendimiento.titulo}</small><p>{c.rendimiento.valor}</p></div>
-      <div class="caso-dato"><small>{c.conversion.titulo}</small><p>{c.conversion.desde} <span aria-label="pasa a">→</span> {c.conversion.hasta}</p></div>
+      {c.datos.map((d) => <div class="caso-dato"><small>{d.titulo}</small><p>{d.valor}</p><span>{d.texto}</span></div>)}
       <div class="caso-cita">
         <div class="estrellas" aria-label="5 de 5">★★★★★</div>
         <p>{c.cita.texto}</p>
-        <span class="caso-autor"><img src={fotosExperiencias[0]} alt="" width="24" height="24" loading="lazy" />{c.cita.autor}</span>
+        <span class="caso-autor"><span class="caso-iniciales" aria-hidden="true">{iniciales}</span>{c.cita.autor}</span>
       </div>
     </div>
     <div class="caso-col">
@@ -38,13 +39,13 @@ const maximo = Math.max(...c.visitas.barras.map(([, v]) => v));
       </div>
       <div class="caso-tarjeta caso-visitas aparece">
         <div class="visitas-sup">
-          <p><strong><span data-cifra={c.visitas.total} data-desde="0">{c.visitas.total}</span>{c.visitas.signo}</strong><span class="chip">{c.visitas.subida}</span></p>
-          <small>{c.visitas.texto}</small>
+          <p><strong>+<span data-cifra={s.total} data-desde="0">{s.total}</span>{s.signo}</strong><span class="chip">{s.subida}</span></p>
+          <small>{s.texto}</small>
         </div>
         <ul class="barras">
-          {c.visitas.barras.map(([mes, v], i) => (
-            <li class={i === c.visitas.barras.length - 1 ? 'ultima' : ''} style={`--alto:${Math.max(22, Math.round((v / maximo) * 100))}%;--retraso:${i * 70}ms`}>
-              <span class="barra"><span>+{String(v).replace('.', ',')}k</span></span>
+          {s.barras.map(([mes, v], i) => (
+            <li class={i === s.barras.length - 1 ? 'ultima' : ''} style={`--alto:${Math.max(22, Math.round((v / maximo) * 100))}%;--retraso:${i * 70}ms`}>
+              <span class="barra"><span>{v}</span></span>
               <small>{mes}</small>
             </li>
           ))}
