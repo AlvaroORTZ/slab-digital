@@ -4,26 +4,6 @@ Fotos de relleno descargadas de Unsplash (licencia Unsplash: uso libre, también
 
 | Archivo | Foto original |
 |---|---|
-| public/img/proyectos/cronos-collections-portada.webp | https://unsplash.com/photos/SNlY_Yp0zVo |
-| public/img/proyectos/cronos-collections-1.webp | https://unsplash.com/photos/S0qh0ONK-AE |
-| public/img/proyectos/cronos-collections-2.webp | https://unsplash.com/photos/lBeFmGO00bA |
-| public/img/proyectos/cronos-collections-3.webp | https://unsplash.com/photos/OOHsoUNRxt8 |
-| public/img/proyectos/cronos-collections-4.webp | https://unsplash.com/photos/u1b6E6IkSGQ |
-| public/img/proyectos/ledbox-portada.webp | https://unsplash.com/photos/QRawWgV6gmo |
-| public/img/proyectos/ledbox-1.webp | https://unsplash.com/photos/5fvMWp1r2n0 |
-| public/img/proyectos/ledbox-2.webp | https://unsplash.com/photos/TNRjg8dWD9c |
-| public/img/proyectos/ledbox-3.webp | https://unsplash.com/photos/1SAnrIxw5OY |
-| public/img/proyectos/ledbox-4.webp | https://unsplash.com/photos/6OF-Ly-5oJY |
-| public/img/proyectos/faustino-perez-portada.webp | https://unsplash.com/photos/CSjytrInmPk |
-| public/img/proyectos/faustino-perez-1.webp | https://unsplash.com/photos/ghsa1586bVU |
-| public/img/proyectos/faustino-perez-2.webp | https://unsplash.com/photos/ddHtguPiVLY |
-| public/img/proyectos/faustino-perez-3.webp | https://unsplash.com/photos/hj1Q5YYz65w |
-| public/img/proyectos/faustino-perez-4.webp | https://unsplash.com/photos/e7EHsvvhP_k |
-| public/img/proyectos/cronoslive-portada.webp | https://unsplash.com/photos/biHCJxTeo9k |
-| public/img/proyectos/cronoslive-1.webp | https://unsplash.com/photos/bs2Ba7t69mM |
-| public/img/proyectos/cronoslive-2.webp | https://unsplash.com/photos/voRfgeyiBKA |
-| public/img/proyectos/cronoslive-3.webp | https://unsplash.com/photos/p0Sn8X2htRs |
-| public/img/proyectos/cronoslive-4.webp | https://unsplash.com/photos/1Ps-Oi64lOA |
 | public/img/equipo/persona-1.webp | https://unsplash.com/photos/JRa8lCQQhSs |
 | public/img/equipo/persona-2.webp | https://unsplash.com/photos/TTdJV-K1IUg |
 | public/img/equipo/persona-3.webp | https://unsplash.com/photos/6xv4A1VA1rU |
@@ -55,3 +35,17 @@ Fotos de relleno descargadas de Unsplash (licencia Unsplash: uso libre, también
 | public/img/blog/brutalismo.webp | https://unsplash.com/photos/i6yrDhfZ-XQ |
 | public/img/blog/ilustracion.webp | https://unsplash.com/photos/43uaHFROAi4 |
 | public/img/blog/novedades.webp | https://unsplash.com/photos/vthdhlR0vu0 |
+
+## Fotos de stock compradas por Alvaro
+
+Portada y galería de las páginas de proyecto, compartidas por los 4 proyectos de momento. Alvaro las compró (stock): mockups «Minimal Mockups», sudadera, móvil e imagen de Framer.
+
+| Archivo | Uso |
+|---|---|
+| public/img/proyectos/galeria/portada.webp | Portada de los proyectos (tarjetas y listado) |
+| public/img/proyectos/galeria/1a.webp | Galería, 1.ª foto a media anchura |
+| public/img/proyectos/galeria/1b.webp | Galería, 2.ª foto a media anchura |
+| public/img/proyectos/galeria/2.webp | Galería, 1.ª foto a toda anchura |
+| public/img/proyectos/galeria/3.webp | Galería, 2.ª foto a toda anchura |
+| public/img/proyectos/galeria/4.webp | Galería, 3.ª foto a toda anchura |
+| public/img/proyectos/galeria/5.webp | Galería, 4.ª foto a toda anchura |
