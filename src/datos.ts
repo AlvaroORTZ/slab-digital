@@ -54,7 +54,8 @@ export const clientes: { nombre: string; logo?: string }[] = [
   clienteProvisional,
   { nombre: 'Faustino Prieto', logo: ruta('img/logos/faustino-prieto-positivo.svg') },
   { nombre: 'Ledbox', logo: ruta('img/logos/ledbox-positivo.svg') },
-  clienteProvisional, clienteProvisional, clienteProvisional,
+  { nombre: 'Cronoslive', logo: ruta('img/logos/cronoslive-una-tinta.svg') },
+  clienteProvisional, clienteProvisional,
 ];
 
 // De momento todos llevan el logo de Cronos Collections (public/img/logos/cronos-collections.svg, en blanco)
@@ -95,7 +96,7 @@ export const proyectos = [
     resultadoTexto: 'Texto provisional: resumen del trabajo y de cómo seguimos mejorando.',
   },
   {
-    slug: 'cronoslive', foto: GALERIA_PROVISIONAL.portada, galeria: GALERIA_PROVISIONAL.fotos, nombre: 'Cronoslive', logo: LOGO_PROVISIONAL, anio: 2024, sector: 'Pendiente',
+    slug: 'cronoslive', foto: ruta('img/proyectos/cronoslive/portada.webp'), galeria: GALERIA_PROVISIONAL.fotos, nombre: 'Cronoslive', logo: ruta('img/logos/cronoslive-negativo.svg'), anio: 2024, sector: 'Pendiente',
     etiquetas: ['Diseño web', 'Desarrollo', 'SEO'],
     intro: 'Texto provisional: aquí irá la presentación de Cronoslive, qué hace y qué necesitaba cuando empezamos a trabajar juntos.',
     reto: 'Texto provisional: el problema de negocio que había que resolver.',
