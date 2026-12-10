@@ -3,7 +3,7 @@
    rejillas de 4 columnas con 4 px de separación y radios de 18/25 px. */
 
 /* Portada: tarjeta a pantalla completa bajo la barra */
-.portada { height: 100vh; height: 100svh; min-height: calc(61px + 27vw + 400px); padding: 61px 6px 6px; }
+.portada { position: relative; z-index: 2; background: var(--fondo); height: 100vh; height: 100svh; min-height: calc(61px + 27vw + 400px); padding: 61px 6px 6px; }
 .portada-tarjeta { --pad: 36px; --col: calc((100% - 2 * var(--pad)) / 4); position: relative; isolation: isolate; height: 100%; overflow: hidden; border-radius: var(--radio-bloque); background: var(--portada); color: var(--sobre-bloque); font-family: var(--font-texto); }
 .portada-fondo { position: absolute; inset: -10%; z-index: -3; background: url('../assets/textura-portada.svg') center/cover; filter: grayscale(1); animation: deriva 26s ease-in-out infinite alternate; }
 @keyframes deriva { to { transform: translate3d(-4%, 3%, 0) rotate(-3deg) scale(1.08); } }
@@ -65,6 +65,8 @@
 /* Clientes: algo más estrecho que el resto (1444 px) */
 .clientes { margin-top: 110px; }
 .clientes-ancho { max-width: 1444px; margin-inline: auto; display: flex; flex-direction: column; gap: 70px; }
+/* Sale de debajo de la portada al hacer scroll (como en Fabrica): --sube va de 1 (arriba del todo) a 0 (en su sitio). Lo mueve Clientes.astro */
+.clientes-ancho.sale-de-portada { transform: translateY(calc(var(--sube, 0) * -290px)) scale(calc(1 - var(--sube, 0) * .05)); will-change: transform; }
 .clientes-cab { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hueco); font-size: 16px; line-height: 1.4; }
 .clientes-cab > :last-child { grid-column: 2 / 5; }
 .clientes-logos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--hueco); }
@@ -76,6 +78,8 @@
 
 /* Proyectos */
 .proyectos-sec { padding-top: 30px; }
+/* En Fabrica el titular, los textos y las tarjetas de proyectos solo aparecen con un fundido, sin subir */
+.proyectos-sec .aparece { transform: none; transition: opacity .8s cubic-bezier(.25,.46,.45,.94) .2s; }
 .proyectos-ancho { display: flex; flex-direction: column; gap: 90px; }
 .proyectos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--hueco); }
 .proyecto { display: flex; flex-direction: column; gap: var(--hueco); }
