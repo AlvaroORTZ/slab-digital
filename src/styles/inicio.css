@@ -15,9 +15,8 @@
 .portada-tarjeta::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(0, 0, 0, .22); pointer-events: none; }
 
 /* Marca gigante (medida en la referencia a 1700 px: cuerpo ~310 px) y palabra pequeña alineada a su final */
-.portada-marca { position: absolute; left: calc(var(--pad) + .9vw); top: 4.4vw; display: inline-flex; flex-direction: column; align-items: flex-end; font-weight: 600; line-height: 1; }
-.portada-nombre { font-size: 18.25vw; line-height: .9; letter-spacing: -.065em; margin-right: .06em; }
-.portada-apellido { font-size: 4.6vw; line-height: 1; letter-spacing: -.06em; margin-top: .05em; margin-right: .1em; }
+.portada-marca { position: absolute; left: calc(var(--pad) + .9vw); top: 4.4vw; line-height: 0; } /* logo de Slab en negativo, con «Marketing Digital» */
+.portada-marca img { display: block; width: 40vw; height: auto; }
 .portada-servicios { position: absolute; left: calc(var(--pad) + 3 * var(--col) + 1px); top: 11.9vw; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 18px; font-weight: 600; line-height: 1.2; letter-spacing: -.04em; }
 
 /* Cruces sobre la rejilla de 4 columnas */
@@ -52,9 +51,7 @@
   .portada { height: auto; min-height: 0; padding-top: 61px; }
   .portada-tarjeta { --pad: 20px; display: flex; flex-direction: column; min-height: calc(100svh - 61px); padding: 50px var(--pad) 22px; }
   .portada-marca, .portada-servicios, .portada-lema, .portada-copy, .portada-hablemos { position: static; }
-  .portada-marca { align-items: flex-start; }
-  .portada-nombre { font-size: 37vw; margin-left: -.03em; }
-  .portada-apellido { font-size: 10vw; margin: .1em 0 0 .02em; }
+  .portada-marca img { width: 100%; max-width: 520px; }
   .portada-servicios { align-self: flex-end; align-items: flex-end; text-align: right; margin-top: 40px; font-size: 16px; gap: 8px; }
   .portada-cruces { display: none; }
   .portada-hablemos { order: 1; margin-top: 36px; min-height: 150px; }
