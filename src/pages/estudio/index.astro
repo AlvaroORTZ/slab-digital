@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import PaginaCabecera from '../../components/PaginaCabecera.astro';
+import Porque from '../../components/secciones/Porque.astro';
+import Video from '../../components/secciones/Video.astro';
+import Testimonios from '../../components/secciones/Testimonios.astro';
+import Equipo from '../../components/secciones/Equipo.astro';
+import Contacto from '../../components/secciones/Contacto.astro';
+import { marca } from '../../datos';
+---
+<Base titulo={`Estudio · ${marca.nombre}`}>
+  <PaginaCabecera titulo="Estudio." etiqueta="Sobre nosotros"
+    texto={`${marca.nombre} convierte la estrategia en diseño, y el diseño en ventas. Estudiamos tus cifras, tu público y tus límites, y después creamos una identidad clara, webs rápidas y campañas que mueven los números.`}
+    nota="Trabajamos de forma ágil y medible: descubrir → posicionar → sistema de diseño → construir → lanzar → mejorar. Contenidos que responden a lo que se busca, tecnología limpia y medición que demuestra el impacto.">
+    <p class="confianza"><span class="estrellas">★★★★★</span> <small><strong>Con la confianza</strong> <span class="gris">de clientes de varios países</span></small></p>
+  </PaginaCabecera>
+  <Porque /><Video /><Testimonios /><Equipo /><Contacto />
+</Base>
+<style>.confianza { margin-top: 24px; display: flex; gap: 10px; align-items: center; }</style>
