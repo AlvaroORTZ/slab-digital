@@ -1,0 +1,24 @@
+---
+// Páginas legales con la maquetación de las de Fabrica: titular gigante, fecha a la izquierda
+// y el texto en una columna de 800 px (entradilla grande, apartados numerados y texto en gris).
+import Base from '../layouts/Base.astro';
+import Contacto from './secciones/Contacto.astro';
+import { marca, legalesActualizados } from '../datos';
+interface Props { titulo: string; entradilla: string }
+const { titulo, entradilla } = Astro.props;
+---
+<Base titulo={`${titulo} · ${marca.nombre}`}>
+  <article class="legal contenedor">
+    <div class="ancho">
+      <h1 class="titular legal-tit aparece">{titulo}.</h1>
+      <div class="legal-fila">
+        <p class="legal-fecha"><small>Última actualización:</small><strong>{legalesActualizados}</strong></p>
+        <div class="legal-cuerpo">
+          <p class="legal-entradilla">{entradilla}</p>
+          <slot />
+        </div>
+      </div>
+    </div>
+  </article>
+  <Contacto />
+</Base>

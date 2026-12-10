@@ -258,6 +258,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--negro); }
 .boletin label { display: grid; gap: 8px; font-size: 14px; }
 .boletin input { background: transparent; border: 0; border-bottom: 1px solid var(--gris-claro); border-radius: 0; padding: 6px 0; }
 .boletin small { max-width: 290px; font-size: 16px; line-height: 1.4; }
+.boletin small a { text-decoration: underline; }
 .pie-contacto, .pie-cols > div { display: flex; flex-direction: column; gap: 80px; }
 .pie-contacto { padding-right: 80px; }
 .cruz { font-size: 22px; line-height: 1; color: var(--gris); }
@@ -273,6 +274,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--negro); }
 .pie-logo i { width: .12em; height: .12em; border-radius: 50%; background: var(--negro); margin-left: .04em; margin-bottom: .02em; }
 .pie-logo p { font-size: 30px; letter-spacing: -.03em; font-weight: 500; }
 .pie-legal { background: var(--negro); color: #fff; padding: 42px var(--margen); font-size: 14px; }
+.pie-legal-enlaces { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .pie-legal-fila { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 @media (max-width: 1199px) { .pie { padding-top: 140px; } .pie-logo .titular { font-size: 280px; } }
 @media (max-width: 809px) { .pie { padding-top: 90px; padding-bottom: 60px; } .pie > .ancho { gap: 60px; } .pie-sup, .pie-inf { grid-template-columns: 1fr; gap: 60px; } .pie-frase, .pie-contacto { padding-right: 0; } .pie-der { gap: 60px; } .pie-logo .titular { font-size: clamp(100px, 32vw, 160px); } }
@@ -372,3 +374,12 @@ img.avatar { object-fit: cover; }
   .entrada, .blog-lista .entrada { min-height: 380px; } .blog-portada { min-height: 420px; } .blog-portada-tit { font-size: 44px; right: 30px; bottom: 30px; }
   .post { grid-template-columns: 1fr; } .post-foto { position: relative; height: 70vh; } .post-cuerpo { padding: 0 16px; } .post-cab { min-height: 0; padding: 40px 0; }
 }
+/* Formulario de contacto: casilla de privacidad, trampa para robots, estado del envío e información básica de protección de datos */
+.formulario .casilla { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.4; }
+.formulario .casilla input { width: 18px; height: 18px; flex: none; margin: 1px 0 0; padding: 0; accent-color: var(--negro); }
+.formulario .casilla a { text-decoration: underline; }
+.formulario .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.formulario-estado { font-size: 14px; min-height: 0; }
+.formulario-estado:empty { display: none; }
+.formulario-info { font-size: 11px; line-height: 1.45; }
+.formulario-info strong { font-weight: 600; }

@@ -1,0 +1,58 @@
+---
+// Términos de uso y aviso legal (LSSI-CE art. 10). Datos del titular en `titular` de src/datos.ts.
+import PaginaLegal from '../../components/PaginaLegal.astro';
+import { marca, titular, ruta } from '../../datos';
+---
+<PaginaLegal titulo="Términos de uso"
+  entradilla={`Estas condiciones regulan el uso de ${titular.web}, la web de ${marca.nombre}. Al navegar por ella aceptas lo que aquí se explica, así que te recomendamos leerlo con calma.`}>
+
+  <h2>1. Datos identificativos</h2>
+  <p>En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), te informamos de que esta web pertenece a:</p>
+  <ul>
+    <li><strong>Titular:</strong> {titular.razonSocial}</li>
+    <li><strong>Nombre comercial:</strong> {titular.nombreComercial}</li>
+    <li><strong>NIF:</strong> {titular.nif}</li>
+    <li><strong>Domicilio social:</strong> {titular.domicilio}</li>
+    <li><strong>Email:</strong> <a href={`mailto:${titular.email}`}>{titular.email}</a></li>
+    <li><strong>Teléfono:</strong> {marca.telefono}</li>
+    <li><strong>Datos registrales:</strong> {titular.registro}</li>
+  </ul>
+
+  <h2>2. Objeto y aceptación</h2>
+  <p>La web presenta los servicios de agencia digital de {marca.nombre} (diseño web, branding, redes sociales, SEO y marketing) y permite contactar con nosotros. El acceso es libre y gratuito, salvo el coste de la conexión a internet de cada usuario.</p>
+  <p>Navegar por la web te convierte en usuario e implica que aceptas estos términos en la versión publicada en cada momento. Si no estás de acuerdo, te pedimos que no la uses.</p>
+
+  <h2>3. Uso de la web</h2>
+  <p>Te comprometes a usar la web y sus contenidos de forma lícita, de buena fe y respetando estos términos. En particular, no debes:</p>
+  <ul>
+    <li>Usarla con fines ilícitos o que perjudiquen a terceros o al titular.</li>
+    <li>Introducir virus o cualquier sistema que pueda dañar la web, los equipos o los datos de otros usuarios.</li>
+    <li>Intentar acceder a zonas restringidas o a los sistemas del titular o de sus proveedores.</li>
+    <li>Enviar a través del formulario información falsa, publicidad no solicitada o contenidos ofensivos.</li>
+  </ul>
+
+  <h2>4. Propiedad intelectual e industrial</h2>
+  <p>Los textos, el diseño, el código, los logotipos, las marcas y el resto de elementos de la web son propiedad del titular o de terceros que han autorizado su uso, y están protegidos por la normativa de propiedad intelectual e industrial. Las fotografías de stock se usan con la licencia de sus autores o bancos de imágenes.</p>
+  <p>Queda prohibida su reproducción, distribución, comunicación pública o transformación, total o parcial, sin autorización expresa y por escrito del titular, salvo para uso personal y privado. Los nombres y logotipos de clientes que aparecen en la sección de proyectos pertenecen a sus respectivos dueños.</p>
+
+  <h2>5. Enlaces a otras webs</h2>
+  <p>La web puede incluir enlaces a páginas de terceros (redes sociales, clientes, proveedores). No controlamos esos sitios ni respondemos de sus contenidos o de sus políticas de privacidad. Si nos enteramos de que un enlace lleva a contenidos ilícitos, lo retiraremos lo antes posible.</p>
+  <p>Si quieres enlazar a esta web desde la tuya, puedes hacerlo a la página de inicio o a cualquier otra, siempre que no des a entender una relación que no existe ni muestres los contenidos como propios.</p>
+
+  <h2>6. Responsabilidad</h2>
+  <p>Trabajamos para que la información de la web sea correcta y esté actualizada, pero tiene carácter informativo y no constituye una oferta vinculante: precios, plazos y condiciones de cada proyecto se fijan en el presupuesto correspondiente.</p>
+  <p>No garantizamos que la web esté disponible sin interrupciones ni libre de errores, y no respondemos de los daños causados por fallos técnicos, por el mal uso que hagan los usuarios ni por causas ajenas a nuestro control. Podemos interrumpir el acceso temporalmente por mantenimiento o mejoras.</p>
+
+  <h2>7. Protección de datos y cookies</h2>
+  <p>Los datos que nos envías se tratan según la <a href={ruta('privacidad/')}>política de privacidad</a>. La web usa cookies analíticas solo si las aceptas, como explica la <a href={ruta('cookies/')}>política de cookies</a>.</p>
+
+  <h2>8. Cambios en la web y en estos términos</h2>
+  <p>Podemos modificar en cualquier momento los contenidos y el diseño de la web, así como estos términos. Los cambios se aplican desde que se publican, por lo que te recomendamos revisarlos cada vez que visites la web.</p>
+
+  <h2>9. Legislación aplicable y jurisdicción</h2>
+  <p>Estos términos se rigen por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales de Salamanca, salvo que la ley establezca otro fuero, como ocurre cuando el usuario es consumidor, en cuyo caso será competente el juzgado de su domicilio.</p>
+
+  <h2>10. Contacto</h2>
+  <p>Para cualquier duda sobre estos términos, escríbenos:</p>
+  <p>{titular.razonSocial}<br />{marca.telefono}<br /><a href={`mailto:${titular.email}`}>{titular.email}</a></p>
+</PaginaLegal>

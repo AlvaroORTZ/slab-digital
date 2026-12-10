@@ -21,11 +21,28 @@ export const enlaces = [
   { texto: 'Contacto', url: ruta('contacto/') },
 ];
 
-// Enlaces legales del menú
+// Páginas legales (menú, pie y formulario)
 export const legales = [
   { texto: 'Política de privacidad', url: ruta('privacidad/') },
   { texto: 'Términos de uso', url: ruta('terminos/') },
+  { texto: 'Política de cookies', url: ruta('cookies/') },
 ];
+
+// Titular de la web (aviso legal, privacidad y cookies). Datos facilitados por Alvaro el 2026-12-10.
+export const titular = {
+  razonSocial: 'Office 2000 Sistemas Ofimáticos SL',
+  nombreComercial: 'LEDBOX',
+  nif: 'B37214954',
+  domicilio: 'Calle Cuarta 24, 37188 Carbajosa de la Sagrada (Salamanca), España',
+  email: 'info@ledbox.es',
+  registro: 'Registro Mercantil: Tomo 5, Folio 219, Hoja 176, Inscripción 1ª',
+  web: 'slabdigital.es',
+};
+// Fecha de la última revisión de los textos legales
+export const legalesActualizados = '10 de diciembre de 2026';
+
+// Google Analytics 4: pon aquí el ID de medición («G-XXXXXXXXXX»). Solo se carga si el visitante acepta las cookies analíticas.
+export const analytics = { id: '' };
 
 // Proyectos: nombres reales; textos, año, sector y servicios aún provisionales.
 // De momento todos llevan el logo de Cronos Collections (public/img/logos/cronos-collections.svg, en blanco)
