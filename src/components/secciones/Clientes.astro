@@ -10,10 +10,46 @@ const anio = new Date().getFullYear();
     </div>
     <ul class="clientes-logos">
       {clientes.map((c) => (
-        <li class="aparece">
+        <li>
           {c.logo ? <span class="cliente-logo" role="img" aria-label={c.nombre} style={`--logo:url('${c.logo}')`}></span> : <span>{c.nombre}</span>}
         </li>
       ))}
     </ul>
   </div>
 </section>
+
+<script>
+  // Como en la home de Fabrica: la franja de clientes empieza escondida bajo la portada (subida 290 px y al 95 %)
+  // y, mientras la portada se va, sale de debajo más despacio y crece hasta su sitio. El recorrido va desde
+  // arriba del todo hasta que el final de la franja llega a la mitad de la pantalla. Solo a partir de 810 px
+  // y sin «reducir movimiento»; en móvil la franja va quieta.
+  const bloque = document.querySelector<HTMLElement>('.clientes-ancho');
+  const ancho = matchMedia('(min-width: 810px)');
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  if (bloque) {
+    let fin = 1;
+    let pendiente = false;
+    const pintar = () => {
+      pendiente = false;
+      const p = Math.min(1, Math.max(0, scrollY / fin));
+      bloque.style.setProperty('--sube', String(1 - p));
+    };
+    const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); } };
+    const medir = () => {
+      const activo = ancho.matches && !quieto.matches;
+      bloque.classList.toggle('sale-de-portada', activo);
+      if (!activo) return;
+      const sec = bloque.parentElement!;
+      let y = 0;
+      for (let e: HTMLElement | null = sec; e; e = e.offsetParent as HTMLElement | null) y += e.offsetTop;
+      fin = Math.max(1, y + sec.offsetHeight - innerHeight / 2);
+      pintar();
+    };
+    medir();
+    addEventListener('scroll', () => { if (bloque.classList.contains('sale-de-portada')) pedir(); }, { passive: true });
+    addEventListener('resize', medir);
+    addEventListener('load', medir);
+    ancho.addEventListener('change', medir);
+    quieto.addEventListener('change', medir);
+  }
+</script>
