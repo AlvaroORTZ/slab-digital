@@ -1,0 +1,16 @@
+---
+// El proyecto «Faustino Pérez» ahora se llama «Faustino Prieto»: esta dirección antigua redirige a la nueva
+import { ruta } from '../../../datos';
+const destino = ruta('proyectos/faustino-prieto/');
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${destino}`} />
+    <link rel="canonical" href={destino} />
+    <title>Faustino Prieto</title>
+  </head>
+  <body><a href={destino}>Ir a Faustino Prieto</a></body>
+</html>
