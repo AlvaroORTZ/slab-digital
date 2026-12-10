@@ -42,7 +42,8 @@ import { analytics, ruta } from '../datos';
     }
     function aplicar(eleccion) { if (eleccion === 'aceptadas') cargarGA(); else borrarGA(); }
     var actual = leer();
-    if (actual) aplicar(actual); else aviso.hidden = false;
+    // Sin ID de Google Analytics no hay cookies que aceptar: el aviso no aparece hasta que se ponga el ID
+    if (actual) aplicar(actual); else if (gaId) aviso.hidden = false;
     aviso.addEventListener('click', function (e) {
       var b = e.target.closest('[data-eleccion]');
       if (!b) return;
