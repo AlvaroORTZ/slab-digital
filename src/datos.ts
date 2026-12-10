@@ -47,13 +47,23 @@ export const analytics = { id: '' };
 // Franja «Nuestros clientes» de la home. Con logo solo si tenemos el real; si no, el nombre en texto.
 // Los logos se pintan en gris con una máscara, así que da igual el color del SVG.
 // De momento todos con el logo de Cronos Collection Cars (lo pidió Alvaro) hasta tener los de cada cliente.
-const LOGO_CLIENTE_PROVISIONAL = ruta('img/logos/cronos-collection-cars.svg');
-// 6 casillas iguales (lo pidió Alvaro): cambiar nombre y logo de cada una cuando estén los reales.
-const clienteProvisional = { nombre: 'Cronos Collection Cars', logo: LOGO_CLIENTE_PROVISIONAL };
+// Carrusel «Nuestros clientes» de la home. Logos en una tinta: se pintan en gris con una máscara, así que da igual su color
+// (los que traen detalles en blanco tienen una versión «una tinta» con esos detalles calados). Logos en public/img/logos/.
+const logoCliente = (archivo: string) => ruta(`img/logos/${archivo}`);
 export const clientes: { nombre: string; logo?: string }[] = [
-  clienteProvisional,
-  { nombre: 'Faustino Prieto', logo: ruta('img/logos/faustino-prieto-positivo.svg') },
-  clienteProvisional, clienteProvisional, clienteProvisional, clienteProvisional,
+  { nombre: 'Cronos Collection Cars', logo: logoCliente('cronos-collection-cars.svg') },
+  { nombre: 'Faustino Prieto', logo: logoCliente('faustino-prieto-positivo.svg') },
+  { nombre: 'Ledbox', logo: logoCliente('ledbox-positivo.svg') },
+  { nombre: 'Cronoslive', logo: logoCliente('cronoslive-una-tinta.svg') },
+  { nombre: 'Abiomed', logo: logoCliente('clientes/abiomed.svg') },
+  { nombre: 'Art Decor', logo: logoCliente('clientes/art-decor.svg') },
+  { nombre: 'Biogás Guijuelo', logo: logoCliente('clientes/biogas-guijuelo.svg') },
+  { nombre: 'Cosmética Profesional', logo: logoCliente('clientes/cosmetica-profesional.svg') },
+  { nombre: 'Divo Ibérico', logo: logoCliente('clientes/divo-iberico.svg') },
+  { nombre: 'Gamo Energías', logo: logoCliente('clientes/gamo-energias.svg') },
+  { nombre: 'Inco Ingenieros', logo: logoCliente('clientes/inco-ingenieros.svg') },
+  { nombre: 'Koob', logo: logoCliente('clientes/koob.svg') },
+  { nombre: 'Mundosport', logo: logoCliente('clientes/mundosport.svg') },
 ];
 
 // De momento todos llevan el logo de Cronos Collections (public/img/logos/cronos-collections.svg, en blanco)
@@ -67,7 +77,7 @@ const GALERIA_PROVISIONAL = {
 };
 export const proyectos = [
   {
-    slug: 'cronos-collections', foto: GALERIA_PROVISIONAL.portada, galeria: GALERIA_PROVISIONAL.fotos, nombre: 'Cronos Collections', logo: LOGO_PROVISIONAL, anio: 2025, sector: 'Pendiente',
+    slug: 'cronos-collections', foto: ruta('img/proyectos/cronos-collections/portada.webp'), galeria: GALERIA_PROVISIONAL.fotos, nombre: 'Cronos Collections', logo: ruta('img/logos/cronos-collection-cars-negativo.svg'), anio: 2025, sector: 'Pendiente',
     etiquetas: ['Diseño web', 'Branding', 'Marketing de resultados'],
     intro: 'Texto provisional: aquí irá la presentación de Cronos Collections, qué hace y qué necesitaba cuando empezamos a trabajar juntos.',
     reto: 'Texto provisional: el problema de negocio que había que resolver.',
@@ -76,7 +86,7 @@ export const proyectos = [
     resultadoTexto: 'Texto provisional: resumen del trabajo y de cómo seguimos mejorando.',
   },
   {
-    slug: 'ledbox', foto: GALERIA_PROVISIONAL.portada, galeria: GALERIA_PROVISIONAL.fotos, nombre: 'Ledbox', logo: LOGO_PROVISIONAL, anio: 2025, sector: 'Pendiente',
+    slug: 'ledbox', foto: ruta('img/proyectos/ledbox/portada.webp'), galeria: GALERIA_PROVISIONAL.fotos, nombre: 'Ledbox', logo: ruta('img/logos/ledbox-negativo.svg'), anio: 2025, sector: 'Pendiente',
     etiquetas: ['Diseño web', 'Desarrollo'],
     intro: 'Texto provisional: aquí irá la presentación de Ledbox, qué hace y qué necesitaba cuando empezamos a trabajar juntos.',
     reto: 'Texto provisional: el problema de negocio que había que resolver.',
@@ -94,7 +104,7 @@ export const proyectos = [
     resultadoTexto: 'Texto provisional: resumen del trabajo y de cómo seguimos mejorando.',
   },
   {
-    slug: 'cronoslive', foto: GALERIA_PROVISIONAL.portada, galeria: GALERIA_PROVISIONAL.fotos, nombre: 'Cronoslive', logo: LOGO_PROVISIONAL, anio: 2024, sector: 'Pendiente',
+    slug: 'cronoslive', foto: ruta('img/proyectos/cronoslive/portada.webp'), galeria: GALERIA_PROVISIONAL.fotos, nombre: 'Cronoslive', logo: ruta('img/logos/cronoslive-negativo.svg'), anio: 2024, sector: 'Pendiente',
     etiquetas: ['Diseño web', 'Desarrollo', 'SEO'],
     intro: 'Texto provisional: aquí irá la presentación de Cronoslive, qué hace y qué necesitaba cuando empezamos a trabajar juntos.',
     reto: 'Texto provisional: el problema de negocio que había que resolver.',
