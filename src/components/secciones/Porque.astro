@@ -1,36 +1,35 @@
 ---
-import { marca, ruta, imagenes, clientes } from '../../datos';
+// «Por qué elegirnos»: misma maquetación que el bloque «Why choose us.» de Fabrica (código y textos propios).
+// Escritorio: etiqueta en la 1.ª columna y titular en la 2.ª-4.ª; debajo, foto vertical en la 1.ª columna
+// y, en la 3.ª-4.ª, el párrafo arriba y las dos tarjetas de cifras abajo. Móvil: todo en una columna.
+import { imagenes, clientes } from '../../datos';
 ---
 <section id="nosotros" class="seccion contenedor">
   <div class="ancho porque-ancho">
     <div class="cabecera">
-      <span class="etiqueta">Conócenos</span>
+      <span class="etiqueta aparece">Por qué elegirnos.</span>
       <div class="cabecera-tit">
-        <h2 class="titular t-grande aparece">Por qué elegir {marca.nombre} para <span class="gris">diseño web, branding, redes sociales y marketing de resultados.</span></h2>
+        <h2 class="titular t-grande aparece">Resultados demostrados. <span class="gris">Proyectos enfocados en tu marca y la rentabilidad de las acciones.</span></h2>
       </div>
     </div>
     <div class="porque">
-      <div class="bloque-gris porque-foto aparece">
-        <img class="foto oscurece" src={imagenes.porque} alt="Equipo trabajando junto en una oficina luminosa" loading="lazy" />
-        <span class="mas" aria-hidden="true">+</span>
-        <div class="porque-foto-pie">
-          <p>Tu socio digital para crecer: estrategia, diseño y resultados medibles.</p>
-          <a href={ruta('estudio/')} class="boton peq claro">Conócenos</a>
-        </div>
+      <div class="porque-foto aparece">
+        <img src={imagenes.porque} alt="Retrato de un hombre con sudadera negra sobre fondo gris" loading="lazy" width="680" height="1120" />
+        <span class="porque-mas" aria-hidden="true"></span>
       </div>
       <div class="porque-der">
-        <p class="entradilla porque-texto aparece">Cada proyecto se construye con diseño inteligente, funcionalidad práctica y la vista puesta en los objetivos de tu negocio. Medimos desde el primer día y preparamos el SEO para la IA.</p>
+        <p class="porque-texto aparece"><strong>Sin rodeos, solo resultados.</strong> <span class="gris">Diseño inteligente y funcionalidad práctica con la vista puesta en los objetivos de tu negocio. Medimos desde el primer día, proyecto tras proyecto.</span></p>
         <div class="porque-cifras">
-          <div class="cifra-tarjeta aparece">
-            <div class="cifra-sup"><strong>27+</strong><span class="num">01</span></div>
-            <div class="cifra-cuerpo">
+          <div class="cifra-tarjeta">
+            <div class="cifra-sup aparece"><strong data-cifra="27">27</strong><span class="cifra-signo">+</span><span class="num">01</span></div>
+            <div class="cifra-cuerpo aparece">
               <p class="cifra-tit">Proyectos terminados con éxito</p>
               <p class="gris cifra-pie">Hemos entregado más de 25 proyectos que dan resultados reales a las empresas.</p>
             </div>
           </div>
-          <div class="cifra-tarjeta aparece">
-            <div class="cifra-sup"><strong>50%</strong><span class="num">02</span></div>
-            <div class="cifra-cuerpo">
+          <div class="cifra-tarjeta">
+            <div class="cifra-sup aparece"><strong data-cifra="50">50</strong><span class="cifra-signo">%</span><span class="num">02</span></div>
+            <div class="cifra-cuerpo aparece">
               <p class="cifra-tit">Más clientes que repiten</p>
               <ul class="mini-logos">{clientes.slice(0, 3).map((c) => <li class="cliente-logo" role="img" aria-label={c.nombre} style={`--logo:url('${c.logo}')`}></li>)}</ul>
             </div>
@@ -40,3 +39,26 @@ import { marca, ruta, imagenes, clientes } from '../../datos';
     </div>
   </div>
 </section>
+
+<script>
+  // Las cifras cuentan hacia arriba al entrar en pantalla, como en Fabrica (de ~la mitad al valor final).
+  const cifras = document.querySelectorAll<HTMLElement>('[data-cifra]');
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!quieto && cifras.length) {
+    const contar = (el: HTMLElement) => {
+      const fin = Number(el.dataset.cifra);
+      const ini = Math.round(fin * 0.5);
+      const t0 = performance.now();
+      const paso = (t: number) => {
+        const p = Math.min(1, (t - t0) / 1600);
+        el.textContent = String(Math.round(ini + (fin - ini) * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    };
+    const io = new IntersectionObserver((entradas) => {
+      for (const e of entradas) if (e.isIntersecting) { contar(e.target as HTMLElement); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -10% 0px' });
+    cifras.forEach((el) => { el.textContent = String(Math.round(Number(el.dataset.cifra) * 0.5)); io.observe(el); });
+  }
+</script>
