@@ -1,0 +1,8 @@
+# Redirige siempre a https (el certificado SSL ya está instalado en el hosting).
+# Solo afecta a Apache en slabdigital.es; GitHub Pages ignora este archivo.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
