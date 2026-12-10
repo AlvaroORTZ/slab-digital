@@ -1,6 +1,6 @@
 ---
 // Página interna de cada proyecto, con la misma estructura que las de la referencia:
-// titular, introducción con ficha (año, sector, servicios, cliente), galería, reto, galería, resultado y más proyectos.
+// titular, introducción con ficha (año, sector, servicios, cliente), 2 fotos a media anchura, reto, 4 fotos a toda anchura, resultado y más proyectos.
 // Las imágenes son fotos de relleno (Unsplash) hasta tener las reales.
 import Base from '../../layouts/Base.astro';
 import TarjetaProyecto from '../../components/secciones/TarjetaProyecto.astro';
@@ -55,8 +55,9 @@ const anio = new Date().getFullYear();
 
   <section class="contenedor ficha-bloque">
     <div class="ancho galeria-ancha">
-      <div class="bloque-gris imagen aparece"><img class="foto" src={p.galeria[2]} alt={`Imagen de muestra 3 del proyecto ${p.nombre}`} loading="lazy" /></div>
-      <div class="bloque-gris imagen aparece"><img class="foto" src={p.galeria[3]} alt={`Imagen de muestra 4 del proyecto ${p.nombre}`} loading="lazy" /></div>
+      {p.galeria.slice(2).map((src, n) => (
+        <div class="bloque-gris imagen aparece"><img class="foto" src={src} alt={`Imagen de muestra ${n + 3} del proyecto ${p.nombre}`} loading="lazy" /></div>
+      ))}
     </div>
   </section>
 
