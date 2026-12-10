@@ -13,7 +13,10 @@ const anio = new Date().getFullYear();
     <video class="portada-video" src={ruta('videos/smoke-header.mp4')} autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="portada-grano" aria-hidden="true"></div>
 
-    <h1 class="portada-marca"><img src={ruta('img/logos/slab-tagline-negativo.svg')} alt={`${marca.nombre}, marketing digital`} width="770" height="400" /></h1>
+    <h1 class="portada-marca">
+      <img src={ruta('img/logos/slab-negativo.svg')} alt={marca.nombre} width="552" height="184" />
+      <span class="portada-apellido">Marketing Digital</span>
+    </h1>
 
     <ul class="portada-servicios" aria-label="Servicios">
       {servicios.map((s) => <li>{s.titulo}</li>)}
