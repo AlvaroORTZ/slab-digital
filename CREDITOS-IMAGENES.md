@@ -59,3 +59,4 @@ Fotos de relleno descargadas de Unsplash (licencia Unsplash: uso libre, también
 ## Fondos generados
 
 - src/assets/marmol-negro.webp y marmol-negro-movil.webp: fondo de mármol negro de Servicios y Hablemos, generado por código propio (scripts/fondo-marmol.py, semilla 7). No procede de ninguna plantilla ni banco de imágenes.
+- src/assets/grano.png: tesela de ruido aleatorio generada con código propio (numpy, semilla 2026) para el grano animado.
