@@ -1,0 +1,48 @@
+---
+// Sección FAQ (como la de Fabrica): titular gigante y texto a la izquierda, acordeón de tarjetas blancas a la derecha.
+// Reutilizable: <Faq /> usa los textos de `faq` en src/datos.ts; se pueden pasar otros con <Faq titulo texto preguntas />.
+// Es también el componente «FAQ» del design system «Slab»: si cambias el diseño aquí, cámbialo allí.
+import { faq } from '../datos';
+interface Props { titulo?: string; texto?: string; preguntas?: { pregunta: string; respuesta: string }[]; }
+const { titulo = faq.titulo, texto = faq.texto, preguntas = faq.preguntas } = Astro.props;
+const id = `faq-${Math.random().toString(36).slice(2, 7)}`;
+---
+<section class="seccion contenedor">
+  <div class="ancho faq">
+    <div class="faq-cabeza">
+      <h2 class="titular t-gigante aparece">{titulo}<span class="punto">.</span></h2>
+      <p class="faq-texto aparece">{texto}</p>
+    </div>
+    <div class="faq-lista">
+      {preguntas.map((p, i) => (
+        <div class:list={['faq-item', { abierto: i === 0 }]}>
+          <h3 class="faq-pregunta">
+            <button type="button" class="faq-boton" id={`${id}-b${i}`} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`${id}-r${i}`}>
+              <span>{p.pregunta}</span><span class="faq-mas" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq-respuesta" id={`${id}-r${i}`} role="region" aria-labelledby={`${id}-b${i}`}>
+            <div><p>{p.respuesta}</p></div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Acordeón: solo una pregunta abierta a la vez (como en Fabrica). Al pulsar la abierta, se cierra.
+  document.querySelectorAll<HTMLElement>('.faq-lista').forEach((lista) => {
+    lista.querySelectorAll<HTMLButtonElement>('.faq-boton').forEach((boton) => {
+      boton.addEventListener('click', () => {
+        const item = boton.closest('.faq-item')!;
+        const abrir = !item.classList.contains('abierto');
+        lista.querySelectorAll('.faq-item').forEach((otro) => {
+          otro.classList.remove('abierto');
+          otro.querySelector('.faq-boton')!.setAttribute('aria-expanded', 'false');
+        });
+        if (abrir) { item.classList.add('abierto'); boton.setAttribute('aria-expanded', 'true'); }
+      });
+    });
+  });
+</script>
