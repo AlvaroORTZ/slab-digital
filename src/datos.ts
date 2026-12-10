@@ -46,11 +46,13 @@ export const analytics = { id: '' };
 // Proyectos: nombres reales; textos, año, sector y servicios aún provisionales.
 // Franja «Nuestros clientes» de la home. Con logo solo si tenemos el real; si no, el nombre en texto.
 // Los logos se pintan en gris con una máscara, así que da igual el color del SVG.
+// De momento todos con el logo de Cronos Collection Cars (lo pidió Alvaro) hasta tener los de cada cliente.
+const LOGO_CLIENTE_PROVISIONAL = ruta('img/logos/cronos-collection-cars.svg');
 export const clientes: { nombre: string; logo?: string }[] = [
-  { nombre: 'Cronos Collections', logo: ruta('img/logos/cronos-collections.svg') },
-  { nombre: 'Ledbox' },
-  { nombre: 'Faustino Pérez' },
-  { nombre: 'Cronoslive' },
+  { nombre: 'Cronos Collections', logo: LOGO_CLIENTE_PROVISIONAL },
+  { nombre: 'Ledbox', logo: LOGO_CLIENTE_PROVISIONAL },
+  { nombre: 'Faustino Pérez', logo: LOGO_CLIENTE_PROVISIONAL },
+  { nombre: 'Cronoslive', logo: LOGO_CLIENTE_PROVISIONAL },
 ];
 
 // De momento todos llevan el logo de Cronos Collections (public/img/logos/cronos-collections.svg, en blanco)
