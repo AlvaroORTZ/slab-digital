@@ -49,3 +49,8 @@ Portada y galería de las páginas de proyecto, compartidas por los 4 proyectos 
 | public/img/proyectos/galeria/3.webp | Galería, 2.ª foto a toda anchura |
 | public/img/proyectos/galeria/4.webp | Galería, 3.ª foto a toda anchura |
 | public/img/proyectos/galeria/5.webp | Galería, 4.ª foto a toda anchura |
+
+## Fondos generados
+
+- src/assets/marmol-negro.webp y marmol-negro-movil.webp: fondo de mármol negro de Servicios y Hablemos, generado por código propio (scripts/fondo-marmol.py, semilla 7). No procede de ninguna plantilla ni banco de imágenes.
+- src/assets/grano.png: tesela de ruido aleatorio generada con código propio (numpy, semilla 2026) para el grano animado.

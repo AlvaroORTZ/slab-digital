@@ -9,7 +9,7 @@ export const marca = {
   email: 'hola@newo2.com', // (provisional)
   telefono: '+34 600 000 000', // (provisional)
   lema: 'Convertimos la atención en ventas.',
-  logoEntrada: 'SLAB.', // texto de la pantalla de entrada (provisional hasta tener el logo)
+  logoEntrada: 'Slab.', // texto de la pantalla de entrada (provisional hasta tener el logo)
 };
 
 export const enlaces = [

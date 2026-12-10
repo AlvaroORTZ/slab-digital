@@ -1,17 +1,37 @@
 ---
-import { marca, ruta } from '../../datos';
+import { marca, servicios, enlaces, ruta } from '../../datos';
+// Portada con la maquetación de la referencia (marca gigante, servicios a la derecha, cruces en la rejilla
+// de 4 columnas y fila inferior con texto, copyright y tarjeta de contacto sencilla). Textos propios.
 // Vídeo de fondo: lo sube Alvaro a mano por FTP a /videos/smoke-header.mp4 (Envato, con licencia). No está en el repo:
 // el despliegue solo borra lo que subió él mismo, así que no lo toca. En la vista previa de GitHub Pages no existe y se ve la textura.
+const contacto = enlaces.find((e) => e.url.endsWith('contacto/'))!;
+const anio = new Date().getFullYear();
 ---
 <section class="portada">
   <div class="portada-tarjeta">
     <div class="portada-fondo" aria-hidden="true"></div>
     <video class="portada-video" src={ruta('videos/smoke-header.mp4')} autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-    <div class="portada-texto">
-      <h1 class="titular aparece">{marca.nombre} convierte la atención en ventas.</h1>
-      <p class="portada-sub aparece">Diseño web, branding, redes sociales, SEO preparado para la IA y marketing de resultados.</p>
-      <p class="portada-nota aparece">Empezamos por entender tu negocio: tus cifras, tus retos y tus clientes. Después construimos lo que falta: identidad, alcance, claridad y crecimiento.</p>
-    </div>
+    <div class="portada-grano" aria-hidden="true"></div>
+
+    <h1 class="portada-marca">
+      <span class="portada-nombre">{marca.nombre}.</span>
+      <span class="portada-apellido">Digital</span>
+    </h1>
+
+    <ul class="portada-servicios" aria-label="Servicios">
+      {servicios.map((s) => <li>{s.titulo}</li>)}
+    </ul>
+
+    <div class="portada-cruces" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <p class="portada-lema">{marca.lema} <span>Diseño web, branding, redes sociales, SEO preparado para la IA y marketing de resultados.</span></p>
+    <p class="portada-copy">© {anio} {marca.nombre} Digital</p>
+
+    <a href={contacto.url} class="portada-hablemos">
+      <span class="portada-hablemos-sup">¿Tienes un proyecto?</span>
+      <strong>Cuéntanos qué necesitas</strong>
+      <span class="portada-boton"><span class="r"><b>Hablemos</b><b aria-hidden="true">Hablemos</b></span><i></i></span>
+    </a>
   </div>
 </section>
 

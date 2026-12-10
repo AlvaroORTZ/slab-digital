@@ -78,6 +78,14 @@ p { margin: 0; }
 /* Bloques oscuros con textura */
 .oscuro { background: var(--negro) url('../assets/textura-lineas.svg') center/cover; color: #fff; border-radius: 25px; margin-inline: 6px; }
 
+/* Fondo mármol negro (imagen generada para Slab, sin terceros) con grano de película por encima, en Servicios y Hablemos.
+   Grano: tesela propia de 256 px de ruido aleatorio (src/assets/grano.png) a baja opacidad que salta de posición 12 veces por segundo. */
+.marmol { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255,255,255,.09), transparent 70%), var(--negro) url('../assets/marmol-negro.webp') center/cover; }
+.marmol::after { content: ''; position: absolute; inset: -256px 0 0 -256px; z-index: 2; pointer-events: none; opacity: .06; background: url('../assets/grano.png') 0 0 / 256px 256px repeat; image-rendering: pixelated; will-change: transform; animation: grano-marmol 1s steps(1, end) infinite; }
+@keyframes grano-marmol { 0.00% { transform: translate(242px, 137px); } 8.33% { transform: translate(179px, 73px); } 16.67% { transform: translate(195px, 5px); } 25.00% { transform: translate(191px, 247px); } 33.33% { transform: translate(140px, 235px); } 41.67% { transform: translate(116px, 0px); } 50.00% { transform: translate(74px, 225px); } 58.33% { transform: translate(188px, 83px); } 66.67% { transform: translate(173px, 107px); } 75.00% { transform: translate(30px, 102px); } 83.33% { transform: translate(38px, 172px); } 91.67% { transform: translate(207px, 44px); } }
+@media (prefers-reduced-motion: reduce) { .marmol::after { animation: none; } }
+@media (max-width: 809px) { .marmol { background-image: radial-gradient(ellipse 90% 40% at 50% 0%, rgba(255,255,255,.08), transparent 70%), url('../assets/marmol-negro-movil.webp'); } }
+
 /* Aparición al hacer scroll */
 .aparece { opacity: 0; transform: translateY(36px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
 .aparece.visible { opacity: 1; transform: none; }
@@ -106,10 +114,17 @@ p { margin: 0; }
 .pag-cab-lado { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; }
 @media (max-width: 800px) { .pag-cab-fila, .pag-cab-lado { grid-template-columns: 1fr; } }
 
-/* Pantalla de entrada: el logo aparece a pantalla completa y se va hacia arriba casi al instante */
+/* Pantalla de entrada (como la referencia): fondo negro, el logo pequeño entra letra a letra desde abajo,
+   espera un instante y la página sube desde abajo tapándolo; después baja la barra superior. */
 .entrada { display: none; }
-.entrando .entrada { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: var(--fondo); pointer-events: none; animation: entrada-sale .6s cubic-bezier(.76,0,.24,1) .45s forwards; }
-.entrada-logo { display: inline-flex; align-items: center; gap: .14em; font-size: clamp(56px, 9vw, 150px); line-height: 1; color: var(--negro); animation: entrada-logo .45s cubic-bezier(.2,.7,.2,1) both; }
-.entrada-logo i { width: .5em; height: .36em; background: var(--negro); border-radius: .08em; }
-@keyframes entrada-logo { from { opacity: 0; transform: translateY(20px); } }
-@keyframes entrada-sale { to { transform: translateY(-100%); visibility: hidden; } }
+.entrando .entrada { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: var(--negro); pointer-events: none; animation: entrada-fin 0s linear 2.25s forwards; }
+.entrada-logo { display: inline-flex; align-items: center; gap: 6px; font-size: 20px; line-height: 1; letter-spacing: .01em; color: #fff; animation: entrada-logo-sube .8s cubic-bezier(.76,0,.24,1) 1.4s both; }
+.entrada-logo i { width: 15px; height: 11px; background: #fff; border-radius: 2px; animation: entrada-letra .5s cubic-bezier(.2,.7,.2,1) both; }
+.entrada-logo span { display: inline-block; animation: entrada-letra .5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(.1s + var(--n) * 90ms); }
+@keyframes entrada-letra { from { opacity: 0; transform: translateY(.9em); filter: blur(4px); } }
+@keyframes entrada-logo-sube { to { transform: translateY(-40px); opacity: .6; } }
+@keyframes entrada-fin { to { visibility: hidden; } }
+.entrando .pagina { position: relative; z-index: 301; background: var(--fondo); animation: pagina-sube .8s cubic-bezier(.76,0,.24,1) 1.45s both; }
+@keyframes pagina-sube { from { transform: translateY(100vh); } }
+.entrando .barra { animation: barra-baja .6s cubic-bezier(.2,.7,.2,1) 2.1s both; }
+@keyframes barra-baja { from { transform: translateY(-100%); opacity: 0; } }
