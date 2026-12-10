@@ -44,6 +44,7 @@ Portada y galería de las páginas de proyecto, compartidas por los 4 proyectos 
 |---|---|
 | public/img/proyectos/galeria/portada.webp | Portada de los proyectos (tarjetas y listado) |
 | public/img/proyectos/cronos-collections/portada.webp | Portada de Cronos Collections (la mandó Alvaro, del propio cliente) |
+| public/img/proyectos/ledbox/portada.webp | Portada de Ledbox (la mandó Alvaro, del propio cliente) |
 | public/img/proyectos/faustino-prieto/portada.webp | Portada de Faustino Prieto (la mandó Alvaro, del propio cliente) |
 | public/img/proyectos/galeria/1a.webp | Galería, 1.ª foto a media anchura |
 | public/img/proyectos/galeria/1b.webp | Galería, 2.ª foto a media anchura |

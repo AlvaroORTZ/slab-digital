@@ -53,7 +53,8 @@ const clienteProvisional = { nombre: 'Cronos Collection Cars', logo: LOGO_CLIENT
 export const clientes: { nombre: string; logo?: string }[] = [
   clienteProvisional,
   { nombre: 'Faustino Prieto', logo: ruta('img/logos/faustino-prieto-positivo.svg') },
-  clienteProvisional, clienteProvisional, clienteProvisional, clienteProvisional,
+  { nombre: 'Ledbox', logo: ruta('img/logos/ledbox-positivo.svg') },
+  clienteProvisional, clienteProvisional, clienteProvisional,
 ];
 
 // De momento todos llevan el logo de Cronos Collections (public/img/logos/cronos-collections.svg, en blanco)
@@ -76,7 +77,7 @@ export const proyectos = [
     resultadoTexto: 'Texto provisional: resumen del trabajo y de cómo seguimos mejorando.',
   },
   {
-    slug: 'ledbox', foto: GALERIA_PROVISIONAL.portada, galeria: GALERIA_PROVISIONAL.fotos, nombre: 'Ledbox', logo: LOGO_PROVISIONAL, anio: 2025, sector: 'Pendiente',
+    slug: 'ledbox', foto: ruta('img/proyectos/ledbox/portada.webp'), galeria: GALERIA_PROVISIONAL.fotos, nombre: 'Ledbox', logo: ruta('img/logos/ledbox-negativo.svg'), anio: 2025, sector: 'Pendiente',
     etiquetas: ['Diseño web', 'Desarrollo'],
     intro: 'Texto provisional: aquí irá la presentación de Ledbox, qué hace y qué necesitaba cuando empezamos a trabajar juntos.',
     reto: 'Texto provisional: el problema de negocio que había que resolver.',
