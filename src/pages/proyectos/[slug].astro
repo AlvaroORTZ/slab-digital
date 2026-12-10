@@ -93,24 +93,24 @@ const anio = new Date().getFullYear();
   .ficha-ancho { display: flex; flex-direction: column; gap: 120px; }
   .ficha-tit { font-size: 148px; line-height: .96; letter-spacing: -.01em; }
   .ficha-cuerpo { display: flex; flex-direction: column; gap: 100px; }
-  .dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; align-items: start; }
+  .dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: var(--hueco); align-items: start; }
   .ficha-intro { max-width: 630px; }
   .ficha-datos { display: flex; flex-direction: column; gap: 60px; }
-  dl { margin: 0; border-top: 1px solid var(--gris-claro); }
-  .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; border-bottom: 1px solid var(--gris-claro); }
+  dl { margin: 0; border-top: 1px solid var(--linea); }
+  .fila { display: grid; grid-template-columns: 1fr 1fr; gap: var(--hueco); border-bottom: 1px solid var(--linea); }
   .fila dt, .fila dd { margin: 0; }
   .fila dd { grid-column: 2; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 19px 0; font-size: 15px; line-height: 1.4; font-weight: 500; }
   .fila dt { grid-column: 2; grid-row: 1; align-self: center; z-index: 1; font-size: 12px; line-height: 1.3; font-weight: 500; letter-spacing: -.03em; }
   .fila dd { grid-row: 1; justify-content: flex-end; min-height: 59px; }
   .ficha-servicios { flex-wrap: wrap; column-gap: 10px !important; }
   .ficha-logo { grid-column: 2; width: 114px; height: 54px; object-fit: contain; object-position: left; filter: brightness(0); }
-  .galeria-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding-top: 20px; }
-  .galeria-dos .imagen { aspect-ratio: 758 / 608; border-radius: 25px; }
+  .galeria-dos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--hueco); padding-top: 20px; }
+  .galeria-dos .imagen { aspect-ratio: 758 / 608; border-radius: var(--radio-bloque); }
   .ficha-bloque { margin-top: 180px; }
   .ficha-texto { grid-column: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 40px; }
   .ficha-texto .boton { margin-top: 20px; }
-  .galeria-ancha { display: flex; flex-direction: column; gap: 4px; }
-  .galeria-ancha .imagen { aspect-ratio: 1520 / 930; border-radius: 25px; }
+  .galeria-ancha { display: flex; flex-direction: column; gap: var(--hueco); }
+  .galeria-ancha .imagen { aspect-ratio: 1520 / 930; border-radius: var(--radio-bloque); }
   .mas-proyectos { display: flex; flex-direction: column; gap: 100px; }
   .mas-cab { display: flex; flex-direction: column; gap: 22px; }
   .mas-fila { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }

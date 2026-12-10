@@ -38,5 +38,6 @@ public/img/                       Fotos (proyectos, equipo, servicios, experienc
 - Referencia de diseño y movimiento: blunt.ae (estructura y transiciones), con contenido propio. No copiar textos, logos ni fotos de esa web.
 - Testimonios, cifras, equipo, email y teléfono son de ejemplo: sustituirlos por los reales antes de publicar.
 - Todas las imágenes con `alt` descriptivo.
+- Colores, radios, huecos y fuentes: siempre con las variables de `:root` en `src/styles/global.css` (nunca colores a pelo). Tienen los mismos nombres y valores que el design system «Slab» (artefacto de la carpeta «Slab Digital»): si cambia uno, cambiar el otro.
 - Espaciado copiado de blunt.ae (medido a 1700 px): márgenes 36 px, contenido máx. 1520 px, 108 px entre secciones, rejillas de 4 columnas con 4 px de hueco, radios 18/25 px. Mientras no haya fotos reales, los huecos llevan fotos de relleno de Unsplash dentro de `.bloque-gris` (`<img class="foto">`).
 - No copiar imágenes ni textos de plantillas de pago que no se hayan comprado (p. ej. Fabrica de Framer): solo bancos libres como Unsplash.

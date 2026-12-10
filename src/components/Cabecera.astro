@@ -41,9 +41,9 @@ const anio = new Date().getFullYear();
   /* Medidas tomadas de Fabrica a 1440 px (barra de 60 px, textos Inter 600 con -0,04em) */
   .barra { position: fixed; z-index: 50; top: 0; left: 0; right: 0; --abre: cubic-bezier(.75, 0, .15, 1); }
   .barra-fila { position: relative; z-index: 2; height: 60px; padding: 0 var(--margen); display: flex; align-items: center; justify-content: space-between; gap: 24px; background: var(--fondo); transition: background-color .3s ease; }
-  .abierto .barra-fila { background: #fff; }
+  .abierto .barra-fila { background: var(--tarjeta); }
   .logo { display: inline-flex; align-items: center; gap: 6px; font-size: 20px; letter-spacing: .01em; } /* logo provisional de antes, hasta tener el definitivo */
-  .logo i { width: 15px; height: 11px; background: var(--negro); border-radius: 2px; }
+  .logo i { width: 15px; height: 11px; background: var(--tinta); border-radius: 2px; }
   .barra-nav { display: contents; }
   .barra-nav a { position: relative; font-size: 16px; line-height: 1.1; font-weight: 600; letter-spacing: -.04em; transition: opacity .35s ease .25s; }
   .barra-nav sup { position: absolute; left: calc(100% + 4px); top: -1px; font-size: 9px; line-height: 1; letter-spacing: -.04em; opacity: .6; }
@@ -51,14 +51,14 @@ const anio = new Date().getFullYear();
 
   /* Icono de dos líneas: al abrir se juntan en el centro y se cruzan formando una X estrecha */
   .hamburguesa { position: relative; flex: none; width: 59px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; }
-  .hamburguesa i { position: absolute; left: 0; width: 100%; height: 2px; background: var(--negro); transition: transform .4s cubic-bezier(.65, 0, .35, 1); }
+  .hamburguesa i { position: absolute; left: 0; width: 100%; height: 2px; background: var(--tinta); transition: transform .4s cubic-bezier(.65, 0, .35, 1); }
   .hamburguesa i:first-child { top: 5px; }
   .hamburguesa i:last-child { top: 15px; }
   .abierto .hamburguesa i:first-child { transform: translateY(5px) rotate(10deg); }
   .abierto .hamburguesa i:last-child { transform: translateY(-5px) rotate(-10deg); }
 
   /* Panel blanco que baja desde arriba; su contenido baja con él */
-  .panel { position: absolute; z-index: 1; top: 0; left: 0; right: 0; max-height: 100vh; max-height: 100dvh; overflow-y: auto; padding: 161px var(--margen) 36px; background: #fff; transform: translateY(-100%); visibility: hidden; transition: transform .6s var(--abre), visibility 0s linear .6s; }
+  .panel { position: absolute; z-index: 1; top: 0; left: 0; right: 0; max-height: 100vh; max-height: 100dvh; overflow-y: auto; padding: 161px var(--margen) 36px; background: var(--tarjeta); transform: translateY(-100%); visibility: hidden; transition: transform .6s var(--abre), visibility 0s linear .6s; }
   .abierto .panel { transform: none; visibility: visible; transition: transform .55s var(--abre), visibility 0s; }
   .panel-enlaces { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; }
   .panel-enlaces li { opacity: 0; transform: translateY(-40px); transition: opacity 0s .6s, transform 0s .6s; }
@@ -75,8 +75,8 @@ const anio = new Date().getFullYear();
   .panel-email { display: inline-flex; align-items: center; gap: 7px; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -.05em; }
   .panel-email span { padding-bottom: 4px; background: linear-gradient(currentColor, currentColor) right bottom / 100% 2px no-repeat; transition: background-size .45s cubic-bezier(.65, 0, .35, 1); }
   .panel-email:hover span { background-size: 0 2px; }
-  .panel-email i { position: relative; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--negro); transition: transform .45s cubic-bezier(.65, 0, .35, 1); }
-  .panel-email i::before, .panel-email i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 9px; height: 2px; margin: -1px 0 0 -4.5px; background: #fff; border-radius: 1px; }
+  .panel-email i { position: relative; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--tinta); transition: transform .45s cubic-bezier(.65, 0, .35, 1); }
+  .panel-email i::before, .panel-email i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 9px; height: 2px; margin: -1px 0 0 -4.5px; background: var(--tarjeta); border-radius: 1px; }
   .panel-email i::after { transform: rotate(90deg); }
   .panel-email:hover i { transform: rotate(135deg); }
   .panel-legal { list-style: none; margin: 0; padding: 0 0 4px; display: flex; gap: 42px; font-size: 15px; line-height: 1.4; }
@@ -98,7 +98,7 @@ const anio = new Date().getFullYear();
   @media (max-width: 809px) {
     .barra-fila { padding-inline: 20px; }
     .panel { padding: 111px 20px 40px; }
-    .panel-enlaces { gap: 4px; }
+    .panel-enlaces { gap: var(--hueco); }
     .rueda { font-size: 32px; }
     .panel-pie { margin-top: 67px; }
     .panel-email { font-size: 26px; }
