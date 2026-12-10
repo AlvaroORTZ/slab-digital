@@ -103,7 +103,7 @@
 .proyecto-marco { background: var(--tarjeta); border-radius: var(--radio); }
 .proyecto-foto { aspect-ratio: 750 / 547; clip-path: inset(var(--hueco) round 16px); }
 .proyecto-foto::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0); }
-.proyecto-logo { position: absolute; left: 50%; top: 50%; width: 25.3%; height: 19.4%; object-fit: contain; translate: -50% -50%; }
+.proyecto-logo { position: absolute; left: 50%; top: 50%; width: 33%; height: 25%; object-fit: contain; translate: -50% -50%; }
 .proyecto-foto, .proyecto-foto::before, .proyecto-foto > img.foto, .proyecto-logo {
   transition: clip-path 1.2s .2s, background 1.2s .2s, transform 1.2s .2s, filter 1.2s .2s;
   transition-timing-function: cubic-bezier(.25, .8, .3, 1);
@@ -119,7 +119,7 @@
 .proyecto-etiquetas li { background: var(--etiqueta-foto); color: var(--tinta); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: var(--pildora); opacity: 0; transform: translateY(10px); transition: opacity .35s, transform .35s; }
 .proyecto:hover .proyecto-etiquetas li { opacity: 1; transform: none; }
 .proyecto-etiquetas li:nth-child(2) { transition-delay: .04s; } .proyecto-etiquetas li:nth-child(3) { transition-delay: .08s; } .proyecto-etiquetas li:nth-child(4) { transition-delay: .12s; }
-@media (max-width: 809px) { .proyectos-ancho { gap: 40px; } .proyectos { grid-template-columns: 1fr; } .proyecto-etiquetas li { opacity: 1; transform: none; } .proyecto-logo { width: 40%; } }
+@media (max-width: 809px) { .proyectos-ancho { gap: 40px; } .proyectos { grid-template-columns: 1fr; } .proyecto-etiquetas li { opacity: 1; transform: none; } .proyecto-logo { width: 50%; height: 30%; } }
 
 /* Por qué */
 /* Por qué elegirnos: maquetación del bloque «Why choose us.» de Fabrica (medido a 1440 px) */
