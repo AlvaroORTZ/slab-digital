@@ -49,7 +49,12 @@ export const analytics = { id: '' };
 // De momento todos con el logo de Cronos Collection Cars (lo pidió Alvaro) hasta tener los de cada cliente.
 const LOGO_CLIENTE_PROVISIONAL = ruta('img/logos/cronos-collection-cars.svg');
 // 6 casillas iguales (lo pidió Alvaro): cambiar nombre y logo de cada una cuando estén los reales.
-export const clientes: { nombre: string; logo?: string }[] = Array.from({ length: 6 }, () => ({ nombre: 'Cronos Collection Cars', logo: LOGO_CLIENTE_PROVISIONAL }));
+const clienteProvisional = { nombre: 'Cronos Collection Cars', logo: LOGO_CLIENTE_PROVISIONAL };
+export const clientes: { nombre: string; logo?: string }[] = [
+  clienteProvisional,
+  { nombre: 'Faustino Prieto', logo: ruta('img/logos/faustino-prieto-positivo.svg') },
+  clienteProvisional, clienteProvisional, clienteProvisional, clienteProvisional,
+];
 
 // De momento todos llevan el logo de Cronos Collections (public/img/logos/cronos-collections.svg, en blanco)
 // Orígenes de las fotos en CREDITOS-IMAGENES.md. Cada proyecto tiene su página en /proyectos/<slug>/.
@@ -80,9 +85,9 @@ export const proyectos = [
     resultadoTexto: 'Texto provisional: resumen del trabajo y de cómo seguimos mejorando.',
   },
   {
-    slug: 'faustino-perez', foto: GALERIA_PROVISIONAL.portada, galeria: GALERIA_PROVISIONAL.fotos, nombre: 'Faustino Pérez', logo: LOGO_PROVISIONAL, anio: 2024, sector: 'Pendiente',
+    slug: 'faustino-prieto', foto: ruta('img/proyectos/faustino-prieto/portada.webp'), galeria: GALERIA_PROVISIONAL.fotos, nombre: 'Faustino Prieto', logo: ruta('img/logos/faustino-prieto-negativo.svg'), anio: 2024, sector: 'Pendiente',
     etiquetas: ['Branding', 'Diseño web'],
-    intro: 'Texto provisional: aquí irá la presentación de Faustino Pérez, qué hace y qué necesitaba cuando empezamos a trabajar juntos.',
+    intro: 'Texto provisional: aquí irá la presentación de Faustino Prieto, qué hace y qué necesitaba cuando empezamos a trabajar juntos.',
     reto: 'Texto provisional: el problema de negocio que había que resolver.',
     retoTexto: 'Texto provisional: qué hicimos para resolverlo (marca, web, campañas…).',
     resultado: 'Texto provisional: el resultado principal, con cifras si las hay.',
