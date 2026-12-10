@@ -76,12 +76,15 @@
 .clientes-ancho.sale-de-portada { transform: translateY(calc(var(--sube, 0) * -290px)) scale(calc(1 - var(--sube, 0) * .05)); will-change: transform; }
 .clientes-cab { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hueco); font-size: 16px; line-height: 1.4; }
 .clientes-cab > :last-child { grid-column: 2 / 5; }
-.clientes-logos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--hueco); }
-.clientes-logos li { background: var(--tarjeta); border-radius: 14px; aspect-ratio: 237 / 175; display: grid; place-items: center; font-family: var(--font-titular); font-size: 24px; color: var(--gris-logo); transition: transform .3s; }
-.clientes-logos li:hover { transform: translateY(-4px); }
+.carrusel { --visibles: 6; container-type: inline-size; overflow: hidden; border-radius: 14px; }
+.carrusel-pista { --casilla: calc((100cqw - (var(--visibles) - 1) * var(--hueco)) / var(--visibles)); list-style: none; padding: 0; margin: 0; display: flex; gap: var(--hueco); width: max-content; animation: carrusel calc(var(--n) * 3.2s) linear infinite; }
+.carrusel:hover .carrusel-pista, .carrusel:focus-within .carrusel-pista { animation-play-state: paused; }
+@keyframes carrusel { to { transform: translateX(calc(-50% - var(--hueco) / 2)); } }
+@media (prefers-reduced-motion: reduce) { .carrusel { overflow-x: auto; } .carrusel-pista { animation: none; } }
+.clientes-logos li { flex: none; width: var(--casilla); background: var(--tarjeta); border-radius: 14px; aspect-ratio: 237 / 175; display: grid; place-items: center; font-family: var(--font-titular); font-size: 24px; color: var(--gris-logo); transition: transform .3s; }
 .clientes-logos li > span { padding-inline: 16px; text-align: center; }
 .cliente-logo { width: 78%; height: 50%; background: var(--gris-logo); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
-@media (max-width: 809px) { .clientes { margin-top: 72px; } .clientes-ancho { gap: 32px; } .clientes-logos { grid-template-columns: repeat(2, 1fr); } .clientes-cab { grid-template-columns: 1fr; gap: 6px; } .clientes-cab > :last-child { grid-column: 1; } }
+@media (max-width: 809px) { .clientes { margin-top: 72px; } .clientes-ancho { gap: 32px; } .carrusel { --visibles: 2.4; } .clientes-cab { grid-template-columns: 1fr; gap: 6px; } .clientes-cab > :last-child { grid-column: 1; } }
 
 /* Proyectos */
 .proyectos-sec { padding-top: 30px; }

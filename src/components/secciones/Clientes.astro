@@ -8,13 +8,18 @@ const anio = new Date().getFullYear();
       <span class="etiqueta">Nuestros clientes</span>
       <span>Con quién trabajamos (2024–{anio})</span>
     </div>
-    <ul class="clientes-logos">
-      {clientes.map((c) => (
-        <li>
-          {c.logo ? <span class="cliente-logo" role="img" aria-label={c.nombre} style={`--logo:url('${c.logo}')`}></span> : <span>{c.nombre}</span>}
-        </li>
-      ))}
-    </ul>
+    <!-- Carrusel: la lista va dos veces seguidas y se desplaza media longitud en bucle, así no se nota el salto.
+         La copia está oculta a lectores de pantalla. Se para al pasar el ratón o con el foco, y queda quieto
+         con «reducir movimiento» (entonces se puede desplazar a mano). -->
+    <div class="carrusel" aria-label="Clientes">
+      <ul class="clientes-logos carrusel-pista" style={`--n:${clientes.length}`}>
+        {[0, 1].map((copia) => clientes.map((c) => (
+          <li aria-hidden={copia ? 'true' : undefined}>
+            {c.logo ? <span class="cliente-logo" role="img" aria-label={c.nombre} style={`--logo:url('${c.logo}')`}></span> : <span>{c.nombre}</span>}
+          </li>
+        )))}
+      </ul>
+    </div>
   </div>
 </section>
 
