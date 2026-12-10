@@ -1,48 +1,69 @@
 ---
-import { marca, testimonios, cifras, fotosExperiencias } from '../../datos';
+// «Experiencias», cifras y «Nuestra forma de trabajar»: misma maquetación que los bloques
+// «Experiences.», cifras y «Our approach is simple» de Fabrica (código y textos propios).
+// Testimonios, nota y cifras son DE EJEMPLO (src/datos.ts): cambiarlos por los reales.
+import { ruta, testimonios, cifras, fotosExperiencias, valoracion } from '../../datos';
 const anio = new Date().getFullYear();
-const barras = [38, 44, 52, 61, 74, 100];
-const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
 ---
 <section class="seccion contenedor">
   <div class="ancho testimonios-ancho">
     <div class="cabecera">
-      <span class="etiqueta">Testimonios</span>
+      <span class="etiqueta aparece">Testimonios</span>
       <div class="cabecera-tit">
         <h2 class="titular t-gigante aparece">Experiencias<span class="punto">.</span></h2>
-        <p class="anio">©{anio}</p>
+        <p class="anio aparece">©{anio}</p>
       </div>
     </div>
     <div class="testimonios">
-      <div class="testimonio resumen aparece">
-        <p>Llevamos <strong>más de 10 clientes</strong> y les damos resultados reales y medibles, mes tras mes.</p>
-        <div>
-          <strong class="titular logo-peq">{marca.nombre}.</strong>
-          <ul class="caras">{fotosExperiencias.map((f) => <li><img src={f} alt="Cliente satisfecho (foto de muestra)" loading="lazy" /></li>)}</ul>
-          <div class="estrellas" aria-label="5 de 5">★★★★★</div>
-          <small class="gris"><strong>Con la confianza</strong> de clientes de varios países</small>
+      <div class="testimonio-resumen aparece">
+        <div class="resumen-sup">
+          <p class="resumen-nota"><strong data-cifra={valoracion.nota} data-decimales="1" data-desde="0">{String(valoracion.nota).replace('.', ',')}</strong><span>/5</span></p>
+          <p class="resumen-texto gris">Hemos entregado <strong>{valoracion.proyectos} proyectos</strong> que dan resultados reales a las empresas</p>
+        </div>
+        <div class="resumen-inf">
+          <img class="resumen-logo" src={ruta('img/logos/slab-positivo.svg')} alt="Slab" width="72" height="24" />
+          <div class="resumen-confianza">
+            <ul class="caras">
+              {fotosExperiencias.map((f) => <li><img src={f} alt="Cliente (foto de muestra)" loading="lazy" width="40" height="40" /></li>)}
+              <li class="caras-mas">{valoracion.proyectos}</li>
+            </ul>
+            <div>
+              <div class="estrellas" aria-label="5 de 5">★★★★★</div>
+              <small><strong>Con la confianza</strong> <span class="gris">de clientes de varios países</span></small>
+            </div>
+          </div>
+          <a href={ruta('contacto/')} class="boton resumen-boton">Déjanos tu opinión</a>
         </div>
       </div>
       {testimonios.map((t, i) => (
-        <div class={`testimonio aparece ${i % 2 ? 'invertido' : ''}`}>
-          <div class="testimonio-quien"><img class="avatar" src={fotosExperiencias[i % fotosExperiencias.length]} alt={`Persona de contacto de ${t.empresa} (foto de muestra)`} loading="lazy" /><span><strong>{t.empresa}</strong><br /><small class="gris">{t.sector}</small></span></div>
-          <div class="testimonio-texto"><div class="estrellas" aria-label="5 de 5">★★★★★</div><p>{t.texto}</p></div>
+        <div class={`testimonio ${i === 1 ? 'invertido' : ''}`}>
+          <div class="testimonio-quien aparece">
+            <img class="avatar" src={fotosExperiencias[i % fotosExperiencias.length]} alt={`Persona de contacto de ${t.empresa} (foto de muestra)`} loading="lazy" width="46" height="46" />
+            <span><strong>{t.empresa}</strong><small class="gris">{t.sector}</small></span>
+          </div>
+          <div class="testimonio-texto aparece">
+            <div class="testimonio-marcas"><div class="estrellas" aria-label="5 de 5">★★★★★</div><span class="cruz" aria-hidden="true"></span></div>
+            <p>{t.texto}</p>
+          </div>
         </div>
       ))}
     </div>
   </div>
 </section>
 
-<section class="seccion contenedor">
+<section class="seccion contenedor cifras-sec">
   <div class="ancho">
     <ul class="cifras">
-      {cifras.map((c) => <li class="aparece"><strong>{c.valor}</strong><span>{c.texto}</span></li>)}
+      {cifras.map((c) => <li class="aparece"><strong><span data-cifra={c.numero} data-desde="0">{c.numero}</span>{c.signo}</strong><span class="gris">{c.texto}</span></li>)}
     </ul>
     <div class="declaracion">
-      <span class="etiqueta">Nuestra forma de trabajar</span>
+      <div class="declaracion-lado aparece">
+        <img src={ruta('img/logos/slab-positivo.svg')} alt="Slab" width="72" height="24" />
+        <p class="gris">Cada proyecto que hacemos está pensado para durar y rendir a largo plazo.</p>
+      </div>
       <div class="declaracion-texto aparece">
-        <p class="t-medio"><strong>Nuestro trabajo está hecho para ser distinto.</strong> <span class="gris">No diseñamos para llamar la atención. Diseñamos para conseguir resultados.</span></p>
-        <p class="entradilla">Combinamos claridad, velocidad y conversión: cada proyecto sirve a un objetivo de negocio, no a un capricho visual. Solo buen diseño, estrategia clara y herramientas que mueven las cifras.</p>
+        <p class="declaracion-frase"><span class="gris">Nuestro trabajo está hecho para ser distinto:</span> no diseñamos para llamar la atención, diseñamos para conseguir resultados medibles y sin complicaciones innecesarias.</p>
+        <p class="declaracion-pie gris">Combinamos claridad, velocidad y conversión: cada proyecto sirve a un objetivo de negocio, no a un capricho visual. Solo buen diseño, estrategia clara y herramientas que mueven las cifras.</p>
       </div>
     </div>
   </div>

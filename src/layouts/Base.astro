@@ -46,6 +46,26 @@ const { titulo = `${marca.nombre} · Agencia digital`, descripcion = 'Diseño we
         for (const e of entradas) if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
       }, { rootMargin: '0px 0px -10% 0px' });
       document.querySelectorAll('.aparece').forEach((el) => io.observe(el));
+      // Cifras que cuentan hacia arriba al entrar en pantalla, como en Fabrica: <strong data-cifra="27"> (data-desde para el valor inicial, data-decimales para decimales con coma).
+      const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cifras = document.querySelectorAll<HTMLElement>('[data-cifra]');
+      if (!quieto && cifras.length) {
+        const pinta = (el: HTMLElement, v: number) => { el.textContent = v.toFixed(Number(el.dataset.decimales || 0)).replace('.', ','); };
+        const desde = (el: HTMLElement) => (el.dataset.desde !== undefined ? Number(el.dataset.desde) : Number(el.dataset.cifra) * 0.5);
+        const contar = (el: HTMLElement) => {
+          const fin = Number(el.dataset.cifra), ini = desde(el), t0 = performance.now();
+          const paso = (t: number) => {
+            const p = Math.min(1, (t - t0) / 1600);
+            pinta(el, p < 1 ? ini + (fin - ini) * (1 - Math.pow(1 - p, 3)) : fin);
+            if (p < 1) requestAnimationFrame(paso);
+          };
+          requestAnimationFrame(paso);
+        };
+        const ioc = new IntersectionObserver((entradas) => {
+          for (const e of entradas) if (e.isIntersecting) { contar(e.target as HTMLElement); ioc.unobserve(e.target); }
+        }, { rootMargin: '0px 0px -10% 0px' });
+        cifras.forEach((el) => { pinta(el, desde(el)); ioc.observe(el); });
+      }
     </script>
   </body>
 </html>

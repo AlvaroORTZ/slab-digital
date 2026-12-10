@@ -40,25 +40,3 @@ import { imagenes, clientes } from '../../datos';
   </div>
 </section>
 
-<script>
-  // Las cifras cuentan hacia arriba al entrar en pantalla, como en Fabrica (de ~la mitad al valor final).
-  const cifras = document.querySelectorAll<HTMLElement>('[data-cifra]');
-  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!quieto && cifras.length) {
-    const contar = (el: HTMLElement) => {
-      const fin = Number(el.dataset.cifra);
-      const ini = Math.round(fin * 0.5);
-      const t0 = performance.now();
-      const paso = (t: number) => {
-        const p = Math.min(1, (t - t0) / 1600);
-        el.textContent = String(Math.round(ini + (fin - ini) * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) requestAnimationFrame(paso);
-      };
-      requestAnimationFrame(paso);
-    };
-    const io = new IntersectionObserver((entradas) => {
-      for (const e of entradas) if (e.isIntersecting) { contar(e.target as HTMLElement); io.unobserve(e.target); }
-    }, { rootMargin: '0px 0px -10% 0px' });
-    cifras.forEach((el) => { el.textContent = String(Math.round(Number(el.dataset.cifra) * 0.5)); io.observe(el); });
-  }
-</script>

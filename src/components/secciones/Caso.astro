@@ -1,35 +1,55 @@
 ---
-import { ruta, imagenes } from '../../datos';
-const anio = new Date().getFullYear();
-const barras = [38, 44, 52, 61, 74, 100];
-const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
+// Caso de estudio: misma maquetación que el bloque «Case study» de Fabrica (código y textos propios).
+// Tarjeta oscura con foto y logo del proyecto + métricas + velocidad + gráfico de visitas.
+// Cifras, cita y gráfico son DE EJEMPLO (casoEstudio en src/datos.ts).
+import { ruta, imagenes, proyectos, casoEstudio as c, fotosExperiencias } from '../../datos';
+const proyecto = proyectos.find((p) => p.slug === c.proyecto) ?? proyectos[0];
+const maximo = Math.max(...c.visitas.barras.map(([, v]) => v));
 ---
 <section class="seccion contenedor">
   <div class="ancho caso">
-      <div class="bloque-gris caso-foto aparece">
-        <img class="foto oscurece" src={imagenes.caso} alt="Mujer con traje negro posando en la calle, imagen del caso de estudio" loading="lazy" />
-        <div class="caso-sup"><strong>Caso de estudio · Cliente 01</strong><small>Desarrollo web<br />Marketing de resultados</small></div>
-        <p class="caso-frase">De la notoriedad a contactos de calidad, y una marca que destaca en su sector.</p>
-        <a href={ruta('contacto/')} class="caso-enlace">Caso de estudio ↗</a>
+    <a href={ruta(`proyectos/${proyecto.slug}/`)} class="caso-foto aparece">
+      <img class="caso-fondo" src={imagenes.caso} alt="Retrato de una mujer sobre fondo negro, imagen del caso de estudio" loading="lazy" width="1400" height="961" />
+      <div class="caso-sup">
+        <span><strong>Caso de estudio</strong><small>{c.subtitulo}</small></span>
+        <span class="cruz clara" aria-hidden="true"></span>
       </div>
-      <div class="caso-tarjeta caso-metricas aparece">
-        <small class="gris">Más rendimiento</small>
-        <p>Contactos<br /><strong>+212 %</strong><br />Coste por contacto<br /><strong>−41 %</strong></p>
-        <small class="gris">Mejora de la tasa de conversión</small>
-        <p><strong>2,7 % → 6,1 %</strong></p>
-        <div class="caso-cita"><div class="estrellas">★★★★★</div><small>Los contactos empezaron a llegar la primera semana y, lo más importante, eran los que buscábamos.</small><small><strong>Cliente 01</strong></small></div>
+      <span class="caso-logo" role="img" aria-label={proyecto.nombre} style={`--logo:url('${proyecto.logo}')`}></span>
+      <div class="caso-inf">
+        <span class="caso-enlace">Ver proyecto <span aria-hidden="true">↗</span></span>
+        <span class="caso-frase"><strong>{c.frase}</strong><small>{c.pie}</small></span>
       </div>
-      <div class="caso-col">
-        <div class="caso-tarjeta caso-velocidad aparece">
-          <svg viewBox="0 0 120 120" class="anillo" aria-hidden="true"><circle cx="60" cy="60" r="50" /><circle cx="60" cy="60" r="50" class="lleno" /></svg>
-          <strong class="anillo-num">99</strong>
-          <p>Puntuación de velocidad</p>
-          <small class="gris">Hecho para ir rápido, sin renunciar al diseño ni a las funciones.</small>
+    </a>
+    <div class="caso-tarjeta caso-metricas aparece">
+      <svg class="caso-ondas" viewBox="0 0 400 400" aria-hidden="true"><circle cx="120" cy="90" r="110" /><circle cx="120" cy="90" r="170" /><circle cx="120" cy="90" r="230" /><circle cx="120" cy="90" r="290" /></svg>
+      <div class="caso-dato"><small>{c.rendimiento.titulo}</small><p>{c.rendimiento.valor}</p></div>
+      <div class="caso-dato"><small>{c.conversion.titulo}</small><p>{c.conversion.desde} <span aria-label="pasa a">→</span> {c.conversion.hasta}</p></div>
+      <div class="caso-cita">
+        <div class="estrellas" aria-label="5 de 5">★★★★★</div>
+        <p>{c.cita.texto}</p>
+        <span class="caso-autor"><img src={fotosExperiencias[0]} alt="" width="24" height="24" loading="lazy" />{c.cita.autor}</span>
+      </div>
+    </div>
+    <div class="caso-col">
+      <div class="caso-tarjeta caso-velocidad aparece">
+        <div class="anillo"><svg viewBox="0 0 124 124" aria-hidden="true"><circle cx="62" cy="62" r="55" /></svg><strong data-cifra={c.velocidad.nota} data-desde="0">{c.velocidad.nota}</strong></div>
+        <p>{c.velocidad.titulo}</p>
+        <small>{c.velocidad.texto}</small>
+      </div>
+      <div class="caso-tarjeta caso-visitas aparece">
+        <div class="visitas-sup">
+          <p><strong><span data-cifra={c.visitas.total} data-desde="0">{c.visitas.total}</span>{c.visitas.signo}</strong><span class="chip">{c.visitas.subida}</span></p>
+          <small>{c.visitas.texto}</small>
         </div>
-        <div class="caso-tarjeta caso-visitas aparece">
-          <div><strong class="titular">21K</strong> <span class="chip">+40 %</span><br /><small class="gris">Visitas al mes</small></div>
-          <ul class="barras">{barras.map((b, i) => <li style={`--alto:${b}%`} class={i === barras.length - 1 ? 'ultima' : ''}><span>{meses[i]}</span></li>)}</ul>
-        </div>
+        <ul class="barras">
+          {c.visitas.barras.map(([mes, v], i) => (
+            <li class={i === c.visitas.barras.length - 1 ? 'ultima' : ''} style={`--alto:${Math.max(22, Math.round((v / maximo) * 100))}%;--retraso:${i * 70}ms`}>
+              <span class="barra"><span>+{String(v).replace('.', ',')}k</span></span>
+              <small>{mes}</small>
+            </li>
+          ))}
+        </ul>
       </div>
+    </div>
   </div>
 </section>

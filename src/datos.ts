@@ -126,18 +126,36 @@ export const servicios = [
   },
 ];
 
+// Testimonios DE EJEMPLO (empresa, sector y texto provisionales; fotos de Unsplash): sustituir por los reales.
 export const testimonios = [
   { empresa: 'Cliente 01', sector: 'Piscinas naturales', texto: 'Desde que trabajamos con Slab recibimos consultas cada día. Tenemos más reuniones, varios proyectos en marcha y las conversiones han subido.' },
   { empresa: 'Cliente 02', sector: 'Arquitectura', texto: 'Ahora llegamos antes y mejor a nuestro público, sobre todo arquitectos y promotores. El camino hasta la venta es más corto.' },
   { empresa: 'Cliente 03', sector: 'Producto sostenible', texto: 'Nos ayudaron a mostrar la calidad y la sostenibilidad de nuestros productos. Hoy hablamos con muchos más profesionales y particulares.' },
 ];
 
+// Cifras grandes bajo «Experiencias» (DE EJEMPLO: sustituir por las reales). Cuentan hacia arriba al verse.
 export const cifras = [
-  { valor: '3M+', texto: 'Impresiones de anuncios' },
-  { valor: '22+', texto: 'Proyectos lanzados' },
-  { valor: '98%', texto: 'Clientes satisfechos' },
-  { valor: '36k+', texto: 'Visitas mensuales desde buscadores' },
+  { numero: 3, signo: 'M+', texto: 'Impresiones de anuncios gestionadas' },
+  { numero: 22, signo: '+', texto: 'Proyectos lanzados con éxito' },
+  { numero: 98, signo: '%', texto: 'Clientes satisfechos' },
+  { numero: 36, signo: 'k+', texto: 'Visitas mensuales desde buscadores' },
 ];
+
+// Tarjeta resumen de «Experiencias» (DE EJEMPLO: nota media y número de proyectos provisionales).
+export const valoracion = { nota: 4.9, proyectos: '25+' };
+
+// Caso de estudio de la home (DE EJEMPLO: cifras, cita y gráfico provisionales hasta tener los datos reales del cliente).
+export const casoEstudio = {
+  proyecto: 'cronos-collections',
+  subtitulo: 'Rediseño web, SEO y campañas',
+  frase: 'De la marca a la web y el marketing',
+  pie: 'Lo hacemos todo.',
+  rendimiento: { titulo: 'Más rendimiento:', valor: 'Contactos +212 %, coste por contacto −41 %' },
+  conversion: { titulo: 'Mejora de la tasa de conversión:', desde: '2,7 %', hasta: '6,1 %' },
+  cita: { texto: '«Desde el rediseño, los contactos que nos llegan han crecido mes a mes.»', autor: 'Cliente 01' },
+  velocidad: { nota: 99, titulo: 'Puntuación de velocidad', texto: 'Priorizamos el rendimiento sin renunciar al diseño ni a las funciones.' },
+  visitas: { total: 21, signo: 'K', subida: '+40 %', texto: 'Visitas al mes', barras: [['Oct', 1.2], ['Nov', 1.6], ['Dic', 1.4], ['Ene', 2.0], ['Feb', 2.9], ['Mar', 6.1]] as [string, number][] },
+};
 
 // Equipo: nombres y fotos de relleno (Unsplash) hasta tener los reales.
 export const equipo = [
