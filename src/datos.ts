@@ -44,6 +44,15 @@ export const legalesActualizados = '10 de diciembre de 2026';
 export const analytics = { id: '' };
 
 // Proyectos: nombres reales; textos, año, sector y servicios aún provisionales.
+// Franja «Nuestros clientes» de la home. Con logo solo si tenemos el real; si no, el nombre en texto.
+// Los logos se pintan en gris con una máscara, así que da igual el color del SVG.
+export const clientes: { nombre: string; logo?: string }[] = [
+  { nombre: 'Cronos Collections', logo: ruta('img/logos/cronos-collections.svg') },
+  { nombre: 'Ledbox' },
+  { nombre: 'Faustino Pérez' },
+  { nombre: 'Cronoslive' },
+];
+
 // De momento todos llevan el logo de Cronos Collections (public/img/logos/cronos-collections.svg, en blanco)
 // Orígenes de las fotos en CREDITOS-IMAGENES.md. Cada proyecto tiene su página en /proyectos/<slug>/.
 // galeria (6 fotos, mismo orden que las páginas de proyecto de Fabrica): 0-1 a media anchura junto a la ficha, 2-5 a toda anchura tras «El reto».
