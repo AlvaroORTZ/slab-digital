@@ -34,6 +34,7 @@
   --radio: 18px;
   --radio-bloque: 25px;
   --pildora: 999px;
+  --desenfoque-alto: 12vh;        /* franja fija de abajo que desenfoca lo que pasa por debajo */
   /* Tipografías */
   --font-titular: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
   --font-texto: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -201,3 +202,13 @@ p { margin: 0; }
 .cookies-botones button { flex: 1 1 auto; border: 1px solid var(--tinta); border-radius: var(--pildora); padding: 11px 16px; font-size: 14px; font-weight: 600; cursor: pointer; background: var(--tarjeta); }
 .cookies-botones .aceptar { background: var(--tinta); color: var(--sobre-bloque); }
 .enlace-boton { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; text-decoration: underline; }
+
+/* Desenfoque fijo al pie de la ventana: tres capas con más blur cuanto más abajo, cada una visible en un tramo
+   de la franja gracias a su máscara. No recibe clics y queda por debajo del menú (50), telón, cookies y entrada. */
+.desenfoque-pie { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: var(--desenfoque-alto); pointer-events: none; }
+.desenfoque-pie i { position: absolute; inset: 0; }
+.desenfoque-pie i:nth-child(1) { backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); mask-image: linear-gradient(transparent 0%, #000 33.33%, #000 66.67%, transparent 100%); -webkit-mask-image: linear-gradient(transparent 0%, #000 33.33%, #000 66.67%, transparent 100%); }
+.desenfoque-pie i:nth-child(2) { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); mask-image: linear-gradient(transparent 33.33%, #000 66.67%, #000 100%); -webkit-mask-image: linear-gradient(transparent 33.33%, #000 66.67%, #000 100%); }
+.desenfoque-pie i:nth-child(3) { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); mask-image: linear-gradient(transparent 66.67%, #000 100%); -webkit-mask-image: linear-gradient(transparent 66.67%, #000 100%); }
+@media (max-width: 809px) { .desenfoque-pie { display: none; } }
+@media print { .desenfoque-pie { display: none; } }
