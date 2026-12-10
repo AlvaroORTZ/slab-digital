@@ -25,7 +25,7 @@ const meses = ['Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
           <div><span class="cruz" aria-hidden="true">+</span><div class="pie-lista"><small class="gris">Navegación</small><ul>{enlaces.map((e) => <li><a href={e.url}>{e.texto}</a></li>)}</ul></div></div>
           <div><span class="cruz" aria-hidden="true">+</span><div class="pie-lista"><small class="gris">Redes</small><ul><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li></ul></div></div>
         </div>
-        <div class="pie-logo"><span class="titular">{marca.nombre}<i></i></span><p>Agencia digital</p></div>
+        <div class="pie-logo"><img src={ruta('img/logos/slab-tagline-positivo.svg')} alt={`${marca.nombre}, marketing digital`} width="770" height="400" loading="lazy" /></div>
       </div>
     </div>
   </div>
