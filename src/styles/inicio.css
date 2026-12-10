@@ -269,15 +269,13 @@ input:focus, textarea:focus { outline: none; border-color: var(--tinta); }
 .pie-lista { display: flex; flex-direction: column; gap: 14px; }
 .pie-cols ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 22px; line-height: 1.2; }
 .pie-cols a:hover { color: var(--gris); }
-.pie-logo { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
-.pie-logo .titular { font-size: 420px; line-height: .82; letter-spacing: -.01em; display: flex; align-items: flex-end; }
-.pie-logo i { width: .12em; height: .12em; border-radius: 50%; background: var(--tinta); margin-left: .04em; margin-bottom: .02em; }
-.pie-logo p { font-size: 30px; letter-spacing: -.03em; font-weight: 500; }
+.pie-logo { display: flex; align-items: flex-end; }
+.pie-logo img { display: block; width: min(100%, 770px); height: auto; }
 .pie-legal { background: var(--tinta); color: var(--sobre-bloque); padding: 42px var(--margen); font-size: 14px; }
 .pie-legal-enlaces { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .pie-legal-fila { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-@media (max-width: 1199px) { .pie { padding-top: 140px; } .pie-logo .titular { font-size: 280px; } }
-@media (max-width: 809px) { .pie { padding-top: 90px; padding-bottom: 60px; } .pie > .ancho { gap: 60px; } .pie-sup, .pie-inf { grid-template-columns: 1fr; gap: 60px; } .pie-frase, .pie-contacto { padding-right: 0; } .pie-der { gap: 60px; } .pie-logo .titular { font-size: clamp(100px, 32vw, 160px); } }
+@media (max-width: 1199px) { .pie { padding-top: 140px; } .pie-logo img { width: min(100%, 520px); } }
+@media (max-width: 809px) { .pie { padding-top: 90px; padding-bottom: 60px; } .pie > .ancho { gap: 60px; } .pie-sup, .pie-inf { grid-template-columns: 1fr; gap: 60px; } .pie-frase, .pie-contacto { padding-right: 0; } .pie-der { gap: 60px; } }
 
 body { overflow-x: clip; }
 .proyectos-sec .cabecera-tit .t-gigante { padding-bottom: 18px; }

@@ -9,7 +9,6 @@ export const marca = {
   email: 'info@slabdigital.es',
   telefono: '923 197 833',
   lema: 'Convertimos la atención en ventas.',
-  logoEntrada: 'Slab.', // texto de la pantalla de entrada (provisional hasta tener el logo)
 };
 
 export const enlaces = [
