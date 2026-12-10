@@ -35,12 +35,19 @@
 .portada-hablemos:hover { transform: translateY(-4px); }
 .portada-hablemos-sup { font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: -.04em; color: var(--gris); }
 .portada-hablemos strong { margin-top: 10px; font-size: 22px; font-weight: 600; line-height: 1.15; letter-spacing: -.04em; }
-.portada-boton { margin-top: auto; display: inline-flex; align-items: center; gap: 40px; padding: 8px 9px 8px 13px; border-radius: var(--pildora); background: var(--tinta); color: var(--sobre-bloque); font-size: 12px; font-weight: 600; letter-spacing: -.04em; }
+.portada-boton { position: relative; isolation: isolate; overflow: hidden; margin-top: auto; display: inline-flex; align-items: center; gap: 40px; padding: 8px 9px 8px 13px; border-radius: var(--pildora); background: var(--tinta); color: var(--sobre-bloque); font-size: 12px; font-weight: 600; letter-spacing: -.04em; }
 .portada-boton .r { display: inline-block; height: 1.2em; line-height: 1.2; overflow: hidden; }
 .portada-boton .r b { display: block; font-weight: inherit; transition: transform .5s cubic-bezier(.76,0,.24,1); }
 .portada-hablemos:hover .r b { transform: translateY(-100%); }
 .portada-boton i { width: 7px; height: 7px; border-radius: 50%; background: var(--tarjeta); transition: transform .5s cubic-bezier(.76,0,.24,1); }
 .portada-hablemos:hover .portada-boton i { transform: scale(1.6); }
+/* Mismo relleno naranja de marca que .boton: de izquierda a derecha, con el texto y el punto en negro */
+.portada-boton { transition: color .45s cubic-bezier(.65,0,.35,1); }
+.portada-boton::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--marca); transform: scaleX(0); transform-origin: left center; transition: transform .45s cubic-bezier(.65,0,.35,1); }
+.portada-hablemos:hover .portada-boton, .portada-hablemos:focus-visible .portada-boton { color: var(--tinta); }
+.portada-hablemos:hover .portada-boton::before, .portada-hablemos:focus-visible .portada-boton::before { transform: none; }
+.portada-hablemos:hover .portada-boton i, .portada-hablemos:focus-visible .portada-boton i { background: var(--tinta); }
+@media (prefers-reduced-motion: reduce) { .portada-boton, .portada-boton::before { transition: none; } }
 
 @media (max-width: 1199px) {
   .portada-tarjeta { --pad: 24px; }

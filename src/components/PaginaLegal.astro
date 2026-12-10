@@ -10,7 +10,7 @@ const { titulo, entradilla } = Astro.props;
 <Base titulo={`${titulo} · ${marca.nombre}`}>
   <article class="legal contenedor">
     <div class="ancho">
-      <h1 class="titular legal-tit aparece">{titulo}.</h1>
+      <h1 class="titular legal-tit aparece">{titulo}<span class="punto">.</span></h1>
       <div class="legal-fila">
         <p class="legal-fecha"><small>Última actualización:</small><strong>{legalesActualizados}</strong></p>
         <div class="legal-cuerpo">
