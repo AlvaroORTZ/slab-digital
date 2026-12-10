@@ -21,6 +21,12 @@ export const enlaces = [
   { texto: 'Contacto', url: ruta('contacto/') },
 ];
 
+// Enlaces legales del menú (provisional: aún no hay páginas legales, llevan a contacto)
+export const legales = [
+  { texto: 'Política de privacidad', url: ruta('contacto/') },
+  { texto: 'Aviso legal', url: ruta('contacto/') },
+];
+
 // Proyectos: nombres reales; textos, año, sector y servicios aún provisionales.
 // De momento todos llevan el logo de Cronos Collections (public/img/logos/cronos-collections.svg, en blanco)
 // Orígenes de las fotos en CREDITOS-IMAGENES.md. Cada proyecto tiene su página en /proyectos/<slug>/.
