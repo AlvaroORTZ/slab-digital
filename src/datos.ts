@@ -11,12 +11,15 @@ export const marca = {
   lema: 'Convertimos la atención en ventas.',
   // Titular grande de la portada de la home, en tres líneas. La palabra resaltada va rotando entre las de la lista.
   titularPortada: {
+    antetitulo: 'Agencia de Marketing Digital en Salamanca', // en pequeño, encima del titular
     linea1: 'Creamos',
     antes: '', // texto antes de la palabra en la 2.ª línea (vacío: la palabra sola)
     palabras: ['Experiencias', 'Productos', 'Servicios', 'Soluciones'],
     despues: 'digitales rentables',
-    // Servicios que se listan debajo del titular
-    servicios: ['Desarrollo web', 'Social media', 'Optimización SEO', 'SEM y Google Ads', 'Branding', 'UI/UX', 'Comercio electrónico'],
+    // Línea de texto debajo del titular
+    texto: 'Todos los servicios necesarios para planificar y ejecutar tu estrategia de Marketing Digital de principio a fin.',
+    // Servicios en dos columnas de 4 (se rellenan por columnas: los 4 primeros a la izquierda)
+    servicios: ['Desarrollo web', 'Social media', 'Optimización SEO', 'SEM y Google Ads', 'Branding', 'UI/UX', 'Comercio electrónico', 'Email marketing'],
   },
 };
 
