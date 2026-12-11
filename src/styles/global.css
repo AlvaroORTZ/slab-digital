@@ -113,11 +113,12 @@ p { margin: 0; }
 .oscuro { background: var(--tinta) url('../assets/textura-lineas.svg') center/cover; color: var(--sobre-bloque); border-radius: var(--radio-bloque); margin-inline: 6px; }
 
 /* Fondo mármol negro (imagen generada para Slab, sin terceros) con grano de película por encima, en Servicios y Hablemos.
-   Grano: tesela propia de 256 px de ruido aleatorio (src/assets/grano.png) a baja opacidad que salta de posición 12 veces por segundo. */
+   Grano: tesela propia de 256 px de ruido aleatorio (src/assets/grano.png) a baja opacidad que salta de posición 12 veces por segundo.
+   El mismo grano va encima de los vídeos (portada y «Ver vídeo») con un <div class="grano" aria-hidden="true"></div>. */
 .marmol { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255,255,255,.09), transparent 70%), var(--tinta) url('../assets/marmol-negro.webp') center/cover; }
-.marmol::after { content: ''; position: absolute; inset: -256px 0 0 -256px; z-index: 2; pointer-events: none; opacity: .06; background: url('../assets/grano.png') 0 0 / 256px 256px repeat; image-rendering: pixelated; will-change: transform; animation: grano-marmol 1s steps(1, end) infinite; }
+.marmol::after, .grano { content: ''; position: absolute; inset: -256px 0 0 -256px; z-index: 2; pointer-events: none; opacity: .06; background: url('../assets/grano.png') 0 0 / 256px 256px repeat; image-rendering: pixelated; will-change: transform; animation: grano-marmol 1s steps(1, end) infinite; }
 @keyframes grano-marmol { 0.00% { transform: translate(242px, 137px); } 8.33% { transform: translate(179px, 73px); } 16.67% { transform: translate(195px, 5px); } 25.00% { transform: translate(191px, 247px); } 33.33% { transform: translate(140px, 235px); } 41.67% { transform: translate(116px, 0px); } 50.00% { transform: translate(74px, 225px); } 58.33% { transform: translate(188px, 83px); } 66.67% { transform: translate(173px, 107px); } 75.00% { transform: translate(30px, 102px); } 83.33% { transform: translate(38px, 172px); } 91.67% { transform: translate(207px, 44px); } }
-@media (prefers-reduced-motion: reduce) { .marmol::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .marmol::after, .grano { animation: none; } }
 @media (max-width: 809px) { .marmol { background-image: radial-gradient(ellipse 90% 40% at 50% 0%, rgba(255,255,255,.08), transparent 70%), url('../assets/marmol-negro-movil.webp'); } }
 
 /* Aparición al hacer scroll */
