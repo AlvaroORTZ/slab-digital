@@ -451,13 +451,13 @@ input:focus, textarea:focus { outline: none; border-color: var(--tinta); }
 .pie-lista { display: flex; flex-direction: column; gap: 14px; }
 .pie-cols ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 22px; line-height: 1.2; }
 .pie-cols a:hover { color: var(--gris); }
-.pie-logo { display: flex; align-items: flex-end; }
-.pie-logo img { display: block; width: min(100%, 770px); height: auto; }
+.pie-logo { margin-bottom: 28px; }
+.pie-logo img { display: block; width: 180px; height: auto; }
 /* La barra legal va por encima del desenfoque fijo (z-index 40) y por debajo de la cabecera (50): al llegar al final se lee nítida, como en Fabrica */
 .pie-legal { position: relative; z-index: 45; background: var(--tinta); color: var(--sobre-bloque); padding: 42px var(--margen); font-size: 14px; }
 .pie-legal-enlaces { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .pie-legal-fila { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-@media (max-width: 1199px) { .pie { padding-top: 140px; } .pie-logo img { width: min(100%, 520px); } }
+@media (max-width: 1199px) { .pie { padding-top: 140px; } }
 @media (max-width: 809px) { .pie { padding-top: 90px; padding-bottom: 60px; } .pie > .ancho { gap: 60px; } .pie-inf { grid-template-columns: 1fr; gap: 60px; } .pie-contacto { padding-right: 0; } .pie-der { gap: 60px; } }
 
 body { overflow-x: clip; }
