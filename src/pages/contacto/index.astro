@@ -1,12 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PaginaCabecera from '../../components/PaginaCabecera.astro';
-import Contacto from '../../components/secciones/Contacto.astro';
 import { marca } from '../../datos';
 ---
 <Base titulo={`Contacto · ${marca.nombre}`}>
   <PaginaCabecera titulo="Hablemos." etiqueta="Contacto"
     texto="¿Tienes un proyecto en mente? Escríbenos y vemos juntos la mejor forma de avanzar."
     nota={`${marca.telefono} · ${marca.email}`} />
-  <Contacto />
+  
 </Base>

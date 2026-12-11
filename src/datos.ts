@@ -11,6 +11,16 @@ export const marca = {
   lema: 'Convertimos la atención en ventas.',
 };
 
+// Pie: dirección, horario y redes (bloque «Visítanos»). El horario es provisional hasta confirmarlo.
+export const visita = {
+  direccion: 'Calle Cuarta 24, 37188 Carbajosa de la Sagrada (Salamanca)',
+  horario: ['Lunes a viernes: 9:00 – 18:00'],
+  redes: [
+    { nombre: 'Instagram', url: '#' },
+    { nombre: 'LinkedIn', url: '#' },
+  ],
+};
+
 export const enlaces = [
   { texto: 'Inicio', url: ruta('') },
   { texto: 'Estudio', url: ruta('estudio/') },
