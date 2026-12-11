@@ -26,7 +26,7 @@ src/transiciones.ts               Transición entre páginas (telón negro que s
 src/components/Cabecera.astro     Barra y menú al estilo Fabrica: panel blanco que baja con los enlaces grandes (escritorio, tableta y móvil)
 src/components/PaginaCabecera.astro  Titular gigante de las páginas interiores
 src/components/secciones/*.astro  Secciones de la home, reutilizadas en las demás páginas (TarjetaProyecto.astro: tarjeta de proyecto)
-src/components/Articulos.astro    Rejilla de artículos del blog con líneas verticales (home, listado y «Más artículos» de cada entrada)
+src/components/Articulos.astro    Rejilla de artículos del blog en 4 columnas (home, listado y «Más artículos» de cada entrada)
 src/pages/                        Inicio, estudio (antes «nosotros»; /nosotros/ redirige), proyectos (lista y una página por proyecto en proyectos/[slug].astro), servicios, blog (lista y blog/[slug].astro) y contacto
 src/assets/                       Texturas SVG (las procesa Astro para que valgan con cualquier raíz)
 src/styles/global.css / inicio.css  Estilos

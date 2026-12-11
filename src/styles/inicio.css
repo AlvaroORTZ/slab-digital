@@ -474,13 +474,12 @@ body { overflow-x: clip; }
 .servicio-fotos img { width: 72px; height: 72px; border-radius: 12px; object-fit: cover; display: block; }
 
 /* Artículos del blog (Articulos.astro) y página de cada entrada, con la maquetación de la referencia:
-   rejilla de 4 columnas sin hueco separadas por líneas verticales de 1 px que recorren toda la sección,
+   rejilla de 4 columnas con 4 px de hueco (sin líneas verticales),
    fecha en mayúsculas pequeñas con punto, fotos de alto variable a todo el ancho de la columna y título debajo. */
 .articulos-rejilla, .post-rejilla {
   --columnas: 4;
   position: relative; display: grid; grid-template-columns: repeat(var(--columnas), minmax(0, 1fr)); align-items: start;
-  background-image: repeating-linear-gradient(to right, var(--linea) 0 1px, transparent 1px calc(100% / var(--columnas)));
-  box-shadow: inset -1px 0 0 var(--linea); /* línea del borde derecho */
+  column-gap: var(--hueco);
 }
 .dato-punto { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; line-height: 1.3; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-media); }
 .dato-punto::before { content: ''; flex: none; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
@@ -491,8 +490,8 @@ body { overflow-x: clip; }
 .articulos-flecha { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; font-size: 11px; background: var(--relleno); transition: background .3s, transform .4s cubic-bezier(.2,.7,.2,1); }
 .articulos-todos:hover .articulos-flecha { background: var(--marca); transform: rotate(45deg); }
 .articulo { display: flex; flex-direction: column; min-width: 0; padding-bottom: 60px; }
-.articulo .dato-punto { padding: 0 0 14px; margin-left: -2px; }
-.articulo-foto { display: block; overflow: hidden; margin: 0 0 0 1px; background: var(--gris-bloque); }
+.articulo .dato-punto { padding: 0 0 14px; }
+.articulo-foto { display: block; overflow: hidden; background: var(--gris-bloque); }
 .articulo-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
 .articulo:hover .articulo-foto img { transform: scale(1.05); }
 .articulo-tit { padding: 22px 20px 0; max-width: 380px; font-size: 18px; line-height: 1.35; font-weight: 500; letter-spacing: -.02em; }
@@ -502,7 +501,7 @@ body { overflow-x: clip; }
 /* Página de cada entrada */
 .post { padding-top: 58px; }
 .post-rejilla { padding-top: 70px; }
-.post-lado { grid-column: 1; position: sticky; top: 90px; display: flex; flex-direction: column; gap: 22px; margin-left: 1px; }
+.post-lado { grid-column: 1; position: sticky; top: 90px; display: flex; flex-direction: column; gap: 22px; }
 .post-foto { aspect-ratio: 3 / 4; overflow: hidden; background: var(--foto-oscura); }
 .post-foto img { width: 100%; height: 100%; object-fit: cover; animation: post-foto 1.4s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes post-foto { from { transform: scale(1.12); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -511,9 +510,8 @@ body { overflow-x: clip; }
 .post-autor span { display: flex; flex-direction: column; gap: 2px; font-size: 11px; line-height: 1.3; letter-spacing: .06em; text-transform: uppercase; }
 .post-autor strong { font-weight: 600; }
 .post-autor small { font-size: 11px; color: var(--tinta-media); }
-.post-cuerpo { grid-column: 3 / -1; min-width: 0; padding: 0 0 100px 1px; }
+.post-cuerpo { grid-column: 3 / -1; min-width: 0; padding: 0 0 100px; }
 .post-cab { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
-.post-cab .dato-punto { margin-left: -2px; }
 .post-entra { animation: post-entra 1s cubic-bezier(.2,.7,.2,1) both; }
 .post-cab > :nth-child(2), .post-autor { animation-delay: .1s; } .post-cab > :nth-child(3) { animation-delay: .2s; }
 @keyframes post-entra { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
@@ -538,7 +536,7 @@ body { overflow-x: clip; }
 .post-red[data-red="copiar"] svg { fill: none; width: 15px; height: 15px; }
 .post-red:hover { background: var(--marca); border-color: var(--marca); }
 .post-copiado { font-size: 13px; color: var(--tinta-media); }
-.post-mas { margin-top: 0; } /* sin hueco: las líneas verticales siguen sin cortarse desde la entrada */
+.post-mas { margin-top: 0; }
 
 @media (max-width: 1199px) {
   .articulos-tit { padding-right: 0; }
@@ -554,10 +552,10 @@ body { overflow-x: clip; }
   .articulo { padding-bottom: 44px; }
   .articulo-tit { padding: 16px 14px 0; font-size: 16px; }
   .post-rejilla { --columnas: 1; padding-top: 30px; }
-  .post-lado { position: relative; top: 0; grid-column: 1; margin-right: 1px; }
+  .post-lado { position: relative; top: 0; grid-column: 1; }
   .post-foto { aspect-ratio: 4 / 5; max-height: 70vh; }
   .post-autor { padding: 0 16px; }
-  .post-cuerpo { grid-column: 1; padding: 50px 0 70px 1px; }
+  .post-cuerpo { grid-column: 1; padding: 50px 0 70px; }
   .post-cab { padding: 0 16px; }
   .post-cab .dato-punto { margin-left: 0; }
   .post-tit { padding: 0; font-size: clamp(44px, 12vw, 72px); }
