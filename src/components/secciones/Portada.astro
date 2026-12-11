@@ -17,7 +17,8 @@ const contacto = enlaces.find((e) => e.url.endsWith('contacto/'))!;
 
     <h1 class="portada-titular titular">
       <span class="portada-linea">{t.linea1}</span>
-      <span class="portada-linea">{t.antes} <span class="portada-rota" aria-hidden="true"><span class="portada-rota-texto" data-palabras={JSON.stringify(t.palabras)}>{t.palabras[0]}</span></span><span class="sr-only">{lectura}</span> {t.despues}</span>
+      <span class="portada-linea">{t.antes} <span class="portada-rota" aria-hidden="true"><span class="portada-rota-texto" data-palabras={JSON.stringify(t.palabras)}>{t.palabras[0]}</span></span><span class="sr-only">{lectura}</span></span>
+      <span class="portada-linea">{t.despues}</span>
     </h1>
 
     <ul class="portada-servicios" aria-label="Servicios">
