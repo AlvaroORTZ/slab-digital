@@ -11,7 +11,7 @@
   --tinta-media: #6b6b6b;         /* fechas y resúmenes del blog */
   --tinta-legal: rgba(10, 10, 10, .6); /* cuerpo de las páginas legales */
   --tinta-aviso: rgba(10, 10, 10, .7); /* texto del aviso de cookies */
-  --gris: #8c8c8c;                /* texto apagado, segunda mitad gris de titulares */
+  --gris: #8c8c8c;                /* texto apagado (los titulares van enteros en tinta, sin mitad gris) */
   --gris-logo: #444444;           /* logos de clientes en texto */
   --gris-bloque: #a6a6a6;         /* hueco de una imagen que falta */
   --linea: #d9d9d9;               /* separadores de 1 px sobre fondo claro */
