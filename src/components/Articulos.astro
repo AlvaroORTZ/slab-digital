@@ -1,0 +1,31 @@
+---
+// Rejilla de artículos del blog: 4 columnas separadas por líneas verticales finas que recorren toda la sección;
+// en cada columna, fecha con punto, foto de alto variable y título debajo.
+// Con `titulo` lleva cabecera: etiqueta con punto, titular gigante y enlace «Todos los artículos» a la derecha.
+// Se usa en la home (últimas 4 entradas), al pie de cada entrada (otras 4) y en el listado /blog/ (todas, sin cabecera).
+// Es también el componente «Artículos» del design system «Slab»: si cambias el diseño aquí, cámbialo allí.
+import { ruta } from '../datos';
+import { fechaLarga, type Entrada } from '../blog';
+interface Props { entradas: Entrada[]; titulo?: string; etiqueta?: string; enlace?: boolean; clase?: string }
+const { entradas, titulo, etiqueta, enlace = true, clase = '' } = Astro.props;
+// Proporciones de foto (ancho / alto) que se van alternando para que cada columna tenga un alto distinto
+const formas = ['16 / 9', '2 / 3', '4 / 5', '1 / 1.04'];
+---
+<section class={`articulos contenedor ${clase}`}>
+  <div class="ancho articulos-rejilla">
+    {titulo && (
+      <div class="articulos-cab">
+        {etiqueta && <small class="dato-punto aparece articulos-etiqueta">{etiqueta}</small>}
+        <h2 class="titular t-gigante aparece articulos-tit">{titulo}<span class="punto">.</span></h2>
+        {enlace && <a href={ruta('blog/')} class="articulos-todos aparece">Todos los artículos <span class="articulos-flecha" aria-hidden="true">↗</span></a>}
+      </div>
+    )}
+    {entradas.map((e, i) => (
+      <a href={ruta(`blog/${e.slug}/`)} class="articulo aparece" style={`transition-delay:${(i % 4) * 100}ms`}>
+        <small class="dato-punto"><time datetime={e.fecha}>{fechaLarga(e.fecha)}</time></small>
+        <span class="articulo-foto" style={`aspect-ratio:${formas[i % formas.length]}`}><img src={e.foto} alt={e.alt} loading="lazy" /></span>
+        <strong class="articulo-tit">{e.titulo}</strong>
+      </a>
+    ))}
+  </div>
+</section>
