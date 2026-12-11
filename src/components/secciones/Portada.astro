@@ -1,11 +1,10 @@
 ---
-import { marca, servicios, enlaces, ruta } from '../../datos';
-// Portada con la maquetación de la referencia (marca gigante, servicios a la derecha, cruces en la rejilla
-// de 4 columnas y fila inferior con texto, copyright y tarjeta de contacto sencilla). Textos propios.
+import { marca, enlaces, ruta } from '../../datos';
+// Portada con la maquetación de la referencia: titular enorme en blanco abajo a la izquierda sobre el vídeo
+// y tarjeta de contacto sencilla abajo a la derecha. Textos propios (titular en marca.titularPortada).
 // Vídeo de fondo: lo sube Alvaro a mano por FTP a /videos/rueda-header.mp4 (Envato, con licencia). No está en el repo:
 // el despliegue solo borra lo que subió él mismo, así que no lo toca. En la vista previa de GitHub Pages no existe y se ve la textura.
 const contacto = enlaces.find((e) => e.url.endsWith('contacto/'))!;
-const anio = new Date().getFullYear();
 ---
 <section class="portada">
   <div class="portada-tarjeta">
@@ -13,19 +12,7 @@ const anio = new Date().getFullYear();
     <video class="portada-video" src={ruta('videos/rueda-header.mp4')} autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="grano" aria-hidden="true"></div>
 
-    <h1 class="portada-marca">
-      <img src={ruta('img/logos/slab-negativo.svg')} alt={marca.nombre} width="552" height="184" />
-      <span class="portada-apellido">Marketing Digital</span>
-    </h1>
-
-    <ul class="portada-servicios" aria-label="Servicios">
-      {servicios.map((s) => <li>{s.titulo}</li>)}
-    </ul>
-
-    <div class="portada-cruces" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-
-    <p class="portada-lema">{marca.lema} <span>Diseño web, branding, redes sociales, SEO preparado para la IA y marketing de resultados.</span></p>
-    <p class="portada-copy">© {anio} {marca.nombre} Digital</p>
+    <h1 class="portada-titular titular">{marca.titularPortada}</h1>
 
     <a href={contacto.url} class="portada-hablemos">
       <span class="portada-hablemos-sup">¿Tienes un proyecto?</span>

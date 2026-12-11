@@ -9,6 +9,8 @@ export const marca = {
   email: 'info@slabdigital.es',
   telefono: '923 197 833',
   lema: 'Convertimos la atención en ventas.',
+  // Titular grande de la portada de la home
+  titularPortada: 'Escala tu negocio con estrategias de marketing digital de alto rendimiento',
 };
 
 export const enlaces = [
