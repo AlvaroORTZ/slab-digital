@@ -63,6 +63,8 @@ p { margin: 0; }
 @media (max-width: 809px) { :root { --margen: 16px; --seccion: 72px; } }
 .titular { font-family: var(--font-titular); text-transform: none; line-height: .95; letter-spacing: -.01em; }
 .gris { color: var(--gris); }
+/* Texto solo para lectores de pantalla */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .seccion { margin-top: var(--seccion); }
 
 /* Etiqueta de sección «● Texto» */
