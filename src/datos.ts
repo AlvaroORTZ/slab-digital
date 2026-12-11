@@ -9,8 +9,15 @@ export const marca = {
   email: 'info@slabdigital.es',
   telefono: '923 197 833',
   lema: 'Convertimos la atención en ventas.',
-  // Titular grande de la portada de la home
-  titularPortada: 'Escala tu negocio con estrategias de marketing digital de alto rendimiento',
+  // Titular grande de la portada de la home, en dos líneas. La palabra resaltada va rotando entre las de la lista.
+  titularPortada: {
+    linea1: 'Impulsamos tu negocio',
+    antes: 'con',
+    palabras: ['Experiencias', 'Productos', 'Servicios', 'Soluciones', 'Campañas'],
+    despues: 'digitales rentables.',
+    // Servicios que se listan debajo del titular
+    servicios: ['Desarrollo web', 'Social media', 'Optimización SEO', 'SEM y Google Ads', 'Branding', 'UI/UX', 'Comercio electrónico'],
+  },
 };
 
 export const enlaces = [

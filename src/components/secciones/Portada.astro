@@ -2,8 +2,11 @@
 import { marca, enlaces, ruta } from '../../datos';
 // Portada con la maquetación de la referencia: titular enorme en blanco abajo a la izquierda sobre el vídeo
 // y tarjeta de contacto sencilla abajo a la derecha. Textos propios (titular en marca.titularPortada).
+// La palabra resaltada en naranja rota cada pocos segundos con un efecto de letras que se descifran.
 // Vídeo de fondo: lo sube Alvaro a mano por FTP a /videos/rueda-header.mp4 (Envato, con licencia). No está en el repo:
 // el despliegue solo borra lo que subió él mismo, así que no lo toca. En la vista previa de GitHub Pages no existe y se ve la textura.
+const t = marca.titularPortada;
+const lectura = t.palabras.map((p) => p.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' y $1');
 const contacto = enlaces.find((e) => e.url.endsWith('contacto/'))!;
 ---
 <section class="portada">
@@ -12,7 +15,14 @@ const contacto = enlaces.find((e) => e.url.endsWith('contacto/'))!;
     <video class="portada-video" src={ruta('videos/rueda-header.mp4')} autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="grano" aria-hidden="true"></div>
 
-    <h1 class="portada-titular titular">{marca.titularPortada}</h1>
+    <h1 class="portada-titular titular">
+      <span class="portada-linea">{t.linea1}</span>
+      <span class="portada-linea">{t.antes} <span class="portada-rota" aria-hidden="true"><span class="portada-rota-texto" data-palabras={JSON.stringify(t.palabras)}>{t.palabras[0]}</span></span><span class="sr-only">{lectura}</span> {t.despues}</span>
+    </h1>
+
+    <ul class="portada-servicios" aria-label="Servicios">
+      {t.servicios.map((x) => <li>{x}</li>)}
+    </ul>
 
     <a href={contacto.url} class="portada-hablemos">
       <span class="portada-hablemos-sup">¿Tienes un proyecto?</span>
@@ -23,6 +33,39 @@ const contacto = enlaces.find((e) => e.url.endsWith('contacto/'))!;
 </section>
 
 <script>
+  // Palabra que rota en el titular: cada 3,2 s se «descifra» la siguiente en ~0,55 s (10 pasos):
+  // las letras se van fijando en orden aleatorio y el resto muestra signos al azar. Sin animación si se pide menos movimiento.
+  const rota = document.querySelector<HTMLElement>('.portada-rota-texto');
+  if (rota && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const palabras: string[] = JSON.parse(rota.dataset.palabras || '[]');
+    const signos = '#!?*+-/<>^=%&$0123456789';
+    const azar = () => signos[Math.floor(Math.random() * signos.length)];
+    let i = 0;
+    const cambiar = () => {
+      const de = palabras[i];
+      i = (i + 1) % palabras.length;
+      const a = palabras[i];
+      const pasos = 10;
+      // Momento (paso) en que se fija cada letra de la palabra nueva
+      const fija = [...a].map(() => 1 + Math.floor(Math.random() * (pasos - 1)));
+      let paso = 0;
+      const tic = setInterval(() => {
+        paso++;
+        if (paso >= pasos) { rota.textContent = a; clearInterval(tic); return; }
+        const largo = Math.round(de.length + (a.length - de.length) * (paso / pasos));
+        let txt = '';
+        for (let k = 0; k < largo; k++) txt += k < a.length && fija[k] <= paso ? a[k] : azar();
+        rota.textContent = txt;
+      }, 55);
+    };
+    let reloj = setInterval(cambiar, 3200);
+    // En segundo plano no gasta: se para y vuelve al volver a la pestaña
+    document.addEventListener('visibilitychange', () => {
+      clearInterval(reloj);
+      if (!document.hidden) reloj = setInterval(cambiar, 3200);
+    });
+  }
+
   // El vídeo aparece con un fundido cuando ya puede reproducirse; si no existe, se queda la textura.
   const v = document.querySelector<HTMLVideoElement>('.portada-video');
   if (v) {
