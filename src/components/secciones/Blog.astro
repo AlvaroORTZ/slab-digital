@@ -1,24 +1,6 @@
 ---
-// Bloque de blog de la home: titular, dos últimas entradas y una imagen grande «El radar digital».
-import { marca, ruta } from '../../datos';
+// Bloque de blog de la home: las 4 últimas entradas en la rejilla de artículos con líneas verticales.
+import Articulos from '../Articulos.astro';
 import { entradas } from '../../blog';
-import TarjetaEntrada from './TarjetaEntrada.astro';
 ---
-<section class="seccion contenedor blog-sec">
-  <div class="ancho blog-ancho">
-    <div class="blog-cab">
-      <h2 class="titular t-grande aparece blog-cab-tit">Blog<span class="punto">.</span></h2>
-      <p class="gris aparece blog-cab-texto">Tendencias del Marketing digital</p>
-      <a href={ruta('blog/')} class="boton peq aparece">Ver todo</a>
-    </div>
-    <div class="blog-home">
-      {entradas.slice(0, 2).map((e, i) => <TarjetaEntrada e={e} retraso={i * 120} />)}
-      <a href={ruta('blog/')} class="blog-portada aparece" style="transition-delay:240ms">
-        <img src={ruta('img/blog/el-radar-digital.webp')} alt="Persona con un móvil del que sale un globo terráqueo rodeado de iconos de negocio, estrategia y analítica" loading="lazy" />
-        <strong class="blog-portada-marca">{marca.nombre}.</strong>
-        <span class="blog-portada-mas" aria-hidden="true">+</span>
-        <span class="titular blog-portada-tit">El radar digital</span>
-      </a>
-    </div>
-  </div>
-</section>
+<Articulos clase="seccion" titulo="Blog" etiqueta="Tendencias del Marketing digital" entradas={entradas.slice(0, 4)} />

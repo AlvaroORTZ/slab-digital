@@ -1,8 +1,8 @@
 ---
-// Listado del blog: titular gigante y rejilla de 4 columnas con la última entrada destacada a doble ancho.
+// Listado del blog: titular gigante y todas las entradas en la rejilla de artículos (4 columnas con líneas verticales).
 import Base from '../../layouts/Base.astro';
 import PaginaCabecera from '../../components/PaginaCabecera.astro';
-import TarjetaEntrada from '../../components/secciones/TarjetaEntrada.astro';
+import Articulos from '../../components/Articulos.astro';
 import Contacto from '../../components/secciones/Contacto.astro';
 import { marca } from '../../datos';
 import { entradas } from '../../blog';
@@ -11,10 +11,6 @@ import { entradas } from '../../blog';
   <PaginaCabecera titulo="Ideas que funcionan." etiqueta="Blog"
     texto="Diseño web, marca y estrategia digital explicados sin rodeos, para que tu negocio destaque."
     nota="Desde principios de diseño hasta mejoras técnicas: todo lo que necesitas para que lo digital funcione." />
-  <section class="contenedor blog-lista-sec">
-    <div class="ancho blog-lista">
-      {entradas.map((e, i) => <TarjetaEntrada e={e} destacada={i === 0} retraso={(i % 4) * 100} />)}
-    </div>
-  </section>
+  <Articulos clase="blog-lista-sec" entradas={entradas} />
   <Contacto />
 </Base>
