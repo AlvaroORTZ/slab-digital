@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Proyectos from '../../components/secciones/Proyectos.astro';
-import Contacto from '../../components/secciones/Contacto.astro';
 import { marca } from '../../datos';
 const anio = new Date().getFullYear();
 ---
@@ -11,7 +10,7 @@ const anio = new Date().getFullYear();
     <div class="aparece"><p><strong>(2024–{String(anio).slice(2)}©)</strong></p><p class="gris-oscuro">Ejecución experta en branding, contenidos y marketing de resultados.</p></div>
   </section>
   <div class="proy-lista"><Proyectos conCabecera={false} /></div>
-  <Contacto />
+  
 </Base>
 <style>
   .proy-cab { display: grid; grid-template-columns: 1.4fr 1fr; align-items: end; gap: 24px; }

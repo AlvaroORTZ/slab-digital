@@ -3,12 +3,11 @@ import Base from '../../layouts/Base.astro';
 import PaginaCabecera from '../../components/PaginaCabecera.astro';
 import Servicios from '../../components/secciones/Servicios.astro';
 import Caso from '../../components/secciones/Caso.astro';
-import Contacto from '../../components/secciones/Contacto.astro';
 import { marca } from '../../datos';
 ---
 <Base titulo={`Servicios · ${marca.nombre}`}>
   <PaginaCabecera titulo="Nuestros servicios" etiqueta="Servicios"
     texto={`En ${marca.nombre} no solo hacemos marketing: construimos motores de crecimiento.`}
     nota="Cada servicio está pensado para resolver problemas reales de negocio, despertar interés y convertirlo en resultados que duran." />
-  <Servicios conCabecera={false} /><Caso /><Contacto />
+  <Servicios conCabecera={false} /><Caso />
 </Base>

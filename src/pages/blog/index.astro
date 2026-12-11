@@ -3,7 +3,6 @@
 import Base from '../../layouts/Base.astro';
 import PaginaCabecera from '../../components/PaginaCabecera.astro';
 import TarjetaEntrada from '../../components/secciones/TarjetaEntrada.astro';
-import Contacto from '../../components/secciones/Contacto.astro';
 import { marca } from '../../datos';
 import { entradas } from '../../blog';
 ---
@@ -16,5 +15,5 @@ import { entradas } from '../../blog';
       {entradas.map((e, i) => <TarjetaEntrada e={e} destacada={i === 0} retraso={(i % 4) * 100} />)}
     </div>
   </section>
-  <Contacto />
+  
 </Base>

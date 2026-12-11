@@ -25,6 +25,7 @@ $limpiar = function ($v, $max) { return mb_substr(trim(str_replace("\0", '', (st
 $nombre  = preg_replace('/[\r\n]+/', ' ', $limpiar($_POST['nombre'] ?? '', 120));
 $email   = $limpiar($_POST['email'] ?? '', 200);
 $mensaje = $limpiar($_POST['mensaje'] ?? '', 5000);
+$servicio = preg_replace('/[\r\n]+/', ' ', $limpiar($_POST['servicio'] ?? '', 120));
 $acepto  = !empty($_POST['acepto']);
 
 if ($nombre === '') responder(false, 'Escribe tu nombre.', 422);
@@ -34,6 +35,7 @@ if (!$acepto) responder(false, 'Tienes que aceptar la política de privacidad.',
 $cuerpo = "Nuevo mensaje desde el formulario de slabdigital.es\n\n"
         . "Nombre: $nombre\n"
         . "Email: $email\n"
+        . "Qué necesita: " . ($servicio !== '' ? $servicio : '(sin indicar)') . "\n"
         . "Fecha: " . date('d/m/Y H:i') . "\n"
         . "Aceptó la política de privacidad: sí\n\n"
         . "Mensaje:\n" . ($mensaje !== '' ? $mensaje : '(sin mensaje)') . "\n";
