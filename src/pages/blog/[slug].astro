@@ -4,6 +4,7 @@
 // al final, anterior/siguiente con miniatura, botones para compartir y «Más artículos».
 import Base from '../../layouts/Base.astro';
 import Articulos from '../../components/Articulos.astro';
+import Contacto from '../../components/secciones/Contacto.astro';
 import { marca, responsable } from '../../datos';
 import { entradas, fechaLarga } from '../../blog';
 import { ruta } from '../../datos';
@@ -75,6 +76,7 @@ const otras = Array.from({ length: Math.min(4, n - 1) }, (_, k) => entradas[(i +
     </div>
   </article>
   <Articulos clase="post-mas" titulo="Más artículos" etiqueta="Tendencias del Marketing digital" entradas={otras} />
+  <Contacto />
 </Base>
 
 <script>

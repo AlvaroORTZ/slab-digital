@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import PaginaCabecera from '../../components/PaginaCabecera.astro';
 import Articulos from '../../components/Articulos.astro';
+import Contacto from '../../components/secciones/Contacto.astro';
 import { marca } from '../../datos';
 import { entradas } from '../../blog';
 ---
@@ -11,4 +12,5 @@ import { entradas } from '../../blog';
     texto="Diseño web, marca y estrategia digital explicados sin rodeos, para que tu negocio destaque."
     nota="Desde principios de diseño hasta mejoras técnicas: todo lo que necesitas para que lo digital funcione." />
   <Articulos clase="blog-lista-sec" entradas={entradas} />
+  <Contacto />
 </Base>

@@ -4,6 +4,7 @@
 // Las imágenes son fotos de relleno (Unsplash) hasta tener las reales.
 import Base from '../../layouts/Base.astro';
 import TarjetaProyecto from '../../components/secciones/TarjetaProyecto.astro';
+import Contacto from '../../components/secciones/Contacto.astro';
 import { marca, proyectos, ruta } from '../../datos';
 
 export function getStaticPaths() {
@@ -82,6 +83,8 @@ const anio = new Date().getFullYear();
       <div class="proyectos">{otros.map((o) => <TarjetaProyecto p={o} />)}</div>
     </div>
   </section>
+
+  <div class="ficha-contacto"><Contacto /></div>
 </Base>
 
 <style>
@@ -112,7 +115,8 @@ const anio = new Date().getFullYear();
   .mas-cab { display: flex; flex-direction: column; gap: 22px; }
   .mas-fila { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
   .mas-fila .boton { margin-bottom: 12px; }
-  @media (max-width: 1199px) { .ficha-sec { padding-top: 220px; } .ficha-tit { font-size: 110px; } .ficha-bloque { margin-top: 120px; } }
+  .ficha-contacto :global(.contacto-sec) { margin-top: 180px; }
+  @media (max-width: 1199px) { .ficha-sec { padding-top: 220px; } .ficha-tit { font-size: 110px; } .ficha-bloque, .ficha-contacto :global(.contacto-sec) { margin-top: 120px; } }
   @media (max-width: 809px) {
     .ficha-sec { padding-top: 140px; }
     .ficha-ancho, .ficha-cuerpo { gap: 50px; }
@@ -121,7 +125,7 @@ const anio = new Date().getFullYear();
     .fila { grid-template-columns: 1fr; }
     .fila dt, .fila dd, .ficha-texto, .ficha-logo { grid-column: 1; }
     .galeria-dos { grid-template-columns: 1fr; }
-    .ficha-bloque { margin-top: 80px; }
+    .ficha-bloque, .ficha-contacto :global(.contacto-sec) { margin-top: 80px; }
     .ficha-texto { gap: 24px; }
     .mas-proyectos { gap: 40px; }
     .mas-fila { flex-direction: column; align-items: flex-start; }
