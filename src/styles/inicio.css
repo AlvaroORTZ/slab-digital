@@ -13,17 +13,22 @@
 .portada .grano { z-index: -1; }
 .portada-tarjeta::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(0, 0, 0, .22); pointer-events: none; }
 
-/* Titular enorme a la izquierda (como blunt), en tres líneas, centrado en la altura de la portada.
-   Si la pantalla es baja, sube lo justo para no pisar los servicios ni la tarjeta (300 px desde abajo).
-   Tamaño: hasta 8vw, sin pasar de lo que cabe en alto (portátiles) */
-.portada-titular { position: absolute; left: var(--pad); top: min(50%, calc(100% - 300px - 1.5em)); transform: translateY(-50%); margin: 0; font-size: min(8vw, calc((100svh - 61px - 380px) / 3)); font-weight: 400; line-height: 1; letter-spacing: -.01em; color: var(--sobre-bloque); }
+/* Bloque del titular (antetítulo + titular + texto), centrado en la altura de la portada y con más margen a la izquierda (--izq).
+   Si la pantalla es baja, sube lo justo para no pisar los servicios ni la tarjeta (270 px desde abajo).
+   El font-size del bloque es el del titular (hasta 8vw, sin pasar de lo que cabe en alto); los textos pequeños van en px.
+   Alto aproximado del bloque: 3 líneas de titular (3em) + 130 px de antetítulo y texto */
+.portada-tarjeta { --izq: clamp(var(--pad), 7vw, 130px); }
+.portada-bloque { position: absolute; left: var(--izq); right: var(--pad); top: min(50%, calc(100% - 270px - (3em + 130px) / 2)); transform: translateY(-50%); font-size: min(8vw, calc((100svh - 61px - 340px - 130px) / 3)); color: var(--sobre-bloque); }
+.portada-ante { margin: 0 0 22px; font-size: 16px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.portada-titular { margin: 0; font-size: 1em; font-weight: 400; line-height: 1; letter-spacing: -.01em; }
+.portada-texto { max-width: 560px; margin: 28px 0 0; font-size: 20px; font-weight: 500; line-height: 1.3; letter-spacing: -.03em; color: rgba(255, 255, 255, .8); }
 .portada-linea { display: block; white-space: nowrap; }
 /* Palabra que rota (efecto de tbd studio): fondo naranja de marca que se ajusta al ancho de la palabra en cada paso */
 .portada-rota { position: relative; display: inline-block; z-index: 0; color: var(--tinta); }
 .portada-rota::before { content: ''; position: absolute; z-index: -1; inset: .02em -.06em .02em; background: var(--marca); }
 .portada-rota-texto { display: inline-block; white-space: pre; }
-/* Servicios debajo del titular, en dos columnas de la rejilla, con su base alineada a la de la tarjeta de contacto */
-.portada-servicios { position: absolute; left: var(--pad); bottom: 87px; width: calc(2 * var(--col)); list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-flow: column; grid-template-rows: repeat(4, auto); row-gap: 12px; font-size: 18px; font-weight: 600; line-height: 1.2; letter-spacing: -.04em; }
+/* Servicios debajo del titular, en dos columnas juntas de 4, con su base alineada a la de la tarjeta de contacto */
+.portada-servicios { position: absolute; left: var(--izq); bottom: 87px; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, auto); column-gap: 64px; grid-auto-flow: column; grid-template-rows: repeat(4, auto); row-gap: 12px; font-size: 18px; font-weight: 600; line-height: 1.2; letter-spacing: -.04em; }
 
 /* Tarjeta de contacto abajo a la derecha */
 .portada-hablemos { position: absolute; left: calc(var(--pad) + 3 * var(--col) + 1px); right: var(--pad); bottom: 87px; min-height: 161px; padding: 24px 26px 22px; border-radius: 14px; background: var(--tarjeta); color: var(--tinta); display: flex; flex-direction: column; align-items: flex-start; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
@@ -49,10 +54,11 @@
 @media (max-width: 809px) {
   .portada { height: auto; min-height: 0; padding-top: 61px; }
   .portada-tarjeta { --pad: 20px; display: flex; flex-direction: column; min-height: calc(100svh - 61px); padding: 50px var(--pad) 22px; }
-  .portada-titular, .portada-servicios, .portada-hablemos { position: static; }
-  .portada-titular { transform: none; }
-  .portada-servicios { width: auto; margin-top: 28px; font-size: 16px; row-gap: 8px; column-gap: 16px; }
-  .portada-titular { margin-top: auto; padding-top: 48px; font-size: clamp(44px, 12.5vw, 76px); }
+  .portada-bloque, .portada-servicios, .portada-hablemos { position: static; }
+  .portada-bloque { transform: none; margin-top: auto; padding-top: 48px; font-size: clamp(44px, 12.5vw, 76px); }
+  .portada-ante { font-size: 14px; margin-bottom: 16px; }
+  .portada-texto { font-size: 17px; margin-top: 20px; }
+  .portada-servicios { margin-top: 28px; font-size: 16px; row-gap: 8px; column-gap: 28px; }
   .portada-linea { white-space: normal; }
   .portada-hablemos { margin-top: 28px; min-height: 150px; }
 }
