@@ -13,8 +13,8 @@ export const marca = {
   titularPortada: {
     linea1: 'Creamos',
     antes: '', // texto antes de la palabra en la 2.ª línea (vacío: la palabra sola)
-    palabras: ['Experiencias', 'Productos', 'Servicios', 'Soluciones', 'Campañas'],
-    despues: 'digitales que venden.',
+    palabras: ['Experiencias', 'Productos', 'Servicios', 'Soluciones'],
+    despues: 'digitales rentables',
     // Servicios que se listan debajo del titular
     servicios: ['Desarrollo web', 'Social media', 'Optimización SEO', 'SEM y Google Ads', 'Branding', 'UI/UX', 'Comercio electrónico'],
   },
