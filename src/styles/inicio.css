@@ -13,9 +13,10 @@
 .portada .grano { z-index: -1; }
 .portada-tarjeta::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(0, 0, 0, .22); pointer-events: none; }
 
-/* Titular enorme a la izquierda (como blunt), en dos líneas a todo el ancho, justo encima de la tarjeta de contacto.
-   5,9vw es lo que cabe con la palabra más larga («Experiencias») en Anton y en Sora */
-.portada-titular { position: absolute; left: var(--pad); bottom: calc(87px + 161px + 52px); margin: 0; font-size: 5.9vw; font-weight: 400; line-height: 1; letter-spacing: -.01em; color: var(--sobre-bloque); }
+/* Titular enorme a la izquierda (como blunt), en tres líneas, centrado en la altura de la portada.
+   Si la pantalla es baja, sube lo justo para no pisar los servicios ni la tarjeta (300 px desde abajo).
+   Tamaño: hasta 8vw, sin pasar de lo que cabe en alto (portátiles) */
+.portada-titular { position: absolute; left: var(--pad); top: min(50%, calc(100% - 300px - 1.5em)); transform: translateY(-50%); margin: 0; font-size: min(8vw, calc((100svh - 61px - 380px) / 3)); font-weight: 400; line-height: 1; letter-spacing: -.01em; color: var(--sobre-bloque); }
 .portada-linea { display: block; white-space: nowrap; }
 /* Palabra que rota (efecto de tbd studio): fondo naranja de marca que se ajusta al ancho de la palabra en cada paso */
 .portada-rota { position: relative; display: inline-block; z-index: 0; color: var(--tinta); }
@@ -49,6 +50,7 @@
   .portada { height: auto; min-height: 0; padding-top: 61px; }
   .portada-tarjeta { --pad: 20px; display: flex; flex-direction: column; min-height: calc(100svh - 61px); padding: 50px var(--pad) 22px; }
   .portada-titular, .portada-servicios, .portada-hablemos { position: static; }
+  .portada-titular { transform: none; }
   .portada-servicios { width: auto; margin-top: 28px; font-size: 16px; row-gap: 8px; column-gap: 16px; }
   .portada-titular { margin-top: auto; padding-top: 48px; font-size: clamp(44px, 12.5vw, 76px); }
   .portada-linea { white-space: normal; }
