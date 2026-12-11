@@ -39,6 +39,11 @@
   --font-titular: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
   --font-texto: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
+/* Prueba de tipografía de titulares (selector de ProbarFuentes.astro, solo con ?fuentes): Sora Bold en mayúsculas.
+   Sora es mucho más ancha que Anton: size-adjust la encoge para que quepa en los mismos tamaños sin tocar cada titular. */
+@font-face { font-family: 'Sora Titular'; src: url('@fontsource/sora/files/sora-latin-700-normal.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; size-adjust: 72%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+html[data-titular='sora'] { --font-titular: 'Sora Titular', 'Anton', 'Impact', sans-serif; }
+html[data-titular='sora'] .titular { text-transform: uppercase; letter-spacing: -.02em; }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: var(--font-texto); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
