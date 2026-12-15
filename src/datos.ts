@@ -206,6 +206,7 @@ export const equipo = [
   // texto: aparece al pasar el ratón (o al tocar en móvil). De momento lorem ipsum del largo del de Fabrica.
   { nombre: 'María Pía Pereyra', cargo: 'Directora de desarrollo', foto: ruta('img/equipo/maria-pia-pereyra.webp'), texto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.' },
   { nombre: 'Álvaro Ortiz', cargo: 'Dirección creativa', foto: ruta('img/equipo/alvaro-ortiz.webp'), texto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.' },
+  { nombre: 'Pedro', cargo: 'Programador', foto: ruta('img/equipo/pedro.webp'), texto: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.' },
 ];
 
 // Autor de las entradas del blog (provisional). La tarjeta «Hablemos» usa a la primera persona de `equipo`.
