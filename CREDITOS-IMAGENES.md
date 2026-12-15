@@ -56,4 +56,4 @@ Portada y galería de las páginas de proyecto, compartidas por los 4 proyectos 
 - src/assets/marmol-negro.webp y marmol-negro-movil.webp: fondo de mármol negro de Servicios y Hablemos, generado por código propio (scripts/fondo-marmol.py, semilla 7). No procede de ninguna plantilla ni banco de imágenes.
 - src/assets/grano.png: tesela de ruido aleatorio generada con código propio (numpy, semilla 2026) para el grano animado.
 
-Fotos reales del equipo (aportadas por Slab): public/img/equipo/maria-pia-pereyra.webp (María Pía Pereyra), public/img/equipo/alvaro-ortiz.webp (Álvaro Ortiz) y public/img/equipo/pedro.webp (Pedro; fondo de oficina cambiado por fondo oscuro de estudio para igualarla con las demás).
+Fotos reales del equipo (aportadas por Slab): public/img/equipo/maria-pia-pereyra.webp (María Pía Pereyra), public/img/equipo/alvaro-ortiz.webp (Álvaro Ortiz) y public/img/equipo/pedro.webp (Pedro).
