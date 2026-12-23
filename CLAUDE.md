@@ -14,7 +14,7 @@ Web de Slab, agencia digital. Proyecto independiente: **no tiene nada que ver co
 ## Stack
 
 - Astro 5, salida estática. Sin servidor propio: el formulario de contacto usa `contacto.php` del hosting y, si no hay PHP (vista previa en Pages), abre el correo (mailto).
-- Fuentes alojadas en el propio proyecto (@fontsource: Anton e Inter). Nada de Google Fonts ni terceros sin consentimiento.
+- Fuentes alojadas en el propio proyecto (@fontsource: Sora Bold en mayúsculas para titulares e Inter para texto). Nada de Google Fonts ni terceros sin consentimiento.
 
 ## Estructura
 
